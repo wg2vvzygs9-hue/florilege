@@ -3,18 +3,18 @@
 <title>Florilège</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#fcf5f7">
+<meta name="theme-color" content="#f8dccb">
 <script>try{if(localStorage.getItem("florilege-nuit"))document.documentElement.dataset.theme="dark"}catch{}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Florilège">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
-:root{color-scheme:light;--bg:light-dark(#fcf5f7,#232b2a);--ink:light-dark(#4b4350,#ece4e8);--soft:light-dark(#776c7b,#b3a9b1);--sheet:light-dark(#fffdfd,#2d3735);--line:light-dark(#ecdbe3,#44504d);
---key:light-dark(#9a4a76,#eebfd5);--act:light-dark(#f6d9e6,#6b4a5c);--onact:light-dark(#6d2f52,#fdeef5);--bar:light-dark(#eaf2ec,#1d2524);--leafink:light-dark(#4e7262,#a9c9b8);--hl:light-dark(#fbeeb4,#6b6335);--mark:light-dark(#dff0e4,#3f564c);--heart:light-dark(#dd94ba,#dd94ba)}
+:root{color-scheme:light;--bg:light-dark(#f8dccb,#372b29);--bg2:light-dark(#f2c6c8,#40302f);--ink:light-dark(#4c3236,#f3e4da);--soft:light-dark(#76504f,#ccb0a5);--sheet:light-dark(#fdeee0,#483835);--line:light-dark(#e6b9a8,#64504b);
+--key:light-dark(#8c3554,#f5bdb8);--act:light-dark(#e89aa6,#8a5257);--onact:light-dark(#4d1a2e,#fff0e8);--bar:light-dark(#f4c3a8,#2d2322);--leafink:light-dark(#6b3f3a,#e0bfae);--hl:light-dark(#fbd987,#7d6230);--mark:light-dark(#f6c795,#76553c);--heart:light-dark(#dd7f6c,#ee9f86)}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{background:var(--bg2)}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 main{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 h1{font:400 28px/1.15 Literata,Georgia,serif;margin:0 0 16px;text-wrap:balance}
 h2{font:600 19px/1.25 Literata,Georgia,serif;margin:0}
@@ -480,7 +480,7 @@ async function state(){
   $('state').textContent='Ouvert depuis '+(app?"l'icône":'le navigateur, dont les livres sont séparés de ceux de l\'icône')+'. Protection contre l\'effacement : '+(k?'accordée':'non accordée')+' par l\'appareil.';
 }
 function render(){
-  {const n=document.documentElement.dataset.theme==='dark';$('nightb').textContent=n?'Couleurs claires':'Couleurs de nuit';document.querySelector('meta[name=theme-color]').content=n?'#232b2a':'#fcf5f7'}
+  {const n=document.documentElement.dataset.theme==='dark';$('nightb').textContent=n?'Couleurs claires':'Couleurs de nuit';document.querySelector('meta[name=theme-color]').content=n?'#372b29':'#f8dccb'}
   if(ready&&books.length)seen({n:books.length});state();$('allrow').hidden=!books.length;
   document.documentElement.style.setProperty('--fs',cfg.fs+'px');
   $('empty').hidden=!!books.length;$('card').hidden=!books.length;
@@ -584,13 +584,13 @@ function petal(x,y,ang,len,w,curl,fill,ink,veins=6){
   return o;
 }
 const g=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0">${c.map((k,n)=>`<stop offset="${n/(c.length-1)}" stop-color="${k}"/>`).join('')}</linearGradient>`;
-const P='#cf7fa9',D='#c56f9d',S='#d08a78',G='#8fb39f',X=280,Y=318;
-let o='<defs>'+g('l1','#fdf3dc','#fbe6ee','#f3c4da')+g('l2','#fdf0cf','#fdeff4','#f6d2e2')+g('l3','#f9dcb8','#f8d2cd','#efb3c9')+g('l4','#d3e6d9','#e6f1e8')+'</defs>';
+const P='#bd5f80',D='#b55577',S='#b9604c',G='#7d9a68',X=280,Y=318;
+let o='<defs>'+g('l1','#fde3b4','#fbd3cf','#eda3b8')+g('l2','#fddf9f','#fde0d4','#f3b4c0')+g('l3','#f8c27a','#f4a988','#e88b98')+g('l4','#b5c99b','#d3dcb2')+'</defs>';
 // feuille et tige
 const leaf=[];for(let k=0;k<=60;k++){const t=k/60*Math.PI*2;leaf.push([X+Math.cos(t)*(232+9*Math.sin(3*t+1)),400+Math.sin(t)*(48+7*Math.sin(4*t))+Math.cos(t)*-10])}
 o+=line(leaf,`fill="url(#l4)" stroke="${G}" stroke-width="1.4"`);
 for(let k=0;k<17;k++){const t=k/17*Math.PI*2+.1,p=[];for(let n=2;n<=10;n++){const u=n/10*.9;p.push([X+Math.cos(t)*230*u,396+Math.sin(t)*46*u-Math.cos(t)*10*u+Math.sin(u*3)*4])}o+=line(p,`fill="none" stroke="${G}" stroke-width=".8" stroke-linecap="round" opacity=".6"`)}
-o+=`<path d="M276 316C277 345 279 372 277 396Q281 399 285 396C287 372 285 345 285 316" fill="#c5dccd" stroke="${G}" stroke-width="1.3"/>`;
+o+=`<path d="M276 316C277 345 279 372 277 396Q281 399 285 396C287 372 285 345 285 316" fill="#a9c08d" stroke="${G}" stroke-width="1.3"/>`;
 const p=(a,l,w,c,k='l1',ink=P,v=6,y=Y)=>o+=petal(X+a*8,y,a,l,w,c,k,ink,v);
 p(-.34,262,42,.12);p(.36,258,42,-.1);p(.02,272,46,.05);
 p(-.72,238,42,.2);p(.74,240,42,-.22);
