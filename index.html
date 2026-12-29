@@ -64,7 +64,7 @@ button,.ck{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #thbar button{margin-left:-8px}
 #themes .chip{display:flex;max-width:100%;border:1px solid var(--key);border-radius:22px;background:var(--sheet);overflow:hidden}#themes .chip button{border:0;border-radius:0;background:none}#themes .chip button+button{flex:none;width:44px;padding:0;border-left:1px solid var(--line);color:var(--soft)}
 #themes button{background:var(--sheet);border-color:var(--line);color:var(--ink);padding:0 14px}
-#themes .new,#cets .new{background:none;border-style:dashed;border-color:var(--key);color:var(--key)}
+#themes .new,#cets .new,#crth .new{background:none;border-style:dashed;border-color:var(--key);color:var(--key)}
 #ton{margin-top:14px}
 #ted{background:var(--sheet);border-radius:14px;padding:16px;margin-top:12px;display:grid;gap:10px}
 #ted textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;resize:vertical}
@@ -96,6 +96,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #motto{font:27px/1.3 "Great Vibes",cursive;text-align:center;color:var(--soft);opacity:.6;margin:0 0 6px;-webkit-user-select:none;user-select:none}
 .mynote{display:block;width:100%;height:auto;text-align:start;font:inherit;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:none;border:0;border-left:3px solid var(--act);border-radius:0;padding:2px 0 2px 12px;margin:12px 0 4px}
 #cesn{margin-top:8px}#nt{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;resize:vertical;margin-top:10px}#ndt:focus,#crt:focus{outline:none}#ndlg .foot{margin-top:14px}#ndel,#crall{margin-right:auto}
+#crw{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:12px}#crw button{height:auto;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:none;color:var(--soft);font-weight:400;text-decoration:line-through;opacity:.7}#crw button[aria-pressed=true]{color:var(--ink);font-weight:600;opacity:1;text-decoration:underline;text-decoration-color:var(--heart);text-underline-offset:4px;text-decoration-thickness:1.5px}#crn{padding:0 8px;font-size:14px}
 #cross h3{font:inherit;font-weight:600;margin:18px 0 8px}#cross .list{background:var(--bg);margin:0}#cross .foot{margin-top:14px}
 #card .day{font-size:14px;margin-bottom:10px}
 #card>.row{gap:6px;justify-content:center}
@@ -115,7 +116,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
 #reader header{position:sticky;top:0;background:var(--sheet);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;gap:10px;align-items:center}
 #toc{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:0 14px;color:var(--ink);font-weight:400;text-align:start}#toc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toc::after{content:"▾";color:var(--soft)}
-#gdlg{padding-top:0;margin-top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px))}#gdlg .top{position:sticky;top:0;z-index:1;background:var(--sheet);padding:16px 0 10px}#gdlg .top .row{justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap}#gdlg h2{margin:0}#gdt:focus{outline:none}#gdlg .top .txt{padding-right:0}#gq{width:100%}#gn{margin:0 0 8px}#gl{background:none;margin:0;border-radius:0;border-top:1px solid var(--line)}#gl .hit{padding:11px 0}#gl [aria-current]{font-weight:600;color:var(--key)}
+#gdlg{padding-top:0}#gdlg,#cross{margin-top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px))}#gdlg .top{position:sticky;top:0;z-index:1;background:var(--sheet);padding:16px 0 10px}#gdlg .top .row{justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap}#gdlg h2{margin:0}#gdt:focus{outline:none}#gdlg .top .txt{padding-right:0}#gq{width:100%}#gn{margin:0 0 8px}#gl{background:none;margin:0;border-radius:0;border-top:1px solid var(--line)}#gl .hit{padding:11px 0}#gl [aria-current]{font-weight:600;color:var(--key)}
 #rbody{max-width:680px;margin:auto;padding:24px 20px calc(40px + env(safe-area-inset-bottom,0px))}
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
@@ -217,7 +218,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <dialog id="ndlg" aria-labelledby="ndt"><form id="nf"><h2 id="ndt" tabindex="-1" autofocus>Note personnelle</h2><p class="note clamp" id="ndq"></p>
 <textarea id="nt" rows="6" maxlength="4000" aria-labelledby="ndt" placeholder="Ce que ce passage t'inspire, une question, un lien avec un autre texte…"></textarea>
 <div class="row foot"><button type="button" class="txt" id="ndel">Supprimer</button><button type="button" data-a="shut">Annuler</button><button class="go">Enregistrer</button></div></form></dialog>
-<dialog id="cross" aria-labelledby="crt"><h2 id="crt" tabindex="-1" autofocus>Lecture croisée</h2><p class="note" id="crq"></p><div class="tags" id="crth" role="group" aria-label="Thèmes"></div><div id="crl"></div>
+<dialog id="cross" aria-labelledby="crt"><h2 id="crt" tabindex="-1" autofocus>Lecture croisée</h2><p class="note" id="crq"></p><div class="tags" id="crth" role="group" aria-label="Thèmes"></div><div id="crw" role="group" aria-label="Mots recherchés"></div><button type="button" class="txt" id="crn" hidden></button><div id="crl"></div>
 <div class="row foot"><button type="button" class="txt" id="crall">Tout voir dans Chercher</button><button type="button" data-a="shut" class="go">Fermer</button></div></dialog>
 <dialog id="gdlg" aria-labelledby="gdt"><form id="gf"><div class="top"><div class="row"><h2 id="gdt" tabindex="-1" autofocus>Aller à…</h2><button type="button" class="txt" data-a="shut">Fermer</button></div>
 <input id="gq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Aller à…"></div><p class="note" id="gn" role="status"></p><ul class="list tight" id="gl"></ul></form></dialog>
@@ -233,6 +234,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Tout cocher":"Tick all","Tout décocher":"Untick all","Choisis au moins un thème.":"Choose at least one theme.","Coche au moins un mot.":"Tick at least one word.","Autres thèmes…":"Other themes…","Mots recherchés":"Words searched",
 "Aller à…":"Go to…","Page {0}":"Page {0}","Titre du chapitre":"Chapter title","Titre du chapitre ou page":"Chapter title or page","Chapitre ou verset, p. ex. {0}":"Chapter or verse, e.g. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nothing found in the table of contents. To look for a word in the text, use “Search”.",
 "Inspiration & Étude approfondie":"Inspiration & Deep Study","Ajoute les textes qui comptent pour toi, à lire un passage à la fois ou à étudier en profondeur.":"Add the texts that matter to you, to read one passage at a time or to study in depth.","Note personnelle":"Personal note","Ce que ce passage t'inspire, une question, un lien avec un autre texte…":"What this passage stirs in you, a question, a link with another text…","Note supprimée.":"Note deleted.","Ajouter une note":"Add a note","Modifier la note":"Edit note","Note":"Note","Note : {0}":"Note: {0}","Surligné.":"Highlighted.","Retirer des favoris":"Remove from favourites","Ce passage et ta note ne seront plus dans tes favoris.":"This passage and your note will no longer be in your favourites.","Lecture croisée":"Cross-reading","Tout voir dans Chercher":"See all in Search","Tes autres livres ne disent rien sur ce thème.":"Your other books say nothing on this theme.","Ce que tes autres livres disent des thèmes de ce passage.":"What your other books say about the themes of this passage.","Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.":"No theme recognised in this passage. Choose the one you want to follow.","Partager cette collection":"Share this collection","Envoie seulement son nom et ses thèmes : ni livres, ni passages, ni notes.":"Sends only its name and themes: no books, passages or notes.","Choisis d'abord au moins un thème.":"Choose at least one theme first.","Collection « {0} » reçue, avec {1} thème(s). Ajoute-y tes livres.":"Collection “{0}” received, with {1} theme(s). Add your books to it.",
 "Supprimer ce livre":"Delete this book","Supprimer ce livre ?":"Delete this book?","« {0} » supprimé. Tes favoris sont conservés.":"“{0}” deleted. Your favourites are kept.",
@@ -294,6 +296,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Tout cocher":"Seleziona tutto","Tout décocher":"Deseleziona tutto","Choisis au moins un thème.":"Scegli almeno un tema.","Coche au moins un mot.":"Seleziona almeno una parola.","Autres thèmes…":"Altri temi…","Mots recherchés":"Parole cercate",
 "Aller à…":"Vai a…","Page {0}":"Pagina {0}","Titre du chapitre":"Titolo del capitolo","Titre du chapitre ou page":"Titolo del capitolo o pagina","Chapitre ou verset, p. ex. {0}":"Capitolo o versetto, es. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nulla trovato nell'indice. Per cercare una parola nel testo, vai in «Cerca».",
 "Inspiration & Étude approfondie":"Ispirazione & studio profondo","Ajoute les textes qui comptent pour toi, à lire un passage à la fois ou à étudier en profondeur.":"Aggiungi i testi che contano per te, da leggere un brano alla volta o da studiare a fondo.","Note personnelle":"Nota personale","Ce que ce passage t'inspire, une question, un lien avec un autre texte…":"Ciò che questo brano ti ispira, una domanda, un legame con un altro testo…","Note supprimée.":"Nota eliminata.","Ajouter une note":"Aggiungi una nota","Modifier la note":"Modifica la nota","Note":"Nota","Note : {0}":"Nota: {0}","Surligné.":"Evidenziato.","Retirer des favoris":"Rimuovi dai preferiti","Ce passage et ta note ne seront plus dans tes favoris.":"Questo brano e la tua nota non saranno più tra i preferiti.","Lecture croisée":"Lettura incrociata","Tout voir dans Chercher":"Vedi tutto in Cerca","Tes autres livres ne disent rien sur ce thème.":"Gli altri tuoi libri non dicono nulla su questo tema.","Ce que tes autres livres disent des thèmes de ce passage.":"Ciò che gli altri tuoi libri dicono sui temi di questo brano.","Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.":"Nessun tema riconosciuto in questo brano. Scegli quello che vuoi seguire.","Partager cette collection":"Condividi questa raccolta","Envoie seulement son nom et ses thèmes : ni livres, ni passages, ni notes.":"Invia solo il nome e i temi: né libri, né brani, né note.","Choisis d'abord au moins un thème.":"Scegli prima almeno un tema.","Collection « {0} » reçue, avec {1} thème(s). Ajoute-y tes livres.":"Raccolta «{0}» ricevuta, con {1} tema/i. Aggiungi i tuoi libri.",
 "Supprimer ce livre":"Elimina questo libro","Supprimer ce livre ?":"Eliminare questo libro?","« {0} » supprimé. Tes favoris sont conservés.":"«{0}» eliminato. I tuoi preferiti sono conservati.",
@@ -502,6 +505,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Tout cocher":"Alle ankreuzen","Tout décocher":"Alle abwählen","Choisis au moins un thème.":"Wähle mindestens ein Thema.","Coche au moins un mot.":"Kreuze mindestens ein Wort an.","Autres thèmes…":"Weitere Themen…","Mots recherchés":"Gesuchte Wörter",
 "Aller à…":"Gehe zu…","Page {0}":"Seite {0}","Titre du chapitre":"Kapiteltitel","Titre du chapitre ou page":"Kapiteltitel oder Seite","Chapitre ou verset, p. ex. {0}":"Kapitel oder Vers, z. B. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nichts im Inhaltsverzeichnis gefunden. Um ein Wort im Text zu suchen, gehe zu «Suchen».",
 "Inspiration & Étude approfondie":"Inspiration & vertieftes Studium","Ajoute les textes qui comptent pour toi, à lire un passage à la fois ou à étudier en profondeur.":"Füge die Texte hinzu, die dir wichtig sind, um sie Stelle für Stelle zu lesen oder vertieft zu studieren.","Note personnelle":"Persönliche Notiz","Ce que ce passage t'inspire, une question, un lien avec un autre texte…":"Was dich an dieser Stelle berührt, eine Frage, ein Bezug zu einem anderen Text…","Note supprimée.":"Notiz gelöscht.","Ajouter une note":"Notiz hinzufügen","Modifier la note":"Notiz bearbeiten","Note":"Notiz","Note : {0}":"Notiz: {0}","Surligné.":"Markiert.","Retirer des favoris":"Aus Favoriten entfernen","Ce passage et ta note ne seront plus dans tes favoris.":"Diese Stelle und deine Notiz sind dann nicht mehr in deinen Favoriten.","Lecture croisée":"Querlesen","Tout voir dans Chercher":"Alle in der Suche zeigen","Tes autres livres ne disent rien sur ce thème.":"Deine anderen Bücher sagen nichts zu diesem Thema.","Ce que tes autres livres disent des thèmes de ce passage.":"Was deine anderen Bücher zu den Themen dieser Stelle sagen.","Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.":"In dieser Stelle wurde kein Thema erkannt. Wähle eines, dem du folgen willst.","Partager cette collection":"Diese Sammlung teilen","Envoie seulement son nom et ses thèmes : ni livres, ni passages, ni notes.":"Sendet nur Namen und Themen: keine Bücher, Stellen oder Notizen.","Choisis d'abord au moins un thème.":"Wähle zuerst mindestens ein Thema.","Collection « {0} » reçue, avec {1} thème(s). Ajoute-y tes livres.":"Sammlung «{0}» erhalten, mit {1} Thema/Themen. Füge deine Bücher hinzu.",
 "Supprimer ce livre":"Dieses Buch löschen","Supprimer ce livre ?":"Dieses Buch löschen?","« {0} » supprimé. Tes favoris sont conservés.":"«{0}» gelöscht. Deine Favoriten bleiben erhalten.",
@@ -989,7 +993,7 @@ const L='[\\p{L}\\p{N}]',rx=(a,f='u')=>new RegExp('(?<!'+L+')(?:'+a.join('|')+')
 const THEMES={
 'Amitié':'ami, amis, amie, amies, amiti*, friend*, compagnon*, amico, amici, amica, amiche, amicizi*, compagno, compagni, freund*',
 'Amour':'amour*, aimer, aimez, aime, aimant*, tendresse, compassion*, love, loving*, compassionate, amore, amori, amare, amate, ama, amato, amata, amorevol*, tenerezza, liebe*, lieben*, geliebt*, nachstenliebe, mitgefuhl*, zartlich*',
-'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emport*, anger, angry, wrath, hatred, resentment, collera, rabbia, ira, irat*, odio, odia*, risentiment*, rancor*, furia, furios*, zorn*, wut, wutend*, arger*, hass, hassen, groll*, bitterkeit',
+'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emportement*, s\'emport*, anger, angry, wrath, hatred, resentment, collera, rabbia, ira, irat*, odio, odia*, risentiment*, rancor*, furia, furios*, zorn*, wut, wutend*, arger*, hass, hassen, groll*, bitterkeit',
 'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*, matrimoni*, marito, mariti, moglie, mogli, spos*, coniug*, coppia, coppie, divorzi*, ehe, ehen, ehemann*, ehefrau*, ehepaar*, ehepartner*, heirat*, verheiratet*, gatte, gatten, gattin, hochzeit*, scheidung*',
 'Courage et volonté':'courage*, volonte, volontes, determination*, persever*, bravoure, vaillan*, tenacite, willpower, will power, determined, coraggi*, volonta, determinazion*, tenacia, mut, mutig*, tapfer*, wille, willen, willenskraft, ausdauer*, entschlossen*, beharrlich*',
 'Désir et attachement':'desir*, attachement*, detachement*, convoit*, passion*, envie, envies, avidit*, desire*, attachment*, craving*, greed*, desider*, attaccament*, distacco, brama, brame, bramos*, verlangen*, begierde*, begehr*, sehnsucht*, anhaft*, gier, gierig*, neid, wunsch, wunsche, wunschen',
@@ -1002,7 +1006,7 @@ const THEMES={
 'Karma':'karma*, cause et effet, cause et de l\'effet, destin*, cause and effect, destiny, causa ed effetto, causa e effetto, ursache und wirkung, schicksal*',
 'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male, versuchung*, sunde*, sundig*, teufel*, damon*, bose, bosen, boses, ubel',
 'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters, maestro, maestri, discepol*, meister*, jungern, schuler*',
-'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueill*, ecsta*, concentrazion*, estasi, raccogliment*, konzentration*, ekstase*, versenkung*',
+'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueillement*, se recueill*, ecsta*, concentrazion*, estasi, raccogliment*, konzentration*, ekstase*, versenkung*',
 'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*, morte, morti, morire, muore, muoiono, rinascit*, aldila, tod, todes, tode, tot, toten, sterben*, stirbt, gestorben*, verstorben*, wiedergeburt*, unsterblich*, jenseits',
 'Paix intérieure':'paix, calme*, seren*, tranquil*, quietude*, apais*, peace*, calm*, pace, quiete, friede*, friedlich*, friedvoll*, ruhe, ruhig*, gelassen*',
 'Pardon':'pardon*, misericord*, clemen*, indulgen*, forgiv*, mercy, merciful*, perdon*, vergeb*, vergib*, verzeih*, barmherzig*, gnade*',
@@ -1021,12 +1025,14 @@ function tongue(b){ // langue réelle, comptée dans le texte : les fichiers l'i
   if(b._l)return b._l;const n=b.p.length,t=norm(Array.from({length:Math.min(n,200)},(_,k)=>b.p[Math.floor(k*n/Math.min(n,200))]).join(' '));
   return b._l=Object.entries(LEX).map(([l,x])=>[l,(t.match(x)||[]).length]).sort((a,c)=>c[1]-a[1])[0][0]}
 const themes=()=>Object.fromEntries(Object.entries({...THEMES,...cfg.themes}).filter(x=>x[1]).sort((a,b)=>themeName(a[0]).localeCompare(themeName(b[0]),lg)));
-const words=(t,l)=>(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).trim().replace(/\s+/g,' ')).filter(x=>x.replace(/\*/g,'').length>1&&!(l&&!cfg.themes?.[t]&&TRAP[l].includes(x))).map(x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')'));
+const toks=(t,l)=>(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).trim().replace(/\s+/g,' ')).filter(x=>x.replace(/\*/g,'').length>1&&!(l&&!cfg.themes?.[t]&&TRAP[l].includes(x)));
+const tokRx=x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')');
+const words=(t,l)=>toks(t,l).map(tokRx);
 /* Un paragraphe compte d'autant plus qu'il contient des mots différents du thème, souvent, et qu'il est court. */
-function themed(t){
-  const w=words(t);if(!w.length)return[];
+const themed=t=>scan(l=>words(t,l));
+function scan(f){ // f : expressions à chercher, selon la langue du livre
   const out=[],by={};
-  for(const b of books){const l=tongue(b),all=by[l]??=rx(words(t,l),'gu');b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
+  for(const b of books){const l=tongue(b);by[l]??=(w=>w.length?rx(w,'gu'):0)(f(l));const all=by[l];if(!all)continue;b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
     if(b._h.has(i)||s.length<15)return;const m=s.match(all);if(!m)return;
     const kinds=new Set(m.map(x=>x.slice(0,5))).size;
     out.push([b,i,(kinds*2+Math.min(m.length,8))/Math.sqrt(Math.max(s.length,300))])})}
@@ -1182,11 +1188,11 @@ document.addEventListener('selectionchange',()=>{const h=readSel();if(h){sel=h;b
 $('barb').addEventListener('pointerdown',e=>e.preventDefault());
 document.addEventListener('click',e=>{const w=e.target.closest?.('.hl');if(w&&!w.closest('.hit')&&getSelection().isCollapsed)bar(tr('Retirer le surlignage'),()=>dropH(w._h),{rect:()=>w.isConnected?w.getBoundingClientRect():null,gap:12});else if(!e.target.closest?.('#bar')&&getSelection().isCollapsed)bar()});
 /* une ligne de résultat, centrée sur le premier mot trouvé */
-function line(b,i,x,open){
+function line(b,i,x,open,where=ref(b,i)){
   const t=b.p[i],m=Math.max(0,norm(t).search(x)),d=el('span','read clamp');
   let a=m>70?t.indexOf(' ',m-50)+1:0;if(a>m)a=m;const z=Math.min(t.length,a+260);
   const w=el('span');paint(w,b,i,a,z,x);if(a)d.append('… ');d.append(w);
-  const li=el('li'),bt=btn('',open,'hit');bt.append(d,el('span','one',ref(b,i)));li.append(bt);return li;
+  const li=el('li'),bt=btn('',open,'hit');bt.append(d,where?el('span','one',where):'');li.append(bt);return li;
 }
 function more(){
   for(const[b,i]of hits.slice(shown,shown+30)){
@@ -1271,25 +1277,40 @@ function themesOf(x){
   return Object.keys(themes()).map(t=>{const w=words(t,l),m=w.length&&s.match(rx(w,'gu'));return[t,m?new Set(m.map(y=>y.slice(0,5))).size*2+Math.min(m.length,8):0]}).filter(y=>y[1]).sort((a,c)=>c[1]-a[1]).map(y=>y[0]);
 }
 /* par livre, les 3 passages les plus parlants ; à thème égal, ceux qui partagent des mots rares avec le passage passent devant */
-function crossed(t,x){
+function crossed(f,x){
   const own=new Set(norm(x.text).match(/\p{L}{5,}/gu)||[]),by=new Map();
-  for(const h of themed(t)){if(h[0].id===x.b)continue;const a=by.get(h[0])||[];if(a.length<60){a.push(h);by.set(h[0],a)}}
+  for(const h of scan(f)){if(h[0].id===x.b)continue;const a=by.get(h[0])||[];if(a.length<60){a.push(h);by.set(h[0],a)}}
   return[...by].map(([b,a])=>{
     const sets=a.map(([,i])=>new Set((b._n[i].match(/\p{L}{5,}/gu)||[]).filter(w=>own.has(w)))),df={};for(const s of sets)for(const w of s)df[w]=(df[w]||0)+1;
     const top=a.map((h,k)=>[h[1],h[2]*(1+.25*Math.min(4,[...sets[k]].filter(w=>df[w]<=Math.max(1,a.length*.2)).length))]).sort((p,q)=>q[1]-p[1]).slice(0,3);
     return[b,top.map(p=>p[0]),top[0][1]]}).sort((p,q)=>q[2]-p[2]);
 }
+/* mots des thèmes choisis réellement présents dans les autres livres, du plus au moins fréquent : [{t: forme affichée, k: mots du thème}] */
+function present(ts,x){
+  const seen=new Map(),known=new Map(),all=[...new Set(ts.flatMap(t=>toks(t)))].map(k=>[k,new RegExp('^(?:'+tokRx(k)+')$','u')]);
+  for(const b of books){if(b.id===x.b)continue;const l=tongue(b),w=ts.flatMap(t=>words(t,l));if(!w.length)continue;const re=rx(w,'gu');b._n??=b.p.map(norm);
+    b._n.forEach((s,i)=>{if(b._h.has(i))return;for(const m of s.matchAll(re)){let k=known.get(m[0]);if(k===undefined)known.set(m[0],k=all.find(y=>y[1].test(m[0]))?.[0]??null);if(k===null)continue;
+      const o=seen.get(k)||{n:0,f:new Map()},raw=s.length===b.p[i].length?b.p[i].slice(m.index,m.index+m[0].length):m[0];o.n++;o.f.set(raw,(o.f.get(raw)||0)+1);seen.set(k,o)}})}
+  return[...seen.values()].sort((a,c)=>c.n-a.n).map(o=>{const t=[...o.f].sort((a,c)=>c[1]-a[1])[0][0],n=norm(t);return{t,k:all.filter(y=>y[1].test(n)).map(y=>y[0])}});
+}
 function cross(x){
-  const d=$('cross'),mine=themesOf(x),list=mine.length?mine.slice(0,6):Object.keys(themes());let now;
-  const draw=t=>{now=t;for(const b of $('crth').children)b.setAttribute('aria-pressed',b.value===t);$('crall').hidden=!t;if(!t){$('crl').replaceChildren();return}
-    const res=crossed(t,x);
-    $('crl').replaceChildren(...res.flatMap(([b,a])=>{const u=el('ul','list tight'),w=rx(words(t,tongue(b)),'gu'),c=joinNames(cols().filter(c=>c.b.includes(b.id)));
-      u.append(...a.map(i=>line(b,i,w,()=>{const y=d.scrollTop;d.close();read(b,i,i,w);goBack=()=>{d.showModal();d.scrollTop=y}})));return[el('h3','',b.title+(c?' · '+c:'')),u]}));
-    if(!res.length)$('crl').append(el('p','note',tr('Tes autres livres ne disent rien sur ce thème.')));$('crl').firstChild.style.marginTop='16px'};
+  const d=$('cross'),mine=themesOf(x);let list=mine.length?mine.slice(0,6):Object.keys(themes()),on=mine.slice(0,1),found=[],off=new Set();
+  const flip=(b,yes)=>b.setAttribute('aria-pressed',yes);
+  const results=()=>{
+    const no=new Set(found.filter(o=>off.has(o.t)).flatMap(o=>o.k)),keep=found.filter(o=>!off.has(o.t)),f=l=>[...new Set(on.flatMap(t=>toks(t,l)))].filter(k=>!no.has(k)).map(tokRx),res=on.length&&keep.length?crossed(f,x):[];
+    $('crall').hidden=on.length!==1||off.size>0;$('crn').hidden=!found.length;$('crn').textContent=off.size?tr('Tout cocher'):tr('Tout décocher');
+    $('crl').replaceChildren(...res.flatMap(([b,a])=>{const u=el('ul','list tight'),w=rx(f(tongue(b)),'gu'),c=joinNames(cols().filter(c=>c.b.includes(b.id)));
+      u.append(...a.map(i=>line(b,i,w,()=>{const y=d.scrollTop;d.close();read(b,i,i,w);goBack=()=>{d.showModal();d.scrollTop=y}},[verse(b,i)?'':chapName(b,i),pageAt(b,i)&&'p. '+pageAt(b,i)].filter(Boolean).join(', '))));return[el('h3','',b.title+(c?' · '+c:'')),u]}));
+    if(!res.length)$('crl').append(el('p','note',!on.length?tr('Choisis au moins un thème.'):!found.length?tr('Tes autres livres ne disent rien sur ce thème.'):tr('Coche au moins un mot.')))};
+  const wordsRow=()=>$('crw').replaceChildren(...found.map(o=>{const b=btn(o.t,()=>{off.has(o.t)?off.delete(o.t):off.add(o.t);flip(b,!off.has(o.t));results()});b.type='button';flip(b,!off.has(o.t));return b}));
+  const draw=()=>{found=on.length?present(on,x).slice(0,18):[];off=new Set([...off].filter(t=>found.some(o=>o.t===t)));wordsRow();results()};
+  const chips=()=>{const rest=Object.keys(themes()).filter(t=>!list.includes(t));
+    $('crth').replaceChildren(...list.map(t=>{const b=btn(themeName(t),()=>{on=on.includes(t)?on.filter(y=>y!==t):[...on,t];flip(b,on.includes(t));draw()});b.type='button';b.value=t;flip(b,on.includes(t));return b}));
+    if(rest.length){const b=btn(tr('Autres thèmes…'),()=>{list=[...list,...rest];chips()},'new');b.type='button';$('crth').append(b)}};
   $('crq').textContent=mine.length?tr('Ce que tes autres livres disent des thèmes de ce passage.'):tr("Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.");
-  $('crth').replaceChildren(...list.map(t=>{const b=btn(themeName(t),()=>draw(t));b.type='button';b.value=t;return b}));
-  $('crall').onclick=()=>{d.close();theme=now;$('q').value='';$('qb').value='';shutTed();search();pos.recherche=0;location.hash='recherche'};
-  draw(mine[0]);d.showModal();d.scrollTop=0;
+  $('crn').onclick=()=>{off=off.size?new Set():new Set(found.map(o=>o.t));wordsRow();results()};
+  $('crall').onclick=()=>{d.close();theme=on[0];$('q').value='';$('qb').value='';shutTed();search();pos.recherche=0;location.hash='recherche'};
+  chips();draw();d.showModal();d.scrollTop=0;
 }
 
 /* ---------- affichage ---------- */
