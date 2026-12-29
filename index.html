@@ -38,6 +38,8 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 .ref{color:var(--soft);font-size:14px;margin:18px 0}
 .ref b{color:var(--ink);font-weight:500}
 .day{color:var(--soft);min-height:30px;margin-bottom:8px}
+.fmt{margin-top:10px;font-size:14px}
+#save{margin:32px 0 20px;padding:18px 16px;border:1px solid var(--line);border-radius:14px;display:grid;gap:12px}
 .list{list-style:none;margin:16px 0 0;padding:0}
 .list li{background:var(--sheet);border-radius:14px;padding:16px;margin-bottom:12px}
 .list .read{font-size:calc(var(--fs,16px) - 1px);line-height:1.6}
@@ -109,9 +111,10 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <section id="v-extrait">
   <div id="empty" hidden>
     <h1>Un passage de tes livres, chaque jour</h1>
-    <p>Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.</p>
+    <p>Importe tes livres. Leur texte reste sur cet appareil : rien n'est envoyé.</p>
     <p class="note" id="inst" style="margin-top:12px" hidden>Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.</p>
     <p class="row" style="margin-top:20px"><button class="go" data-a="pick">Importer des livres</button><button data-a="help" id="instb">Installer l'app</button></p>
+    <p class="note fmt">Formats supportés : EPUB sans DRM, DOCX</p>
   </div>
   <div id="card" hidden>
     <p class="day row" style="gap:0 8px"><span id="day"></span><button class="txt" data-a="leave" id="leaveb" hidden>Quitter le thème</button></p>
@@ -144,10 +147,14 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <section id="v-livres" hidden>
   <h1>Livres</h1>
   <p class="row"><button class="go" data-a="pick">Importer des livres</button></p>
+  <p class="note fmt">Formats supportés : EPUB sans DRM, DOCX</p>
   <ul class="list" id="books"></ul>
-  <p class="row" id="allrow"><button data-a="saveall">Sauvegarde complète</button></p>
-  <p class="note" style="margin-top:12px">EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.</p>
-  <p class="note" id="last" style="margin-top:12px" hidden></p>
+  <section id="save" aria-labelledby="savet">
+    <h2 id="savet">Sauvegarde</h2>
+    <p class="note" id="last" hidden></p>
+    <p class="row"><button class="go" data-a="saveall" id="allb">Sauvegarde complète</button><button data-a="pick">Restaurer</button></p>
+    <p class="note">Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.</p>
+  </section>
   <p class="note" id="state" style="margin-top:12px"></p>
 </section>
 <input id="file" type="file" multiple hidden>
@@ -182,6 +189,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien. {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Formats supportés : EPUB sans DRM, DOCX":"Supported formats: DRM-free EPUB, DOCX","Sauvegarde":"Backup","Restaurer":"Restore","Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"A single file holds books, favourites, highlights and themes. Restore it to get everything back, here or on another device. Keep it to yourself: it contains the text of the books.",
 "Réglages":"Settings","Les extraits s'affichent à cette taille.":"Passages are shown at this size.",
 "Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Install the app first, then open it from its icon to import your books: it has its own storage.",
 "Aide et installation":"Help and installation",
@@ -210,13 +218,12 @@ const EN={
 "Clique sur l'icône d'installation, à droite dans la barre d'adresse.":"Click the install icon, on the right of the address bar.",
 "Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».":"If it isn't there, in Edge: “…” menu, “More tools”, “Apps”, then “Install this site as an app”.",
 "Un passage de tes livres, chaque jour":"A passage from your books, every day",
-"Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.":"Import your EPUB or DOCX files. Their text stays on this device: nothing is sent anywhere.",
+"Importe tes livres. Leur texte reste sur cet appareil : rien n'est envoyé.":"Import your books. Their text stays on this device: nothing is sent anywhere.",
 "Importer des livres":"Import books","Quitter le thème":"Leave theme","Un autre":"Another","Garder":"Keep","Gardé ✓":"Kept ✓","Lire autour":"In context","Copier":"Copy","Copié ✓":"Copied ✓","Copie refusée":"Copy refused",
 "Précédent":"Previous","Extrait du jour":"Passage of the day","Écarter ce chapitre":"Skip this chapter","Sauvegarder":"Back up","Plus tard":"Later",
 "Chercher":"Search","Un ou plusieurs mots":"One or more words","Mots à chercher":"Words to search for","Livre":"Book","Extrait au hasard":"Random passage","Mots":"Words","Nom du thème":"Theme name","Mots du thème":"Theme words","paix, seren*, calme*":"peace, seren*, calm*",
 "Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Separate words with commas. An asterisk accepts any ending: “seren*” finds serene and serenity. Accents are ignored.",
 "Enregistrer":"Save","Annuler":"Cancel","Afficher plus":"Show more","Favoris":"Favourites","Passages":"Passages","Surlignages":"Highlights","Filtrer":"Filter","Filtrer la liste":"Filter the list","Ordre":"Order","Récents":"Recent","Par livre":"By book","Tout copier":"Copy all","Livres":"Books","Sauvegarde complète":"Full backup",
-"EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.":"DRM-free EPUB, or DOCX. A full backup puts books, favourites, highlights and themes in a single file: import it here to get everything back. Keep it to yourself, as it contains the text of the books.",
 "Couleurs":"Colours","Auto":"Auto","Clair":"Light","Nuit":"Night","Auto suit le mode sombre de l'appareil.":"Auto follows the device's dark mode.","Langue de l'app":"App language","Taille du texte":"Text size","Réduire le texte":"Smaller text","Agrandir le texte":"Larger text","Sections":"Sections","Extrait":"Passage","Lecture":"Reading","Fermer":"Close","Chapitre":"Chapter",
 "Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.":"Saving failed ({0}): books and favourites will be lost when the page closes.",
 "ce n'est pas un fichier EPUB ou DOCX valide":"this is not a valid EPUB or DOCX file","ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici":"this book is locked (DRM), so its text cannot be read here","document Word illisible":"unreadable Word document","ce n'est pas une sauvegarde de favoris":"this is not a Florilège backup","format non pris en charge, choisis un EPUB ou un DOCX":"unsupported format, choose an EPUB or a DOCX","il faut iOS 16.4 ou plus récent":"iOS 16.4 or later is needed","ce n'est ni un EPUB ni un DOCX":"this is neither an EPUB nor a DOCX","aucun texte trouvé (peut-être un livre fait d'images)":"no text found (the book may be made of images)","fichier illisible":"unreadable file",
@@ -236,6 +243,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Formats supportés : EPUB sans DRM, DOCX":"Formati supportati: EPUB senza DRM, DOCX","Sauvegarde":"Backup","Restaurer":"Ripristina","Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"Un solo file riunisce libri, preferiti, evidenziazioni e temi. Ripristinalo per ritrovare tutto, qui o su un altro dispositivo. Tienilo per te: contiene il testo dei libri.",
 "Réglages":"Impostazioni","Les extraits s'affichent à cette taille.":"I brani appaiono in questa dimensione.",
 "Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Installa prima l'app, poi aprila dalla sua icona per importare i tuoi libri: ha una memoria propria.",
 "Aide et installation":"Aiuto e installazione",
@@ -264,7 +272,7 @@ const IT={
 "Clique sur l'icône d'installation, à droite dans la barre d'adresse.":"Fai clic sull'icona di installazione, a destra nella barra degli indirizzi.",
 "Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».":"Se non c'è, in Edge: menu «…», «Altri strumenti», «Applicazioni», poi «Installa questo sito come app».",
 "Un passage de tes livres, chaque jour":"Un brano dei tuoi libri, ogni giorno",
-"Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.":"Importa i tuoi file EPUB o DOCX. Il testo resta su questo dispositivo: non viene inviato nulla.",
+"Importe tes livres. Leur texte reste sur cet appareil : rien n'est envoyé.":"Importa i tuoi libri. Il testo resta su questo dispositivo: non viene inviato nulla.",
 "Importer des livres":"Importa libri",
 "Quitter le thème":"Lascia il tema",
 "Un autre":"Un altro",
@@ -303,7 +311,6 @@ const IT={
 "Tout copier":"Copia tutto",
 "Livres":"Libri",
 "Sauvegarde complète":"Backup completo",
-"EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.":"EPUB senza DRM oppure DOCX. Il backup completo riunisce libri, preferiti, evidenziazioni e temi in un solo file: importalo qui per ritrovare tutto. Tienilo per te, perché contiene il testo dei libri.",
 "Couleurs":"Colori",
 "Auto":"Auto",
 "Clair":"Chiaro",
@@ -823,7 +830,7 @@ async function state(){
 function render(){
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.value===langPref());
   for(const b of $('looks').children)b.setAttribute('aria-pressed',b.value===look());
-  if(ready&&books.length)seen({n:books.length});state();$('allrow').hidden=!books.length;
+  if(ready&&books.length)seen({n:books.length});state();$('allb').hidden=!books.length;
   document.documentElement.style.setProperty('--fs',cfg.fs+'px');
   $('empty').hidden=!!books.length;$('card').hidden=!books.length;
   if(books.length){
