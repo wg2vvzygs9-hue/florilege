@@ -69,7 +69,7 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px
 .full{padding:4px 16px 12px}
 .full .row{gap:2px;margin:8px 0 0 -8px}
 #bar,#toast{position:fixed;left:0;right:0;margin:auto;width:max-content;max-width:calc(100% - 32px);z-index:5;display:flex;align-items:center;gap:6px;background:var(--act);color:var(--onact);border-radius:24px;padding:4px 6px 4px 18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));box-shadow:0 3px 14px #4b435033}
-#bar{padding:4px}#bar button,#toast button{border:0;background:none;color:var(--onact);font-weight:600}
+#toast button{flex:none}#bar{padding:4px}#bar button,#toast button{border:0;background:none;color:var(--onact);font-weight:600}
 .note{color:var(--soft);font-size:15px}
 #msg{background:var(--sheet);border-radius:12px;padding:12px 16px;margin-bottom:16px;white-space:pre-line}
 nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bar);display:flex;justify-content:center;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
@@ -91,7 +91,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #remind button{font-size:14px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
 #help,#prefs{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
-#help h2,#prefs h2{margin-bottom:8px}#prefs h3{font:inherit;margin:14px 0 8px}#prefs .read{margin:12px 0 18px}#prefs .tabs{background:var(--bg)}#prefs [data-a^=fs]{background:var(--sheet);color:var(--key);font-weight:600}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
+#help h2,#prefs h2{margin-bottom:8px}#prefs h3{font:inherit;margin:14px 0 8px}#prefs .read{margin:12px 0 18px}#prefs .tabs{background:var(--bg)}#langs{display:grid;grid-template-columns:repeat(6,1fr)}#langs button{grid-column:span 2}#langs button:nth-child(n+4){grid-column:span 3}#prefs [data-a^=fs]{background:var(--sheet);color:var(--key);font-weight:600}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
 #help summary{padding:11px 0;font-weight:600;color:var(--key);cursor:pointer}
 #help ol{margin:0 0 14px;padding-left:22px;font-size:15px}#help li{margin-bottom:6px}#help .note{margin-bottom:12px}.foot{justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--sheet)}
 #ask::backdrop,#help::backdrop,#prefs::backdrop{background:#2a1e1a80}
@@ -178,7 +178,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
 <p class="note">Auto suit le mode sombre de l'appareil.</p>
 <h3 id="langl">Langue de l'app</h3>
-<div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="en" lang="en">English</button><button data-a="lang" value="it" lang="it">Italiano</button></div>
+<div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="de" lang="de">Deutsch</button><button data-a="lang" value="it" lang="it">Italiano</button><button data-a="lang" value="en" lang="en">English</button></div>
 <div class="row foot"><button class="go" data-a="shut">Fermer</button></div></dialog>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Lecture" hidden><header><button data-a="close">Fermer</button><select id="toc" aria-label="Chapitre"></select></header><div id="rbody" class="read"></div></div>
 <script>
@@ -187,7 +187,7 @@ const $=i=>document.getElementById(i);
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
-   Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien. {0}, {1}… sont remplacés par les valeurs. */
+   Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
 "Formats supportés : EPUB sans DRM, DOCX":"Supported formats: DRM-free EPUB, DOCX","Sauvegarde":"Backup","Restaurer":"Restore","Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"A single file holds books, favourites, highlights and themes. Restore it to get everything back, here or on another device. Keep it to yourself: it contains the text of the books.",
 "Réglages":"Settings","Les extraits s'affichent à cette taille.":"Passages are shown at this size.",
@@ -443,17 +443,222 @@ const IT={
 "Souffle et énergie":"Respiro ed energia",
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
+const DE={
+"Formats supportés : EPUB sans DRM, DOCX":"Unterstützte Formate: EPUB ohne DRM, DOCX",
+"Sauvegarde":"Sicherung",
+"Restaurer":"Wiederherstellen",
+"Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"Eine einzige Datei enthält Bücher, Favoriten, Markierungen und Themen. Stell sie wieder her, um alles zurückzubekommen, hier oder auf einem anderen Gerät. Behalte sie für dich: Sie enthält den Text der Bücher.",
+"Réglages":"Einstellungen",
+"Les extraits s'affichent à cette taille.":"Auszüge erscheinen in dieser Grösse.",
+"Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Installiere zuerst die App und öffne sie dann über ihr Symbol, um deine Bücher zu importieren: Sie hat einen eigenen Speicher.",
+"Aide et installation":"Hilfe und Installation",
+"Installer l'app":"App installieren",
+"Installer Florilège":"Florilège installieren",
+"iPhone et iPad":"iPhone und iPad",
+"Android":"Android",
+"Mac":"Mac",
+"PC Windows":"Windows-PC",
+"Partager l'app":"App teilen",
+"L'app s'installe depuis le navigateur, sans compte ni magasin d'applications. Elle marche ensuite hors ligne.":"Die App wird über den Browser installiert, ohne Konto und ohne App-Store. Danach funktioniert sie auch offline.",
+"Le nom des menus peut varier un peu selon la version. Chacun importe ses propres livres : ils restent sur son appareil.":"Die Menünamen können je nach Version leicht abweichen. Alle importieren ihre eigenen Bücher, die auf dem eigenen Gerät bleiben.",
+"Ouvre cette page dans Safari.":"Öffne diese Seite in Safari.",
+"Touche Partager (le carré avec une flèche vers le haut). S'il n'est pas visible, touche d'abord « ••• ».":"Tippe auf «Teilen» (das Quadrat mit dem Pfeil nach oben). Falls es nicht sichtbar ist, tippe zuerst auf «•••».",
+"Fais défiler, puis choisis « Sur l'écran d'accueil ». S'il manque, ajoute-le tout en bas avec « Modifier les actions ».":"Scrolle nach unten und wähle «Zu Home-Bildschirm hinzufügen». Fehlt es, füge es ganz unten über «Aktionen bearbeiten» hinzu.",
+"Si « Ouvrir comme app web » apparaît, laisse-le activé, puis touche « Ajouter ».":"Falls «Als Web-App öffnen» erscheint, lass es eingeschaltet und tippe auf «Hinzufügen».",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans Safari.":"Öffne Florilège über das neue Symbol und importiere deine Bücher dort, nicht in Safari.",
+"Ouvre cette page dans Chrome.":"Öffne diese Seite in Chrome.",
+"Touche le menu ⋮, puis « Installer et créer un raccourci » (ou « Ajouter à l'écran d'accueil »).":"Tippe auf das Menü ⋮ und dann auf «Installieren und Verknüpfung erstellen» (oder «Zum Startbildschirm hinzufügen»).",
+"Confirme avec « Installer ».":"Bestätige mit «Installieren».",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres.":"Öffne Florilège über das neue Symbol und importiere deine Bücher.",
+"Dans Safari (macOS Sonoma ou plus récent) : menu Fichier, puis « Ajouter au Dock ».":"In Safari (macOS Sonoma oder neuer): Menü «Ablage», dann «Zum Dock hinzufügen».",
+"Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».":"In Chrome: Menü ⋮, «Streamen, speichern und teilen», dann «Seite als App installieren».",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans le navigateur.":"Öffne Florilège über das neue Symbol und importiere deine Bücher dort, nicht im Browser.",
+"Ouvre cette page dans Edge ou Chrome.":"Öffne diese Seite in Edge oder Chrome.",
+"Clique sur l'icône d'installation, à droite dans la barre d'adresse.":"Klicke auf das Installationssymbol rechts in der Adressleiste.",
+"Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».":"Falls es dort nicht ist, in Edge: Menü «…», «Weitere Tools», «Apps», dann «Diese Website als App installieren».",
+"Un passage de tes livres, chaque jour":"Jeden Tag ein Auszug aus deinen Büchern",
+"Importe tes livres. Leur texte reste sur cet appareil : rien n'est envoyé.":"Importiere deine Bücher. Ihr Text bleibt auf diesem Gerät: Nichts wird übertragen.",
+"Importer des livres":"Bücher importieren",
+"Quitter le thème":"Thema verlassen",
+"Un autre":"Weiter",
+"Garder":"Behalten",
+"Gardé ✓":"Behalten ✓",
+"Lire autour":"Kontext",
+"Copier":"Kopieren",
+"Copié ✓":"Kopiert ✓",
+"Copie refusée":"Kopieren verweigert",
+"Précédent":"Zurück",
+"Extrait du jour":"Auszug des Tages",
+"Écarter ce chapitre":"Dieses Kapitel ausschliessen",
+"Sauvegarder":"Sichern",
+"Plus tard":"Später",
+"Chercher":"Suchen",
+"Un ou plusieurs mots":"Ein oder mehrere Wörter",
+"Mots à chercher":"Suchwörter",
+"Livre":"Buch",
+"Extrait au hasard":"Zufälliger Auszug",
+"Mots":"Wörter",
+"Nom du thème":"Name des Themas",
+"Mots du thème":"Wörter des Themas",
+"paix, seren*, calme*":"friede*, ruhe, gelassen*",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Trenne die Wörter mit Kommas. Ein Sternchen erlaubt jede Endung: «fried*» findet Friede und friedlich. Akzente und Umlautpunkte zählen nicht.",
+"Enregistrer":"Speichern",
+"Annuler":"Abbrechen",
+"Afficher plus":"Mehr anzeigen",
+"Favoris":"Favoriten",
+"Passages":"Stellen",
+"Surlignages":"Markierungen",
+"Filtrer":"Filtern",
+"Filtrer la liste":"Liste filtern",
+"Ordre":"Reihenfolge",
+"Récents":"Neueste",
+"Par livre":"Nach Buch",
+"Tout copier":"Alles kopieren",
+"Livres":"Bücher",
+"Sauvegarde complète":"Vollständige Sicherung",
+"Couleurs":"Farben",
+"Auto":"Auto",
+"Clair":"Hell",
+"Nuit":"Nacht",
+"Auto suit le mode sombre de l'appareil.":"Auto folgt dem Dunkelmodus des Geräts.",
+"Langue de l'app":"Sprache der App",
+"Taille du texte":"Textgrösse",
+"Réduire le texte":"Text verkleinern",
+"Agrandir le texte":"Text vergrössern",
+"Sections":"Bereiche",
+"Extrait":"Auszug",
+"Lecture":"Lesen",
+"Fermer":"Schliessen",
+"Chapitre":"Kapitel",
+"Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.":"Speichern nicht möglich ({0}): Bücher und Favoriten gehen beim Schliessen der Seite verloren.",
+"ce n'est pas un fichier EPUB ou DOCX valide":"das ist keine gültige EPUB- oder DOCX-Datei",
+"ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici":"dieses Buch ist geschützt (DRM), sein Text ist hier nicht lesbar",
+"document Word illisible":"Word-Dokument nicht lesbar",
+"ce n'est pas une sauvegarde de favoris":"das ist keine Sicherung von Florilège",
+"format non pris en charge, choisis un EPUB ou un DOCX":"Format nicht unterstützt, wähle eine EPUB- oder DOCX-Datei",
+"il faut iOS 16.4 ou plus récent":"iOS 16.4 oder neuer ist nötig",
+"ce n'est ni un EPUB ni un DOCX":"das ist weder eine EPUB- noch eine DOCX-Datei",
+"aucun texte trouvé (peut-être un livre fait d'images)":"kein Text gefunden (vielleicht besteht das Buch aus Bildern)",
+"fichier illisible":"Datei nicht lesbar",
+"Lecture de « {0} »…":"«{0}» wird gelesen…",
+"{0} livre(s) rétabli(s).":"Wiederhergestellte Bücher: {0}.",
+"{0} favori(s) et {1} surlignage(s) ajouté(s).":"Hinzugefügte Favoriten: {0}. Hinzugefügte Markierungen: {1}.",
+"« {0} » est déjà là.":"«{0}» ist schon da.",
+"« {0} » importé : {1} paragraphes, {2} chapitres.":"«{0}» importiert: {1} Absätze, {2} Kapitel.",
+"« {0} » : {1}.":"«{0}»: {1}.",
+"Attention : l'enregistrement a échoué, tout sera perdu à la fermeture.":"Achtung: Das Speichern ist fehlgeschlagen, beim Schliessen geht alles verloren.",
+"Quitter le thème {0}":"Thema {0} verlassen",
+"Nouveau thème":"Neues Thema",
+"Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.":"Gib ein oder mehrere Wörter ein (in Anführungszeichen: genauer Ausdruck) oder wähle ein Thema.",
+"Importe d'abord un livre dans « Livres ».":"Importiere zuerst ein Buch unter «Bücher».",
+"{0} passage":"{0} Stelle",
+"{0} passages":"{0} Stellen",
+"{0}, les plus parlants d'abord":"{0}, die treffendsten zuerst",
+"Aucun passage. Ajoute des mots à ce thème avec « Mots ».":"Keine Stelle gefunden. Füge diesem Thema mit «Wörter» weitere Wörter hinzu.",
+"Aucun passage. Essaie un mot plus court, ou dans la langue du livre.":"Keine Stelle gefunden. Versuche ein kürzeres Wort oder eines in der Sprache des Buches.",
+"Mots d'origine":"Ursprüngliche Wörter",
+"Supprimer":"Löschen",
+"Surlignage retiré.":"Markierung entfernt.",
+"Surligner":"Markieren",
+"Retirer le surlignage":"Markierung entfernen",
+"Début":"Anfang",
+"Plus haut":"Davor",
+"Suite":"Weiter",
+"Ouvert depuis l'icône.":"Über das Symbol geöffnet.",
+"Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Im Browser geöffnet, dessen Bücher von denen des Symbols getrennt sind.",
+"Protection contre l'effacement : accordée par l'appareil.":"Schutz vor dem Löschen: vom Gerät gewährt.",
+"Protection contre l'effacement : non accordée par l'appareil.":"Schutz vor dem Löschen: vom Gerät nicht gewährt.",
+"Thème : {0}":"Thema: {0}",
+"Au hasard":"Zufällig",
+"Aucun extrait disponible : active un livre dans « Livres », ou rétablis des chapitres écartés.":"Kein Auszug verfügbar: Aktiviere ein Buch unter «Bücher» oder stelle ausgeschlossene Kapitel wieder her.",
+"Tous les livres":"Alle Bücher",
+"Titre du livre":"Titel des Buches",
+"Dans les extraits ✓":"In Auszügen ✓",
+"Hors des extraits":"Nicht in Auszügen",
+"Lire":"Lesen",
+"Rétablir {0} chapitre(s)":"Kapitel wiederherstellen ({0})",
+"Retirer":"Entfernen",
+"Retirer ce livre ?":"Dieses Buch entfernen?",
+"« {0} » sera effacé de l'app. Tes favoris et surlignages restent.":"«{0}» wird aus der App gelöscht. Deine Favoriten und Markierungen bleiben.",
+"« {0} » retiré. Tes favoris sont conservés.":"«{0}» entfernt. Deine Favoriten bleiben erhalten.",
+"{0} paragraphes":"{0} Absätze",
+"{0} chapitres":"{0} Kapitel",
+"{0} débuts d'extraits":"{0} mögliche Auszüge",
+"Passages ({0})":"Stellen ({0})",
+"Surlignages ({0})":"Markierungen ({0})",
+"Rien ne correspond à ce filtre.":"Nichts entspricht diesem Filter.",
+"Les passages que tu gardes apparaissent ici, avec leur référence.":"Hier erscheinen die Stellen, die du behältst, mit ihrer Quellenangabe.",
+"Sélectionne des mots dans un extrait ou dans la lecture, puis touche « Surligner ».":"Wähle Wörter in einem Auszug oder beim Lesen aus und tippe dann auf «Markieren».",
+"Replier":"Einklappen",
+"Retirer ce surlignage ?":"Diese Markierung entfernen?",
+"Retirer ce favori ?":"Diesen Favoriten entfernen?",
+"« {0} »":"«{0}»",
+"Favori retiré.":"Favorit entfernt.",
+"Ce passage ne sera plus dans ta liste de favoris.":"Diese Stelle ist dann nicht mehr in deinen Favoriten.",
+"1 livre":"1 Buch",
+"{0} livres":"{0} Bücher",
+"1 changement":"1 Änderung",
+"{0} changements":"{0} Änderungen",
+"{0} et {1}":"{0} und {1}",
+"{0} non sauvegardés":"{0} nicht gesichert",
+"{0} non sauvegardé":"{0} nicht gesichert",
+"Dernière sauvegarde : {0}, avec des changements depuis.":"Letzte Sicherung: {0}, seither mit Änderungen.",
+"Dernière sauvegarde : {0}. Tout est à jour.":"Letzte Sicherung: {0}. Alles ist aktuell.",
+"favoris":"favoriten",
+"complet":"vollstaendig",
+"Ce livre n'a pas de chapitres repérés à cet endroit.":"An dieser Stelle des Buches wurde kein Kapitel erkannt.",
+"Écarter ce chapitre ?":"Dieses Kapitel ausschliessen?",
+"« {0} » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.":"«{0}» wird nicht mehr als Auszug vorgeschlagen. Unter «Bücher» kannst du es wiederherstellen.",
+"Écarter":"Ausschliessen",
+"« {0} » ne sera plus proposé.":"«{0}» wird nicht mehr vorgeschlagen.",
+"Aucun extrait assez long pour ce thème.":"Kein genügend langer Auszug zu diesem Thema.",
+"Revenir aux mots d'origine ?":"Zu den ursprünglichen Wörtern zurück?",
+"Supprimer ce thème ?":"Dieses Thema löschen?",
+"« {0} » : tes changements seront perdus.":"«{0}»: Deine Änderungen gehen verloren.",
+"« {0} » disparaîtra de la liste.":"«{0}» verschwindet aus der Liste.",
+"Revenir":"Zurücksetzen",
+"Mots d'origine rétablis.":"Ursprüngliche Wörter wiederhergestellt.",
+"Thème supprimé.":"Thema gelöscht.",
+"Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Der Speicher konnte nicht gelesen werden ({0}). Deine Bücher sind vielleicht noch da: Schliesse die App ganz und öffne sie wieder, bevor du neu importierst.",
+"L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"Das Gerät hat die hier gespeicherten Bücher gelöscht ({0}). Importiere deine vollständige Sicherung oder deine Dateien.",
+"Amitié":"Freundschaft",
+"Amour":"Liebe",
+"Colère":"Zorn",
+"Couple et mariage":"Partnerschaft und Ehe",
+"Courage et volonté":"Mut und Wille",
+"Désir et attachement":"Verlangen und Anhaftung",
+"Ego et humilité":"Ego und Demut",
+"Foi et confiance":"Glaube und Vertrauen",
+"Gratitude":"Dankbarkeit",
+"Habitudes":"Gewohnheiten",
+"Intuition et discernement":"Intuition und Unterscheidungskraft",
+"Joie":"Freude",
+"Karma":"Karma",
+"Mal et tentation":"Das Böse und Versuchung",
+"Maître et disciple":"Meister und Jünger",
+"Méditation":"Meditation",
+"Mort et au-delà":"Tod und Jenseits",
+"Paix intérieure":"Innerer Friede",
+"Pardon":"Vergebung",
+"Peur et anxiété":"Furcht und Angst",
+"Prière":"Gebet",
+"Santé et guérison":"Gesundheit und Heilung",
+"Service et don de soi":"Dienen und Hingabe",
+"Silence et solitude":"Stille und Einsamkeit",
+"Souffle et énergie":"Atem und Energie",
+"Souffrance et épreuves":"Leid und Prüfungen",
+"Travail et réussite":"Arbeit und Erfolg"};
 const langPref=()=>{try{return localStorage.getItem('florilege-langue')||'auto'}catch{return self.langNow||'auto'}};
-let lg='fr';const DICT={en:EN,it:IT};
+let lg='fr';const DICT={en:EN,it:IT,de:DE};
 const tr=(k,...v)=>{const x=DICT[lg]?DICT[lg][k]:k;if(x==null)console.error('traduction manquante ('+lg+') : '+k);return(x??k).replace(/« /g,'«\u00a0').replace(/ (?=[»:;?!])/g,'\u00a0').replace(/\{(\d)\}/g,(_,n)=>v[n])};
-const loc=()=>({en:'en-GB',it:'it-IT'})[lg]||'fr-CH',num=n=>n.toLocaleString(loc());
+const loc=()=>({en:'en-GB',it:'it-IT',de:'de-CH'})[lg]||'fr-CH',num=n=>n.toLocaleString(loc());
 const themeName=k=>Object.hasOwn(THEMES,k)?tr(k):k;
 /* textes fixes de la page : l'original français est retenu, puis traduit à chaque changement de langue */
 const fixed=[];
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/\p{L}{2}/u.test(n.data)&&!n.parentElement.closest('script,style,#langs'))fixed.push([n,'data',n.data.trim()]);
 for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))fixed.push([e,a,e.getAttribute(a)])}
 function speak(){
-  const l=langPref(),dev=(navigator.language||'fr').slice(0,2).toLowerCase();lg=l!=='auto'?l:dev==='fr'||dev==='it'?dev:'en';document.documentElement.lang=lg;
+  const l=langPref(),dev=(navigator.language||'fr').slice(0,2).toLowerCase();lg=l!=='auto'?l:dev==='fr'||DICT[dev]?dev:'en';document.documentElement.lang=lg;
   for(const[n,a,k]of fixed)a==='data'?n.data=tr(k):n.setAttribute(a,tr(k));
 }
 speak();
@@ -645,36 +850,36 @@ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/oe|œ/g,'(?:oe|œ)
 const L='[\\p{L}\\p{N}]',rx=(a,f='u')=>new RegExp('(?<!'+L+')(?:'+a.join('|')+')',f);
 /* Thèmes : mots français et anglais ; * = toutes les fins. Modifiables dans l'app (cfg.themes). */
 const THEMES={
-'Amitié':'ami, amis, amie, amies, amiti*, friend*, compagnon*, amico, amici, amica, amiche, amicizi*, compagno, compagni',
-'Amour':'amour*, aimer, aimez, aime, aimant*, tendresse, compassion*, love, loving*, compassionate, amore, amori, amare, amate, ama, amato, amata, amorevol*, tenerezza',
-'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emport*, anger, angry, wrath, hatred, resentment, collera, rabbia, ira, irat*, odio, odia*, risentiment*, rancor*, furia, furios*',
-'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*, matrimoni*, marito, mariti, moglie, mogli, spos*, coniug*, coppia, coppie, divorzi*',
-'Courage et volonté':'courage*, volonte, volontes, determination*, persever*, bravoure, vaillan*, tenacite, willpower, will power, determined, coraggi*, volonta, determinazion*, tenacia',
-'Désir et attachement':'desir*, attachement*, detachement*, convoit*, passion*, envie, envies, avidit*, desire*, attachment*, craving*, greed*, desider*, attaccament*, distacco, brama, brame, bramos*',
-'Ego et humilité':'ego, ego*sme, ego*ste, egotis*, orgueil*, humilit*, humble*, vanite*, pride, humility, selfish*, egois*, orgogli*, superbia, umil*, vanita',
-'Foi et confiance':'foi, croyance*, confiance*, confian*, faith*, trust*, belief*, fede, fiduci*, credenz*',
-'Gratitude':'gratitude*, reconnaissan*, action de grace*, actions de grace*, rendre grace*, remerci*, grateful*, thankful*, thanksgiving, gratitudin*, riconoscen*, ringrazi*, render* grazie',
-'Habitudes':'habitude*, habituel*, bad habit*, good habit*, autodiscipline*, self-discipline, self-control, maitrise de soi, abitudin*, abitual*, autodisciplina, autocontrollo, padronanza di se',
-'Intuition et discernement':'intuiti*, discern*, voix interieure, sagesse, discriminat*, wisdom, inner voice, intuizion*, saggezza, sapienza, voce interiore',
-'Joie':'joie*, joyeu*, bonheur, heureu*, beatitude*, felicit*, bliss*, joy, joys, joyful*, joyous*, happiness, happy, gioia, gioie, gioios*, beatitudin*, felice, felici, letizia',
-'Karma':'karma*, cause et effet, cause et de l\'effet, destin*, cause and effect, destiny, causa ed effetto, causa e effetto',
-'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male',
-'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters, maestro, maestri, discepol*',
-'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueill*, ecsta*, concentrazion*, estasi, raccogliment*',
-'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*, morte, morti, morire, muore, muoiono, rinascit*, aldila',
-'Paix intérieure':'paix, calme*, seren*, tranquil*, quietude*, apais*, peace*, calm*, pace, quiete',
-'Pardon':'pardon*, misericord*, clemen*, indulgen*, forgiv*, mercy, merciful*, perdon*',
-'Peur et anxiété':'peur*, crainte*, craindre, craignez, craint*, angoiss*, anxi*, inquiet*, souci, soucis, effroi, terreur*, effray*, fear*, worr*, terror*, paur*, timor*, temere, ansia, ansie, ansios*, angosci*, preoccup*, terror*',
-'Prière':'priere*, prier, priez, prie, prient, supplic*, invocation*, invoqu*, prayer*, pray, praying, prayed, preghier*, pregare, pregate, prega, pregando, invocazion*',
-'Santé et guérison':'sante, gueri*, maladi*, malade*, remede*, health*, heal*, disease*, sickness*, salute, guarigion*, guarir*, guarisc*, malatti*, malat*, rimedi*',
-'Service et don de soi':'servir, service desinteress*, altrui*, charite*, desinteress*, generos*, genereu*, donner aux autres, service to others, serve, serving, unselfish*, generous*, charity, servire, servizio, altruis*, carita, disinteressat*',
-'Silence et solitude':'silence*, silencieu*, solitude*, solitaire*, seclusion, silent*, solitary, silenzi*, solitudin*, solitari*',
-'Souffle et énergie':'souffle, souffles, respir*, pranayama*, prana*, energie vitale, force vitale, kundalini, colonne vertebrale, breath*, life force, life energy, spine, spinal, soffio, energia vitale, forza vitale, spina dorsale, colonna vertebrale',
-'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery, soffr*, sofferen*, dolor*, avversita, tristezza, infelic*, miseria',
-'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity, lavor*, successo, successi, falliment*, insuccess*'};
+'Amitié':'ami, amis, amie, amies, amiti*, friend*, compagnon*, amico, amici, amica, amiche, amicizi*, compagno, compagni, freund*',
+'Amour':'amour*, aimer, aimez, aime, aimant*, tendresse, compassion*, love, loving*, compassionate, amore, amori, amare, amate, ama, amato, amata, amorevol*, tenerezza, liebe*, lieben*, geliebt*, nachstenliebe, mitgefuhl*, zartlich*',
+'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emport*, anger, angry, wrath, hatred, resentment, collera, rabbia, ira, irat*, odio, odia*, risentiment*, rancor*, furia, furios*, zorn*, wut, wutend*, arger*, hass, hassen, groll*, bitterkeit',
+'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*, matrimoni*, marito, mariti, moglie, mogli, spos*, coniug*, coppia, coppie, divorzi*, ehe, ehen, ehemann*, ehefrau*, ehepaar*, ehepartner*, heirat*, verheiratet*, gatte, gatten, gattin, hochzeit*, scheidung*',
+'Courage et volonté':'courage*, volonte, volontes, determination*, persever*, bravoure, vaillan*, tenacite, willpower, will power, determined, coraggi*, volonta, determinazion*, tenacia, mut, mutig*, tapfer*, wille, willen, willenskraft, ausdauer*, entschlossen*, beharrlich*',
+'Désir et attachement':'desir*, attachement*, detachement*, convoit*, passion*, envie, envies, avidit*, desire*, attachment*, craving*, greed*, desider*, attaccament*, distacco, brama, brame, bramos*, verlangen*, begierde*, begehr*, sehnsucht*, anhaft*, gier, gierig*, neid, wunsch, wunsche, wunschen',
+'Ego et humilité':'ego, ego*sme, ego*ste, egotis*, orgueil*, humilit*, humble*, vanite*, pride, humility, selfish*, egois*, orgogli*, superbia, umil*, vanita, egois*, stolz*, hochmut*, eitel*, demut*, demutig*, bescheiden*, selbstsucht*',
+'Foi et confiance':'foi, croyance*, confiance*, confian*, faith*, trust*, belief*, fede, fiduci*, credenz*, glaube, glauben, glaubig*, vertrau*, zuversicht*',
+'Gratitude':'gratitude*, reconnaissan*, action de grace*, actions de grace*, rendre grace*, remerci*, grateful*, thankful*, thanksgiving, gratitudin*, riconoscen*, ringrazi*, render* grazie, dankbar*, danken, dankt, dank, danksagung*',
+'Habitudes':'habitude*, habituel*, bad habit*, good habit*, autodiscipline*, self-discipline, self-control, maitrise de soi, abitudin*, abitual*, autodisciplina, autocontrollo, padronanza di se, gewohnheit*, selbstbeherrschung, selbstdisziplin',
+'Intuition et discernement':'intuiti*, discern*, voix interieure, sagesse, discriminat*, wisdom, inner voice, intuizion*, saggezza, sapienza, voce interiore, unterscheidung*, weisheit*, innere stimme, inneren stimme, einsicht*',
+'Joie':'joie*, joyeu*, bonheur, heureu*, beatitude*, felicit*, bliss*, joy, joys, joyful*, joyous*, happiness, happy, gioia, gioie, gioios*, beatitudin*, felice, felici, letizia, freude*, freudig*, frohlich*, gluck, glucklich*, gluckselig*, selig*, wonne*',
+'Karma':'karma*, cause et effet, cause et de l\'effet, destin*, cause and effect, destiny, causa ed effetto, causa e effetto, ursache und wirkung, schicksal*',
+'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male, versuchung*, sunde*, sundig*, teufel*, damon*, bose, bosen, boses, ubel',
+'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters, maestro, maestri, discepol*, meister*, jungern, schuler*',
+'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueill*, ecsta*, concentrazion*, estasi, raccogliment*, konzentration*, ekstase*, versenkung*',
+'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*, morte, morti, morire, muore, muoiono, rinascit*, aldila, tod, todes, tode, tot, toten, sterben*, stirbt, gestorben*, verstorben*, wiedergeburt*, unsterblich*, jenseits',
+'Paix intérieure':'paix, calme*, seren*, tranquil*, quietude*, apais*, peace*, calm*, pace, quiete, friede*, friedlich*, friedvoll*, ruhe, ruhig*, gelassen*',
+'Pardon':'pardon*, misericord*, clemen*, indulgen*, forgiv*, mercy, merciful*, perdon*, vergeb*, vergib*, verzeih*, barmherzig*, gnade*',
+'Peur et anxiété':'peur*, crainte*, craindre, craignez, craint*, angoiss*, anxi*, inquiet*, souci, soucis, effroi, terreur*, effray*, fear*, worr*, terror*, paur*, timor*, temere, ansia, ansie, ansios*, angosci*, preoccup*, terror*, angst*, furcht*, sorge, sorgen, schrecken*',
+'Prière':'priere*, prier, priez, prie, prient, supplic*, invocation*, invoqu*, prayer*, pray, praying, prayed, preghier*, pregare, pregate, prega, pregando, invocazion*, gebet, gebete*, gebets*, beten, betet, betete*, anrufung*',
+'Santé et guérison':'sante, gueri*, maladi*, malade*, remede*, health*, heal*, disease*, sickness*, salute, guarigion*, guarir*, guarisc*, malatti*, malat*, rimedi*, gesund*, heilen, heilt, geheilt*, heilung*, krank*, heilmittel*',
+'Service et don de soi':'servir, service desinteress*, altrui*, charite*, desinteress*, generos*, genereu*, donner aux autres, service to others, serve, serving, unselfish*, generous*, charity, servire, servizio, altruis*, carita, disinteressat*, dienen, dient, dienst am, hingabe*, selbstlos*, grosszugig*, wohltatig*, nachstenliebe',
+'Silence et solitude':'silence*, silencieu*, solitude*, solitaire*, seclusion, silent*, solitary, silenzi*, solitudin*, solitari*, stille, stillen, schweigen*, einsam*, alleinsein',
+'Souffle et énergie':'souffle, souffles, respir*, pranayama*, prana*, energie vitale, force vitale, kundalini, colonne vertebrale, breath*, life force, life energy, spine, spinal, soffio, energia vitale, forza vitale, spina dorsale, colonna vertebrale, atem*, atmen*, atmung*, lebenskraft*, lebensenergie*, wirbelsaule*, ruckgrat*',
+'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery, soffr*, sofferen*, dolor*, avversita, tristezza, infelic*, miseria, leid, leiden*, leidvoll*, schmerz*, kummer*, trauer*, traurig*, elend*, prufung*',
+'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity, lavor*, successo, successi, falliment*, insuccess*, arbeit, arbeiten*, arbeitet*, erfolg*, misserfolg*, scheitern*, wohlstand*'};
 /* mots des thèmes qui veulent dire autre chose dans une autre langue : ignorés selon la langue du livre */
-const TRAP={it:['sin','serve','ami'],en:['pace','salute','male'],fr:['ira','male','ama','amate']};
-const LEX={fr:/\b(les|est|une|dans|qui|vous|pas)\b/g,en:/\b(the|of|and|is|that|you)\b/g,it:/\b(che|di|il|della|non|sono|gli)\b/g};
+const TRAP={it:['sin','serve','ami','stille','bose'],en:['pace','salute','male','bose','dank','wonne*','gier','tot'],fr:['ira','male','ama','amate','bose','mut','tot'],de:['male','ami','ama','fede','anger','mort']};
+const LEX={fr:/\b(les|est|une|dans|qui|vous|pas)\b/g,en:/\b(the|of|and|is|that|you)\b/g,it:/\b(che|di|il|della|non|sono|gli)\b/g,de:/\b(der|die|und|ist|nicht|das|ich)\b/g};
 function tongue(b){ // langue réelle, comptée dans le texte : les fichiers l'indiquent souvent mal
   if(b._l)return b._l;const n=b.p.length,t=norm(Array.from({length:Math.min(n,200)},(_,k)=>b.p[Math.floor(k*n/Math.min(n,200))]).join(' '));
   return b._l=Object.entries(LEX).map(([l,x])=>[l,(t.match(x)||[]).length]).sort((a,c)=>c[1]-a[1])[0][0]}
@@ -733,16 +938,17 @@ const touch=(x,y)=>x.b===y.b&&before(x.i,x.s,y.j,y.e)&&before(y.i,y.s,x.j,x.e);
 const spans=(b,i)=>hls.filter(h=>h.b===b.id&&h.i<=i&&i<=h.j).map(h=>[h.i===i?h.s:0,h.j===i?h.e:b.p[i].length,h]);
 const textOf=(b,h)=>{let o=[];for(let i=h.i;i<=h.j;i++)o.push(b.p[i].slice(i===h.i?h.s:0,i===h.j?h.e:undefined));return o.join('\n')};
 /* Bibles : repère en tête de paragraphe (« Luc 15, 25 »), reconnu seulement si le livre en a beaucoup. Le texte n'est pas modifié. */
-const VERSE=/^(?:[1-4]\s?)?\p{Lu}[\p{L}.' -]{0,34}?\s\d{1,3}\s?[,:.]\s?\d{1,3}[a-z]?(?=\s)/u;
+const VERSE=/^(?:[1-5]\.?\s?)?\p{Lu}[\p{L}.' -]{0,34}?\s\d{1,3}\s?[,:.]\s?\d{1,3}[a-z]?(?=\s)/u;
 const verse=(b,i)=>{b._v??=b.p.reduce((n,t)=>n+VERSE.test(t),0)>Math.max(20,b.p.length*.1);return b._v?(b.p[i].match(VERSE)?.[0].length||0):0};
 /* abréviations de la Bible de Jérusalem ; un nom inconnu reste entier */
 const ABBR=new Map(Object.entries({Gn:'genese',Ex:'exode',Lv:'levitique',Nb:'nombres',Dt:'deuteronome',Jos:'josue',Jg:'juges',Rt:'ruth',S:'samuel',R:'rois',Ch:'chroniques',Esd:'esdras',Ne:'nehemie',Tb:'tobie|tobit',Jdt:'judith',Est:'esther',M:'maccabees|macchabees|martyrs d\'israel',Jb:'job',Ps:'psaume|psaumes',Pr:'proverbes',Qo:'qohelet|ecclesiaste|qoheleth',Ct:'cantique|cantique des cantiques|le cantique des cantiques',Sg:'sagesse|sagesse de salomon',Si:'siracide|ecclesiastique|ben sira|ben sirac',Is:'isaie|esaie',Jr:'jeremie',Lm:'lamentations',Ba:'baruch',Ez:'ezechiel',Dn:'daniel',Os:'osee',Jl:'joel',Am:'amos',Ab:'abdias',Jon:'jonas',Mi:'michee',Na:'nahum|nahoum',Ha:'habacuc|habaquq',So:'sophonie',Ag:'aggee',Za:'zacharie',Ml:'malachie',Mt:'matthieu|mathieu|saint matthieu',Mc:'marc|saint marc',Lc:'luc|saint luc',Jn:'jean|saint jean',Ac:'actes|actes des apotres',Rm:'romains',Co:'corinthiens',Ga:'galates',Ep:'ephesiens',Ph:'philippiens',Col:'colossiens',Th:'thessaloniciens',Tm:'timothee',Tt:'tite',Phm:'philemon',He:'hebreux',Jc:'jacques',P:'pierre',Ap:'apocalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a])));
 const ABEN=new Map(Object.entries({Gn:'genesis',Ex:'exodus',Lv:'leviticus',Nm:'numbers',Dt:'deuteronomy',Jos:'joshua',Jgs:'judges',Ru:'ruth',Sm:'samuel',Kgs:'kings',Chr:'chronicles',Ezr:'ezra',Neh:'nehemiah',Tb:'tobit|tobias',Jdt:'judith',Est:'esther',Mc:'maccabees',Jb:'job',Ps:'psalm|psalms',Prv:'proverbs',Eccl:'ecclesiastes',Sg:'song of songs|song of solomon|the song of songs|canticle of canticles',Wis:'wisdom|wisdom of solomon',Sir:'sirach|ecclesiasticus',Is:'isaiah',Jer:'jeremiah',Lam:'lamentations',Bar:'baruch',Ez:'ezekiel',Dn:'daniel',Hos:'hosea',Jl:'joel',Am:'amos',Ob:'obadiah',Jon:'jonah',Mi:'micah',Na:'nahum',Hb:'habakkuk',Zep:'zephaniah',Hg:'haggai',Zec:'zechariah',Mal:'malachi',Mt:'matthew',Mk:'mark',Lk:'luke',Jn:'john',Acts:'acts|acts of the apostles',Rom:'romans',Cor:'corinthians',Gal:'galatians',Eph:'ephesians',Phil:'philippians',Col:'colossians',Thes:'thessalonians',Tm:'timothy',Ti:'titus',Phlm:'philemon',Heb:'hebrews',Jas:'james',Pt:'peter',Rv:'revelation|revelations|apocalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a])));
 const ABIT=new Map(Object.entries({Gen:'genesi',Es:'esodo',Lv:'levitico',Nm:'numeri',Dt:'deuteronomio',Gs:'giosue',Gdc:'giudici',Rt:'rut|ruth',Sam:'samuele',Re:'re',Cr:'cronache',Esd:'esdra',Ne:'neemia',Tb:'tobia',Gdt:'giuditta',Est:'ester',Mac:'maccabei',Gb:'giobbe',Sal:'salmo|salmi',Pr:'proverbi',Qo:'qoelet|ecclesiaste',Ct:'cantico|cantico dei cantici',Sap:'sapienza',Sir:'siracide|ecclesiastico',Is:'isaia',Ger:'geremia',Lam:'lamentazioni',Bar:'baruc',Ez:'ezechiele',Dn:'daniele',Os:'osea',Gl:'gioele',Am:'amos',Abd:'abdia',Gio:'giona',Mi:'michea',Na:'naum',Ab:'abacuc',Sof:'sofonia',Ag:'aggeo',Zc:'zaccaria',Ml:'malachia',Mt:'matteo',Mc:'marco',Lc:'luca',Gv:'giovanni',At:'atti|atti degli apostoli',Rm:'romani',Cor:'corinzi',Gal:'galati',Ef:'efesini',Fil:'filippesi',Col:'colossesi',Ts:'tessalonicesi',Tm:'timoteo',Tt:'tito',Fm:'filemone',Eb:'ebrei',Gc:'giacomo',Pt:'pietro',Gd:'giuda',Ap:'apocalisse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a]))); // abréviations de la CEI
+const ABDE=new Map(Object.entries({Gen:'genesis',Ex:'exodus',Lev:'levitikus',Num:'numeri',Dtn:'deuteronomium',Mose:'mose',Jos:'josua|josue',Ri:'richter',Rut:'rut|ruth',Sam:'samuel',Kön:'konige',Chr:'chronik',Esra:'esra',Neh:'nehemia',Tob:'tobit|tobias',Jdt:'judit|judith',Est:'ester|esther',Makk:'makkabaer',Ijob:'ijob|hiob',Ps:'psalm|psalmen',Spr:'spruche|sprichworter|sprichworte',Koh:'kohelet|prediger',Hld:'hoheslied|hohelied|das hohelied',Weish:'weisheit',Sir:'jesus sirach|sirach',Jes:'jesaja',Jer:'jeremia',Klgl:'klagelieder',Bar:'baruch',Ez:'ezechiel|hesekiel',Dan:'daniel',Hos:'hosea',Joël:'joel',Am:'amos',Obd:'obadja',Jona:'jona',Mi:'micha',Nah:'nahum',Hab:'habakuk',Zef:'zefanja|zephanja',Hag:'haggai',Sach:'sacharja',Mal:'maleachi',Mt:'matthaus',Mk:'markus',Lk:'lukas',Joh:'johannes',Apg:'apostelgeschichte',Röm:'romer',Kor:'korinther',Gal:'galater',Eph:'epheser',Phil:'philipper',Kol:'kolosser',Thess:'thessalonicher',Tim:'timotheus',Tit:'titus',Phlm:'philemon',Hebr:'hebraer',Jak:'jakobus',Petr:'petrus',Jud:'judas',Offb:'offenbarung|offenbarung des johannes|apokalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a]))); // abréviations de la Einheitsübersetzung
 /* la langue de la Bible se voit aux noms de ses livres, pas à la langue de l'app */
-const abbrs=b=>b._e??=b.p.some(t=>/^(Genesis|Psalms?|Isaiah|Matthew|Luke|Mark|John|Romans)\s\d/.test(t))?ABEN:b.p.some(t=>/^(Genesi|Salm[oi]|Isaia|Matteo|Luca|Marco|Giovanni|Romani)\s\d/.test(t))?ABIT:ABBR;
+const abbrs=b=>b._e??=b.p.some(t=>/^([1-5]\. ?Mose|Psalm(en)?|Jesaja|Matthäus|Lukas|Markus|Johannes|Römer)\s\d/.test(t))&&!b.p.some(t=>/^(Matthew|Luke|John|Isaiah)\s\d/.test(t))?ABDE:b.p.some(t=>/^(Genesis|Psalms?|Isaiah|Matthew|Luke|Mark|John|Romans)\s\d/.test(t))?ABEN:b.p.some(t=>/^(Genesi|Salm[oi]|Isaia|Matteo|Luca|Marco|Giovanni|Romani)\s\d/.test(t))?ABIT:ABBR;
 /* [longueur du nom du livre, abréviation] en tête du paragraphe, ou null */
-const abbr=(b,i)=>{const v=verse(b,i);if(!v)return null;const m=b.p[i].slice(0,v).match(/^(?:([1-4])\s?|(I{1,3})\s)?(.+?)(?=\s\d)/u),a=m&&abbrs(b).get(norm(m[3]));return a?[m[0].length,(m[1]||m[2]?(m[1]||m[2].length)+' ':'')+a]:null};
+const abbr=(b,i)=>{const v=verse(b,i);if(!v)return null;const m=b.p[i].slice(0,v).match(/^(?:([1-5])\.?\s?|(I{1,3})\s)?(.+?)(?=\s\d)/u),a=m&&abbrs(b).get(norm(m[3]));return a?[m[0].length,(m[1]||m[2]?(m[1]||m[2].length)+' ':'')+a]:null};
 const brief=x=>{const b=bookOf(x);return b?x.text.split('\n').map((t,k)=>{const a=(k||!x.s)&&b.p[x.i+k]?abbr(b,x.i+k):null;return a&&t.startsWith(b.p[x.i+k].slice(0,a[0]))?a[1]+t.slice(a[0]):t}).join('\n'):x.text};
 const found=()=>pats.length?rx(pats,'gu'):null;
 function paint(box,b,i,s,e,q){
@@ -880,7 +1086,7 @@ function renderFavs(){
     }
     return li}));
 }
-let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn(lg==='en'?'Undo':tr('Annuler'),async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
+let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn({en:'Undo',de:'Rückgängig'}[lg]||tr('Annuler'),async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
 async function copy(s,b){const t=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent=tr('Copié ✓')}catch{b.textContent=tr('Copie refusée')}setTimeout(()=>b.textContent=t,1500)}
 function ask(title,detail,yes){
   return new Promise(ok=>{const d=$('ask');$('askt').textContent=title;$('askd').textContent=detail;$('askyes').textContent=yes;
