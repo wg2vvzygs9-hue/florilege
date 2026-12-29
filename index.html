@@ -349,7 +349,7 @@ function themed(t){
   const w=words(t);if(!w.length)return[];
   const all=rx(w,'gu'),out=[];
   for(const b of books){b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
-    if(b._h.has(i)||s.length<40)return;const m=s.match(all);if(!m)return;
+    if(b._h.has(i)||s.length<15)return;const m=s.match(all);if(!m)return;
     const kinds=new Set(m.map(x=>x.slice(0,5))).size;
     out.push([b,i,(kinds*2+Math.min(m.length,8))/Math.sqrt(Math.max(s.length,300))])})}
   return out.sort((x,y)=>y[2]-x[2]);
