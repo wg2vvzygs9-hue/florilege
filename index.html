@@ -46,6 +46,7 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px var(--heart);text-underline-offset:3px}
 .hl{background:var(--hl);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .vs{font:400 .72em/1 Figtree,system-ui,sans-serif;color:var(--soft);letter-spacing:.01em}
+#looks+.note{margin-bottom:16px}
 .ab::before{content:attr(data-ab)}.ab>i{display:none}
 .gap{user-select:none;-webkit-user-select:none}
 .tabs{display:flex;gap:4px;background:var(--sheet);border-radius:14px;padding:4px;margin-bottom:12px}
@@ -146,6 +147,8 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <p style="margin:20px 0 8px" id="lookl">Couleurs</p>
   <div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
   <p class="note">Auto suit le mode sombre de l'appareil.</p>
+  <p style="margin:0 0 8px" id="langl">Langue de l'app</p>
+  <div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="en" lang="en">English</button></div>
   <p class="row" style="margin-top:10px"><span>Taille du texte</span><button data-a="fs-" aria-label="Réduire le texte">A−</button><button data-a="fs+" aria-label="Agrandir le texte">A+</button></p>
 </section>
 <input id="file" type="file" multiple hidden>
@@ -159,6 +162,51 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 const $=i=>document.getElementById(i);
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
+/* ---------- langue ----------
+   Le français écrit dans le code sert de clé ; EN donne l'anglais. {0}, {1}… sont remplacés par les valeurs. */
+const EN={
+"Un passage de tes livres, chaque jour":"A passage from your books, every day",
+"Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.":"Import your EPUB or DOCX files. Their text stays on this device: nothing is sent anywhere.",
+"D'abord : Partager, puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis son icône pour importer tes livres, car elle a son propre stockage.":"First: Share, then “Add to Home Screen”. Then open the app from its icon to import your books, because it has its own storage.",
+"Importer des livres":"Import books","Quitter le thème":"Leave theme","Un autre":"Another","Garder":"Keep","Gardé ✓":"Kept ✓","Lire autour":"In context","Copier":"Copy","Copié ✓":"Copied ✓","Copie refusée":"Copy refused",
+"Précédent":"Previous","Extrait du jour":"Passage of the day","Écarter ce chapitre":"Skip this chapter","Sauvegarder":"Back up","Plus tard":"Later",
+"Chercher":"Search","Un ou plusieurs mots":"One or more words","Mots à chercher":"Words to search for","Livre":"Book","Extrait au hasard":"Random passage","Mots":"Words","Nom du thème":"Theme name","Mots du thème":"Theme words","paix, seren*, calme*":"peace, seren*, calm*",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Separate words with commas. An asterisk accepts any ending: “seren*” finds serene and serenity. Accents are ignored.",
+"Enregistrer":"Save","Annuler":"Cancel","Afficher plus":"Show more","Favoris":"Favourites","Passages":"Passages","Surlignages":"Highlights","Filtrer":"Filter","Filtrer la liste":"Filter the list","Ordre":"Order","Récents":"Recent","Par livre":"By book","Tout copier":"Copy all","Livres":"Books","Sauvegarde complète":"Full backup",
+"EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.":"DRM-free EPUB, or DOCX. A full backup puts books, favourites, highlights and themes in a single file: import it here to get everything back. Keep it to yourself, as it contains the text of the books.",
+"Couleurs":"Colours","Auto":"Auto","Clair":"Light","Nuit":"Night","Auto suit le mode sombre de l'appareil.":"Auto follows the device's dark mode.","Langue de l'app":"App language","Taille du texte":"Text size","Réduire le texte":"Smaller text","Agrandir le texte":"Larger text","Sections":"Sections","Extrait":"Passage","Lecture":"Reading","Fermer":"Close","Chapitre":"Chapter",
+"Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.":"Saving failed ({0}): books and favourites will be lost when the page closes.",
+"ce n'est pas un fichier EPUB ou DOCX valide":"this is not a valid EPUB or DOCX file","ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici":"this book is locked (DRM), so its text cannot be read here","document Word illisible":"unreadable Word document","ce n'est pas une sauvegarde de favoris":"this is not a Florilège backup","format non pris en charge, choisis un EPUB ou un DOCX":"unsupported format, choose an EPUB or a DOCX","il faut iOS 16.4 ou plus récent":"iOS 16.4 or later is needed","ce n'est ni un EPUB ni un DOCX":"this is neither an EPUB nor a DOCX","aucun texte trouvé (peut-être un livre fait d'images)":"no text found (the book may be made of images)","fichier illisible":"unreadable file",
+"Lecture de « {0} »…":"Reading “{0}”…","{0} livre(s) rétabli(s).":"{0} book(s) restored.","{0} favori(s) et {1} surlignage(s) ajouté(s).":"{0} favourite(s) and {1} highlight(s) added.","« {0} » est déjà là.":"“{0}” is already here.","« {0} » importé : {1} paragraphes, {2} chapitres.":"“{0}” imported: {1} paragraphs, {2} chapters.","« {0} » : {1}.":"“{0}”: {1}.",
+"Attention : l'enregistrement a échoué, tout sera perdu à la fermeture.":"Warning: saving failed, everything will be lost on closing.",
+"Quitter le thème {0}":"Leave the theme {0}","Nouveau thème":"New theme","Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.":"Type one or more words (in quotes for an exact phrase), or choose a theme.","Importe d'abord un livre dans « Livres ».":"First import a book in “Books”.",
+"{0} passage":"{0} passage","{0} passages":"{0} passages","{0}, les plus parlants d'abord":"{0}, most relevant first","Aucun passage. Ajoute des mots à ce thème avec « Mots ».":"No passages. Add words to this theme with “Words”.","Aucun passage. Essaie un mot plus court, ou dans la langue du livre.":"No passages. Try a shorter word, or one in the book's language.",
+"Mots d'origine":"Original words","Supprimer":"Delete","Surlignage retiré.":"Highlight removed.","Surligner":"Highlight","Retirer le surlignage":"Remove highlight","Début":"Start","Plus haut":"Earlier","Suite":"Continue",
+"Ouvert depuis l'icône.":"Opened from the icon.","Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Opened in the browser, whose books are separate from the icon's.","Protection contre l'effacement : accordée par l'appareil.":"Protection against erasure: granted by the device.","Protection contre l'effacement : non accordée par l'appareil.":"Protection against erasure: not granted by the device.",
+"Thème : {0}":"Theme: {0}","Au hasard":"Random","Aucun extrait disponible : active un livre dans « Livres », ou rétablis des chapitres écartés.":"No passage available: turn on a book in “Books”, or restore skipped chapters.","Tous les livres":"All books","Titre du livre":"Book title","Dans les extraits ✓":"In passages ✓","Hors des extraits":"Not in passages","Lire":"Read","Rétablir {0} chapitre(s)":"Restore {0} chapter(s)","Retirer":"Remove",
+"Retirer ce livre ?":"Remove this book?","« {0} » sera effacé de l'app. Tes favoris et surlignages restent.":"“{0}” will be deleted from the app. Your favourites and highlights stay.","« {0} » retiré. Tes favoris sont conservés.":"“{0}” removed. Your favourites are kept.","{0} paragraphes":"{0} paragraphs","{0} chapitres":"{0} chapters","{0} débuts d'extraits":"{0} possible passages",
+"Passages ({0})":"Passages ({0})","Surlignages ({0})":"Highlights ({0})","Rien ne correspond à ce filtre.":"Nothing matches this filter.","Les passages que tu gardes apparaissent ici, avec leur référence.":"The passages you keep appear here, with their reference.","Sélectionne des mots dans un extrait ou dans la lecture, puis touche « Surligner ».":"Select some words in a passage or while reading, then tap “Highlight”.","Replier":"Collapse",
+"Retirer ce surlignage ?":"Remove this highlight?","Retirer ce favori ?":"Remove this favourite?","« {0} »":"“{0}”","Favori retiré.":"Favourite removed.","Ce passage ne sera plus dans ta liste de favoris.":"This passage will no longer be in your favourites.",
+"1 livre":"1 book","{0} livres":"{0} books","1 changement":"1 change","{0} changements":"{0} changes","{0} et {1}":"{0} and {1}","{0} non sauvegardés":"{0} not backed up","{0} non sauvegardé":"{0} not backed up","Dernière sauvegarde : {0}, avec des changements depuis.":"Last backup: {0}, with changes since.","Dernière sauvegarde : {0}. Tout est à jour.":"Last backup: {0}. Everything is up to date.","favoris":"favourites","complet":"full",
+"Ce livre n'a pas de chapitres repérés à cet endroit.":"No chapter was detected at this point in the book.","Écarter ce chapitre ?":"Skip this chapter?","« {0} » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.":"“{0}” will no longer be offered in passages. You can restore it in Books.","Écarter":"Skip","« {0} » ne sera plus proposé.":"“{0}” will no longer be offered.","Aucun extrait assez long pour ce thème.":"No passage long enough for this theme.",
+"Revenir aux mots d'origine ?":"Go back to the original words?","Supprimer ce thème ?":"Delete this theme?","« {0} » : tes changements seront perdus.":"“{0}”: your changes will be lost.","« {0} » disparaîtra de la liste.":"“{0}” will disappear from the list.","Revenir":"Go back","Mots d'origine rétablis.":"Original words restored.","Thème supprimé.":"Theme deleted.",
+"Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
+'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
+const langPref=()=>{try{return localStorage.getItem('florilege-langue')||'auto'}catch{return self.langNow||'auto'}};
+let en=false;
+const tr=(k,...v)=>{const x=en?EN[k]:k;if(x==null)console.error('traduction manquante : '+k);return(x??k).replace(/\{(\d)\}/g,(_,n)=>v[n])};
+const loc=()=>en?'en-GB':'fr-CH',num=n=>n.toLocaleString(loc());
+const themeName=k=>Object.hasOwn(THEMES,k)?tr(k):k;
+/* textes fixes de la page : l'original français est retenu, puis traduit à chaque changement de langue */
+const fixed=[];
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/\p{L}{2}/u.test(n.data)&&!n.parentElement.closest('script,style,#langs'))fixed.push([n,'data',n.data.trim()]);
+for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))fixed.push([e,a,e.getAttribute(a)])}
+function speak(){
+  const l=langPref();en=l==='en'||l==='auto'&&!/^fr/i.test(navigator.language||'fr');document.documentElement.lang=en?'en':'fr';
+  for(const[n,a,k]of fixed)a==='data'?n.data=tr(k):n.setAttribute(a,tr(k));
+}
+speak();
+const mine=m=>Object.assign(Error(m),{mine:true});
 const cut=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
 
 /* ---------- stockage (IndexedDB, sinon mémoire seule) ---------- */
@@ -166,7 +214,7 @@ let dbp=null,lasting=true;
 const open=()=>dbp??=new Promise((ok,no)=>{const r=indexedDB.open('florilege',1);r.onupgradeneeded=()=>{r.result.createObjectStore('books',{keyPath:'id'});r.result.createObjectStore('kv')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('blocked'))});
 const tx=(...a)=>run(...a).catch(e=>{console.warn(e);dbp=null;return run(...a)});
 const run=async(store,mode,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction(store,mode),r=f(t.objectStore(store));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)})};
-const failed=e=>{console.warn(e);lasting=false;const t="Enregistrement impossible ("+(e?.name||'erreur')+") : livres et favoris seront perdus à la fermeture de la page.";if(!$('msg').textContent.includes(t))say([$('msg').textContent,t].filter(Boolean).join('\n'))};
+const failed=e=>{console.warn(e);lasting=false;const t=tr("Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.",e?.name||'?');if(!$('msg').textContent.includes(t))say([$('msg').textContent,t].filter(Boolean).join('\n'))};
 const put=(k,v)=>tx('kv','readwrite',s=>s.put(v,k)).catch(failed);
 const get=k=>tx('kv','readonly',s=>s.get(k));
 
@@ -177,7 +225,7 @@ const buf=async(f,a,b)=>new DataView(await f.slice(a,b).arrayBuffer());
 async function unzip(f){
   const from=Math.max(0,f.size-65558),v=await buf(f,from,f.size);let e=v.byteLength-22;
   while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
-  if(e<0)throw Error("ce n'est pas un fichier EPUB ou DOCX valide");
+  if(e<0)throw mine(tr("ce n'est pas un fichier EPUB ou DOCX valide"));
   const n=v.getUint16(e+10,true),size=v.getUint32(e+12,true),off=v.getUint32(e+16,true),c=await buf(f,off,off+size),m=new Map(),dec=new TextDecoder();
   for(let i=0,p=0;i<n&&p+46<=c.byteLength;i++){
     const nl=c.getUint16(p+28,true),name=dec.decode(new Uint8Array(c.buffer,p+46,nl));
@@ -201,7 +249,7 @@ const blank=()=>({p:[],h:[],toc:[],pg:[]});
 const BLOCK='p,h1,h2,h3,h4,h5,h6,li,blockquote,div,section,article,td,dt,dd,pre,figcaption';
 async function epub(z){
   const enc=await z.text('META-INF/encryption.xml');
-  if(enc&&tags(xml(enc),'EncryptedData').some(d=>!/embedding|pdf\/enc#RC/.test(tags(d,'EncryptionMethod')[0]?.getAttribute('Algorithm')||'')))throw Error("ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici");
+  if(enc&&tags(xml(enc),'EncryptedData').some(d=>!/embedding|pdf\/enc#RC/.test(tags(d,'EncryptionMethod')[0]?.getAttribute('Algorithm')||'')))throw mine(tr("ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici"));
   const opf=tags(xml(await z.text('META-INF/container.xml')),'rootfile')[0].getAttribute('full-path'),o=xml(await z.text(opf)),base=dir(opf);
   const man=new Map(tags(o,'item').map(i=>[i.getAttribute('id'),i])),b=blank();
   b.title=clean(tags(o,'title')[0]?.textContent||'');b.author=clean(tags(o,'creator')[0]?.textContent||'');b.lang=clean(tags(o,'language')[0]?.textContent||'');
@@ -245,7 +293,7 @@ async function docx(z){
   const b=blank(),lv=new Map(),st=new Map(tags(xml(await z.text('word/styles.xml')||'<x/>'),'style').map(s=>[at(s,'styleId'),s]));
   const level=id=>{if(!id||!st.has(id))return null;if(lv.has(id))return lv.get(id);lv.set(id,null);const s=st.get(id),o=at(kid(s,'pPr','outlineLvl'),'val'),nm=at(kid(s,'name'),'val')||'',g=nm.match(/^(?:heading|titre|titolo|überschrift)\s*(\d)/i);const r=o!=null?+o:g?g[1]-1:/^title$/i.test(nm)?0:level(at(kid(s,'basedOn'),'val'));lv.set(id,r);return r};
   const doc=xml(await z.text('word/document.xml'));
-  const body=tags(doc,'body')[0];if(!body)throw Error('document Word illisible');
+  const body=tags(doc,'body')[0];if(!body)throw mine(tr('document Word illisible'));
   const paras=[];
   const out=(n,a)=>{for(const c of n.children){const t=c.localName;
     if(t==='t')a.s+=c.textContent;else if(t==='tab'||t==='br'||t==='cr')a.s+=' ';else if(t==='noBreakHyphen')a.s+='-';
@@ -264,35 +312,35 @@ const say=s=>{$('msg').textContent=s;$('msg').hidden=!s;if(s)scrollTo(0,0)};
 async function load(files){
   const log=[];
   for(const f of files){
-    say('Lecture de « '+f.name+' »…');
+    say(tr('Lecture de « {0} »…',f.name));
     try{
       if(/\.json$/i.test(f.name)){
-        const j=JSON.parse(await f.text());if(j.app!=='florilege'||!Array.isArray(j.favs))throw Error("ce n'est pas une sauvegarde de favoris");
+        const j=JSON.parse(await f.text());if(j.app!=='florilege'||!Array.isArray(j.favs))throw mine(tr("ce n'est pas une sauvegarde de favoris"));
         const have=new Set(favs.map(x=>x.k)),add=j.favs.filter(x=>x&&typeof x.k==='string'&&typeof x.text==='string'&&!have.has(x.k)).map(x=>({k:x.k,b:String(x.b),i:+x.i||0,j:+x.j||0,text:x.text,ref:String(x.ref||'')}));
         favs.push(...add);await put('favs',favs);
         const hh=(Array.isArray(j.hls)?j.hls:[]).filter(x=>x&&typeof x.text==='string'&&[x.i,x.s,x.j,x.e].every(Number.isInteger)&&!hls.some(y=>touch(y,x))).map(x=>({b:String(x.b),i:x.i,s:x.s,j:x.j,e:x.e,text:x.text,ref:String(x.ref||'')}));
         hls.push(...hh);await put('hls',hls);
         if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[])if(sound(b)&&!books.some(x=>x.id===b.id)){await saveBook(b);books.push(prep(b));nb++}
         if(ready){remind();const k=cfg.bk,add2=(a,l)=>[...new Set([...a,...l])],cl=nowSaved();k.f=add2(k.f,add.map(x=>x.k));k.h=add2(k.h,hh.map(hid));k.bo=add2(k.bo,(j.books||[]).filter(sound).map(b=>b.id));if(j.themes&&!add2([],Object.keys(cfg.themes||{})).some(t=>j.themes[t]!==cfg.themes[t]))k.th=cl.th;if(!pending().n&&!pending().books)k.since=0;put('cfg',cfg)}
-        if(nb)log.push(nb+' livre(s) rétabli(s).');log.push(add.length+' favori(s) et '+hh.length+' surlignage(s) ajouté(s).');continue;
+        if(nb)log.push(tr('{0} livre(s) rétabli(s).',nb));log.push(tr('{0} favori(s) et {1} surlignage(s) ajouté(s).',add.length,hh.length));continue;
       }
-      if(/\.(pdf|doc)$/i.test(f.name))throw Error('format non pris en charge, choisis un EPUB ou un DOCX');
-      if(!self.DecompressionStream)throw Error('il faut iOS 16.4 ou plus récent');
+      if(/\.(pdf|doc)$/i.test(f.name))throw mine(tr('format non pris en charge, choisis un EPUB ou un DOCX'));
+      if(!self.DecompressionStream)throw mine(tr('il faut iOS 16.4 ou plus récent'));
       const z=await unzip(f),b=z.has('META-INF/container.xml')?await epub(z):z.has('word/document.xml')?await docx(z):null;
-      if(!b)throw Error("ce n'est ni un EPUB ni un DOCX");
-      if(b.p.join('').length<200)throw Error("aucun texte trouvé (peut-être un livre fait d'images)");
+      if(!b)throw mine(tr("ce n'est ni un EPUB ni un DOCX"));
+      if(b.p.join('').length<200)throw mine(tr("aucun texte trouvé (peut-être un livre fait d'images)"));
       b.title=b.title||f.name.replace(/\.\w+$/,'').replace(/_/g,' ');b.id=await hash(b.p.join('\n'));b.off=[];b.on=true;
-      if(books.some(x=>x.id===b.id)){log.push('« '+b.title+' » est déjà là.');continue}
+      if(books.some(x=>x.id===b.id)){log.push(tr('« {0} » est déjà là.',b.title));continue}
       try{await tx('books','readwrite',s=>s.put(b));navigator.storage?.persist?.().catch(()=>{})}catch(e){failed(e)}
-      books.push(prep(b));log.push('« '+b.title+' » importé : '+b.p.length.toLocaleString('fr-CH')+' paragraphes, '+b.toc.length+' chapitres.');
-    }catch(e){console.warn(e);log.push('« '+f.name+' » : '+(/[éèàê']|aucun|format|faut/.test(e.message)?e.message:'fichier illisible')+'.')}
+      books.push(prep(b));log.push(tr('« {0} » importé : {1} paragraphes, {2} chapitres.',b.title,num(b.p.length),b.toc.length));
+    }catch(e){console.warn(e);log.push(tr('« {0} » : {1}.',f.name,e.mine?e.message:tr('fichier illisible')))}
   }
-  if(!lasting)log.push("Attention : l'enregistrement a échoué, tout sera perdu à la fermeture.");
+  if(!lasting)log.push(tr("Attention : l'enregistrement a échoué, tout sera perdu à la fermeture."));
   say(log.join('\n'));$('file').value='';
   if(!cur&&books.length)await today();
   render();
 }
-const bare=({_n,_h,_c,_o,_v,...r})=>r;
+const bare=({_n,_h,_c,_o,_v,_e,...r})=>r;
 const saveBook=b=>tx('books','readwrite',s=>s.put(bare(b))).catch(failed);
 const pairs=(a,t)=>Array.isArray(a)&&a.every(x=>Array.isArray(x)&&Number.isInteger(x[0])&&typeof x[1]===t);
 const sound=b=>b&&typeof b.id==='string'&&typeof b.title==='string'&&Array.isArray(b.p)&&b.p.length&&b.p.every(x=>typeof x==='string')&&Array.isArray(b.h)&&pairs(b.toc,'string')&&pairs(b.pg,'string')&&Array.isArray(b.off);
@@ -373,7 +421,7 @@ const THEMES={
 'Souffle et énergie':'souffle, souffles, respir*, pranayama*, prana*, energie vitale, force vitale, kundalini, colonne vertebrale, breath*, life force, life energy, spine, spinal',
 'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery',
 'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity'};
-const themes=()=>Object.fromEntries(Object.entries({...THEMES,...cfg.themes}).filter(x=>x[1]).sort((a,b)=>a[0].localeCompare(b[0],'fr')));
+const themes=()=>Object.fromEntries(Object.entries({...THEMES,...cfg.themes}).filter(x=>x[1]).sort((a,b)=>themeName(a[0]).localeCompare(themeName(b[0]),en?'en':'fr')));
 const words=t=>(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).trim().replace(/\s+/g,' ')).filter(x=>x.replace(/\*/g,'').length>1).map(x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')'));
 /* Un paragraphe compte d'autant plus qu'il contient des mots différents du thème, souvent, et qu'il est court. */
 function themed(t){
@@ -389,15 +437,16 @@ function search(){
   const raw=norm($('q').value).replace(/[«»]/g,'"');lastq=$('q').value;
   const q=[...raw.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(m=>(m[1]||m[2]).trim()).filter(t=>t.length>1).map(t=>esc(t)+'\\p{L}*');
   hits=[];shown=0;$('hits').textContent='';$('moreh').hidden=true;
-  $('ton').hidden=!theme;$('thn').textContent=(theme||'')+' ✕';$('thn').setAttribute('aria-label','Quitter le thème '+theme);
+  $('ton').hidden=!theme;$('thn').textContent=themeName(theme||'')+' ✕';$('thn').setAttribute('aria-label',tr('Quitter le thème {0}',themeName(theme||'')));
   $('themes').hidden=!!(theme||q.length||!$('ted').hidden);
-  if(!$('themes').hidden)$('themes').replaceChildren(...Object.keys(themes()).map(t=>btn(t,()=>{theme=t;search();scrollTo(0,0)})),btn('Nouveau thème',()=>edit(null),'new'));
+  if(!$('themes').hidden)$('themes').replaceChildren(...Object.keys(themes()).map(t=>btn(themeName(t),()=>{theme=t;search();scrollTo(0,0)})),btn(tr('Nouveau thème'),()=>edit(null),'new'));
   pats=[...q,...(theme?words(theme):[])];$('hits').hidden=!pats.length;
-  if(!pats.length){$('count').textContent=books.length?'Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.':'Importe d\'abord un livre dans « Livres ».';return}
+  if(!pats.length){$('count').textContent=books.length?tr('Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.'):tr("Importe d'abord un livre dans « Livres ».");return}
   const res=q.map(t=>rx([t])),ok=b=>!$('qb').value||$('qb').value===b.id;
   if(theme)hits=themed(theme).filter(([b,i])=>ok(b)&&res.every(x=>x.test(b._n[i])));
   else for(const b of books){if(!ok(b))continue;b._n??=b.p.map(norm);b._n.forEach((s,i)=>{if(res.every(x=>x.test(s)))hits.push([b,i])})}
-  $('count').textContent=hits.length?hits.length.toLocaleString('fr-CH')+(hits.length>1?' passages':' passage')+(theme?', les plus parlants d\'abord':''):theme&&!q.length?'Aucun passage. Ajoute des mots à ce thème avec « Mots ».':'Aucun passage. Essaie un mot plus court, ou dans la langue du livre.';
+  const nh=hits.length&&tr(hits.length>1?'{0} passages':'{0} passage',num(hits.length));
+  $('count').textContent=nh?theme?tr("{0}, les plus parlants d'abord",nh):nh:theme&&!q.length?tr('Aucun passage. Ajoute des mots à ce thème avec « Mots ».'):tr('Aucun passage. Essaie un mot plus court, ou dans la langue du livre.');
   more();
 }
 /* extrait au hasard dans un thème, parmi les passages les plus parlants */
@@ -412,12 +461,12 @@ function pickTheme(t){
 }
 let editing=null;
 function edit(t){
-  editing=t;$('ted').hidden=false;$('tn').value=t||'';$('tw').value=t?themes()[t]:'';
-  const base=t&&THEMES[t];$('thdel').hidden=!t;$('thdel').textContent=base&&cfg.themes?.[t]?'Mots d\'origine':'Supprimer';
+  editing=t;$('ted').hidden=false;$('tn').value=t?themeName(t):'';$('tw').value=t?themes()[t]:'';
+  const base=t&&THEMES[t];$('thdel').hidden=!t;$('thdel').textContent=base&&cfg.themes?.[t]?tr("Mots d'origine"):tr('Supprimer');
   search();$('ted').scrollIntoView({block:'nearest'});if(!t)$('tn').focus();
 }
 const setThemes=o=>{cfg.themes=o;put('cfg',cfg);remind()};
-$('ted').onsubmit=e=>{e.preventDefault();const n=$('tn').value.trim(),w=$('tw').value.trim();if(!n){$('tn').focus();return}if(!w){$('tw').focus();return}
+$('ted').onsubmit=e=>{e.preventDefault();let n=$('tn').value.trim();const w=$('tw').value.trim();if(editing&&n===themeName(editing))n=editing;if(!n){$('tn').focus();return}if(!w){$('tw').focus();return}
   const o={...cfg.themes};if(editing&&editing!==n){if(THEMES[editing])o[editing]='';else delete o[editing]}
   if(THEMES[n]===w)delete o[n];else o[n]=w;if(mode===editing&&editing)mode=n;setThemes(o);theme=n;$('ted').hidden=true;document.activeElement?.blur();search()};
 
@@ -431,8 +480,11 @@ const VERSE=/^(?:[1-4]\s?)?\p{Lu}[\p{L}.' -]{0,34}?\s\d{1,3}\s?[,:.]\s?\d{1,3}[a
 const verse=(b,i)=>{b._v??=b.p.reduce((n,t)=>n+VERSE.test(t),0)>Math.max(20,b.p.length*.1);return b._v?(b.p[i].match(VERSE)?.[0].length||0):0};
 /* abréviations de la Bible de Jérusalem ; un nom inconnu reste entier */
 const ABBR=new Map(Object.entries({Gn:'genese',Ex:'exode',Lv:'levitique',Nb:'nombres',Dt:'deuteronome',Jos:'josue',Jg:'juges',Rt:'ruth',S:'samuel',R:'rois',Ch:'chroniques',Esd:'esdras',Ne:'nehemie',Tb:'tobie|tobit',Jdt:'judith',Est:'esther',M:'maccabees|macchabees|martyrs d\'israel',Jb:'job',Ps:'psaume|psaumes',Pr:'proverbes',Qo:'qohelet|ecclesiaste|qoheleth',Ct:'cantique|cantique des cantiques|le cantique des cantiques',Sg:'sagesse|sagesse de salomon',Si:'siracide|ecclesiastique|ben sira|ben sirac',Is:'isaie|esaie',Jr:'jeremie',Lm:'lamentations',Ba:'baruch',Ez:'ezechiel',Dn:'daniel',Os:'osee',Jl:'joel',Am:'amos',Ab:'abdias',Jon:'jonas',Mi:'michee',Na:'nahum|nahoum',Ha:'habacuc|habaquq',So:'sophonie',Ag:'aggee',Za:'zacharie',Ml:'malachie',Mt:'matthieu|mathieu|saint matthieu',Mc:'marc|saint marc',Lc:'luc|saint luc',Jn:'jean|saint jean',Ac:'actes|actes des apotres',Rm:'romains',Co:'corinthiens',Ga:'galates',Ep:'ephesiens',Ph:'philippiens',Col:'colossiens',Th:'thessaloniciens',Tm:'timothee',Tt:'tite',Phm:'philemon',He:'hebreux',Jc:'jacques',P:'pierre',Ap:'apocalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a])));
+const ABEN=new Map(Object.entries({Gn:'genesis',Ex:'exodus',Lv:'leviticus',Nm:'numbers',Dt:'deuteronomy',Jos:'joshua',Jgs:'judges',Ru:'ruth',Sm:'samuel',Kgs:'kings',Chr:'chronicles',Ezr:'ezra',Neh:'nehemiah',Tb:'tobit|tobias',Jdt:'judith',Est:'esther',Mc:'maccabees',Jb:'job',Ps:'psalm|psalms',Prv:'proverbs',Eccl:'ecclesiastes',Sg:'song of songs|song of solomon|the song of songs|canticle of canticles',Wis:'wisdom|wisdom of solomon',Sir:'sirach|ecclesiasticus',Is:'isaiah',Jer:'jeremiah',Lam:'lamentations',Bar:'baruch',Ez:'ezekiel',Dn:'daniel',Hos:'hosea',Jl:'joel',Am:'amos',Ob:'obadiah',Jon:'jonah',Mi:'micah',Na:'nahum',Hb:'habakkuk',Zep:'zephaniah',Hg:'haggai',Zec:'zechariah',Mal:'malachi',Mt:'matthew',Mk:'mark',Lk:'luke',Jn:'john',Acts:'acts|acts of the apostles',Rom:'romans',Cor:'corinthians',Gal:'galatians',Eph:'ephesians',Phil:'philippians',Col:'colossians',Thes:'thessalonians',Tm:'timothy',Ti:'titus',Phlm:'philemon',Heb:'hebrews',Jas:'james',Pt:'peter',Rv:'revelation|revelations|apocalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a])));
+/* la langue de la Bible se voit aux noms de ses livres, pas à la langue de l'app */
+const abbrs=b=>b._e??=b.p.some(t=>/^(Genesis|Psalms?|Isaiah|Matthew|Luke|Mark|John|Romans)\s\d/.test(t))?ABEN:ABBR;
 /* [longueur du nom du livre, abréviation] en tête du paragraphe, ou null */
-const abbr=(b,i)=>{const v=verse(b,i);if(!v)return null;const m=b.p[i].slice(0,v).match(/^(?:([1-4])\s?|(I{1,3})\s)?(.+?)(?=\s\d)/u),a=m&&ABBR.get(norm(m[3]));return a?[m[0].length,(m[1]||m[2]?(m[1]||m[2].length)+' ':'')+a]:null};
+const abbr=(b,i)=>{const v=verse(b,i);if(!v)return null;const m=b.p[i].slice(0,v).match(/^(?:([1-4])\s?|(I{1,3})\s)?(.+?)(?=\s\d)/u),a=m&&abbrs(b).get(norm(m[3]));return a?[m[0].length,(m[1]||m[2]?(m[1]||m[2].length)+' ':'')+a]:null};
 const brief=x=>{const b=bookOf(x);return b?x.text.split('\n').map((t,k)=>{const a=(k||!x.s)&&b.p[x.i+k]?abbr(b,x.i+k):null;return a&&t.startsWith(b.p[x.i+k].slice(0,a[0]))?a[1]+t.slice(a[0]):t}).join('\n'):x.text};
 const found=()=>pats.length?rx(pats,'gu'):null;
 function paint(box,b,i,s,e,q){
@@ -455,7 +507,7 @@ function show(box,x){
   fill(box,x.text);
 }
 const saveH=()=>put('hls',hls),redraw=()=>{document.querySelectorAll('[data-i]').forEach(z=>z._p?.());renderFavs()};
-function dropH(h){const n=hls.indexOf(h);if(n<0)return;hls.splice(n,1);saveH();redraw();undo('Surlignage retiré.',()=>{hls.splice(n,0,h);saveH()})}
+function dropH(h){const n=hls.indexOf(h);if(n<0)return;hls.splice(n,1);saveH();redraw();undo(tr('Surlignage retiré.'),()=>{hls.splice(n,0,h);saveH()})}
 /* sélection -> surlignage. La sélection est retenue car iOS l'efface au toucher du bouton. */
 let sel=null;
 function readSel(){
@@ -474,9 +526,9 @@ function addH(h){
   h.text=textOf(b,h);h.ref=ref(b,h.i);hls.push(h);saveH();getSelection().removeAllRanges();redraw();
 }
 const bar=(s,f)=>{$('bar').hidden=!s;if(s){$('toast').hidden=true;$('barb').textContent=s;$('barb').onclick=()=>{$('bar').hidden=true;f()}}};
-document.addEventListener('selectionchange',()=>{const h=readSel();if(h){sel=h;bar('Surligner',()=>addH(sel))}else setTimeout(()=>{if(getSelection().isCollapsed&&$('barb').textContent==='Surligner')bar()},250)});
+document.addEventListener('selectionchange',()=>{const h=readSel();if(h){sel=h;bar(tr('Surligner'),()=>addH(sel))}else setTimeout(()=>{if(getSelection().isCollapsed&&$('barb').textContent===tr('Surligner'))bar()},250)});
 $('barb').addEventListener('pointerdown',e=>e.preventDefault());
-document.addEventListener('click',e=>{const w=e.target.closest?.('.hl');if(w&&!w.closest('.hit')&&getSelection().isCollapsed)bar('Retirer le surlignage',()=>dropH(w._h));else if(!e.target.closest?.('#bar')&&getSelection().isCollapsed)bar()});
+document.addEventListener('click',e=>{const w=e.target.closest?.('.hl');if(w&&!w.closest('.hit')&&getSelection().isCollapsed)bar(tr('Retirer le surlignage'),()=>dropH(w._h));else if(!e.target.closest?.('#bar')&&getSelection().isCollapsed)bar()});
 function more(){
   for(const[b,i]of hits.slice(shown,shown+30)){
     const t=b.p[i],m=Math.max(0,norm(t).search(found())),d=el('span','read clamp');
@@ -493,9 +545,9 @@ function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':
 function read(b,i,j=i,s=false){
   if($('reader').hidden)ret=document.activeElement;
   rd={b,i,j,s,a:Math.max(0,i-15),z:Math.min(b.p.length,j+40)};
-  $('toc').replaceChildren(...(b.toc.length&&b.toc[0][0]===0?[]:[new Option('Début',-1)]),...b.toc.map(([,t],n)=>new Option(cut(t,70),n)));$('toc').value=chapAt(b,i);
-  const up=btn('Plus haut',()=>{const a=Math.max(0,rd.a-40),R=$('reader'),h=R.scrollHeight,t=R.scrollTop;for(let k=rd.a-1;k>=a;k--)up.after(para(k));rd.a=a;up.hidden=!a;R.scrollTop=t+R.scrollHeight-h},'more');
-  const dn=btn('Suite',()=>{const z=Math.min(b.p.length,rd.z+40);for(let k=rd.z;k<z;k++)dn.before(para(k));rd.z=z;dn.hidden=z>=b.p.length},'more');
+  $('toc').replaceChildren(...(b.toc.length&&b.toc[0][0]===0?[]:[new Option(tr('Début'),-1)]),...b.toc.map(([,t],n)=>new Option(cut(t,70),n)));$('toc').value=chapAt(b,i);
+  const up=btn(tr('Plus haut'),()=>{const a=Math.max(0,rd.a-40),R=$('reader'),h=R.scrollHeight,t=R.scrollTop;for(let k=rd.a-1;k>=a;k--)up.after(para(k));rd.a=a;up.hidden=!a;R.scrollTop=t+R.scrollHeight-h},'more');
+  const dn=btn(tr('Suite'),()=>{const z=Math.min(b.p.length,rd.z+40);for(let k=rd.z;k<z;k++)dn.before(para(k));rd.z=z;dn.hidden=z>=b.p.length},'more');
   up.hidden=!rd.a;dn.hidden=rd.z>=b.p.length;
   $('rbody').replaceChildren(up,...Array.from({length:rd.z-rd.a},(_,k)=>para(rd.a+k)),dn);
   $('rbody').lang=b.lang||'';
@@ -515,29 +567,30 @@ const seen=v=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('flor
 let ready=false,kept=null;
 async function state(){
   const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;let k=false;try{k=await navigator.storage.persisted()}catch{}
-  $('state').textContent='Ouvert depuis '+(app?"l'icône":'le navigateur, dont les livres sont séparés de ceux de l\'icône')+'. Protection contre l\'effacement : '+(k?'accordée':'non accordée')+' par l\'appareil.';
+  $('state').textContent=(app?tr("Ouvert depuis l'icône."):tr("Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône."))+' '+(k?tr("Protection contre l'effacement : accordée par l'appareil."):tr("Protection contre l'effacement : non accordée par l'appareil."));
 }
 function render(){
+  for(const b of $('langs').children)b.setAttribute('aria-pressed',b.value===langPref());
   for(const b of $('looks').children)b.setAttribute('aria-pressed',b.value===look());
   if(ready&&books.length)seen({n:books.length});state();$('allrow').hidden=!books.length;
   document.documentElement.style.setProperty('--fs',cfg.fs+'px');
   $('empty').hidden=!!books.length;$('card').hidden=!books.length;
   if(books.length){
     const isDay=daily&&cur&&daily.x.k===cur.k&&daily.d===ymd();
-    $('day').textContent=isDay?new Date().toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'}):mode?'Thème : '+mode:'Au hasard';$('leaveb').hidden=!mode||isDay;
+    $('day').textContent=isDay?new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}):mode?tr('Thème : {0}',themeName(mode)):tr('Au hasard');$('leaveb').hidden=!mode||isDay;
     $('todayb').hidden=isDay;$('backb').disabled=!past.length;
-    if(cur&&bookOf(cur)){const b=bookOf(cur);show($('text'),cur);$('text').lang=b.lang||'';const c=[chapName(b,cur.i),pageAt(b,cur.i)&&'p. '+pageAt(b,cur.i)].filter(Boolean).join(', ');$('ref').replaceChildren(el('b','',b.title),c?el('br'):'',c);$('favb').textContent=favs.some(f=>f.k===cur.k)?'Gardé ✓':'Garder'}
-    else{fill($('text'),'Aucun extrait disponible : active un livre dans « Livres », ou rétablis des chapitres écartés.');$('ref').textContent=''}
+    if(cur&&bookOf(cur)){const b=bookOf(cur);show($('text'),cur);$('text').lang=b.lang||'';const c=[chapName(b,cur.i),pageAt(b,cur.i)&&'p. '+pageAt(b,cur.i)].filter(Boolean).join(', ');$('ref').replaceChildren(el('b','',b.title),c?el('br'):'',c);$('favb').textContent=favs.some(f=>f.k===cur.k)?tr('Gardé ✓'):tr('Garder')}
+    else{fill($('text'),tr('Aucun extrait disponible : active un livre dans « Livres », ou rétablis des chapitres écartés.'));$('ref').textContent=''}
     for(const a of['fav','around','copy','skip'])document.querySelector('#card [data-a='+a+']').disabled=!cur;
   }
-  const v=$('qb').value;$('qb').replaceChildren(new Option('Tous les livres',''),...books.map(b=>new Option(b.title,b.id)));$('qb').value=books.some(b=>b.id===v)?v:'';
+  const v=$('qb').value;$('qb').replaceChildren(new Option(tr('Tous les livres'),''),...books.map(b=>new Option(b.title,b.id)));$('qb').value=books.some(b=>b.id===v)?v:'';
   renderFavs();
-  $('books').replaceChildren(...books.map(b=>{const li=el('li'),n=el('input','name');n.id='n-'+b.id;n.value=b.title;n.setAttribute('aria-label','Titre du livre');n.onchange=()=>{b.title=n.value.trim()||b.title;saveBook(b);render()};
+  $('books').replaceChildren(...books.map(b=>{const li=el('li'),n=el('input','name');n.id='n-'+b.id;n.value=b.title;n.setAttribute('aria-label',tr('Titre du livre'));n.onchange=()=>{b.title=n.value.trim()||b.title;saveBook(b);render()};
     const r=el('div','row');
-    r.append(btn(b.on?'Dans les extraits ✓':'Hors des extraits',()=>{b.on=!b.on;saveBook(b);render()}),btn('Lire',()=>{read(b,0);$('rbody').querySelector('.on')?.classList.remove('on')}));
-    if(b.off.length)r.append(btn('Rétablir '+b.off.length+' chapitre(s)',()=>{b.off=[];saveBook(b);render()},'txt'));
-    r.append(btn('Retirer',async()=>{if(!await ask('Retirer ce livre ?','« '+cut(b.title,90)+' » sera effacé de l\'app. Tes favoris et surlignages restent.','Retirer'))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo('« '+b.title+' » retiré. Tes favoris sont conservés.',()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
-    const i=el('p','note',[b.author,b.p.length.toLocaleString('fr-CH')+' paragraphes',b.toc.length+' chapitres',starts(b).length.toLocaleString('fr-CH')+' débuts d\'extraits'].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
+    r.append(btn(b.on?tr('Dans les extraits ✓'):tr('Hors des extraits'),()=>{b.on=!b.on;saveBook(b);render()}),btn(tr('Lire'),()=>{read(b,0);$('rbody').querySelector('.on')?.classList.remove('on')}));
+    if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()},'txt'));
+    r.append(btn(tr('Retirer'),async()=>{if(!await ask(tr('Retirer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Retirer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » retiré. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
+    const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     li.append(n,i,r);return li}));
 }
 /* liste compacte : deux lignes par passage, un toucher pour déplier */
@@ -553,24 +606,24 @@ function preview(x){ // un favori surligné montre d'abord ce qui l'est
 function renderFavs(){
   remind();
   const all=ftab==='f'?favs:hls,list=items();
-  $('tabf').textContent='Passages ('+favs.length+')';$('tabh').textContent='Surlignages ('+hls.length+')';$('tabf').setAttribute('aria-pressed',ftab==='f');$('tabh').setAttribute('aria-pressed',ftab==='h');
+  $('tabf').textContent=tr('Passages ({0})',favs.length);$('tabh').textContent=tr('Surlignages ({0})',hls.length);$('tabf').setAttribute('aria-pressed',ftab==='f');$('tabh').setAttribute('aria-pressed',ftab==='h');
   $('favfind').hidden=all.length<2;$('favtools').hidden=!favs.length&&!hls.length;
-  $('nofav').textContent=list.length?'':all.length?'Rien ne correspond à ce filtre.':ftab==='f'?'Les passages que tu gardes apparaissent ici, avec leur référence.':'Sélectionne des mots dans un extrait ou dans la lecture, puis touche « Surligner ».';
+  $('nofav').textContent=list.length?'':all.length?tr('Rien ne correspond à ce filtre.'):ftab==='f'?tr('Les passages que tu gardes apparaissent ici, avec leur référence.'):tr('Sélectionne des mots dans un extrait ou dans la lecture, puis touche « Surligner ».');
   $('favs').hidden=!list.length;
   $('favs').replaceChildren(...list.map(x=>{
     const li=el('li'),on=opened===x,h=btn('',()=>{opened=on?null:x;renderFavs()},'hit'),b=bookOf(x);h.setAttribute('aria-expanded',on);
     if(!on){const d=el('span','read clamp');d.append(preview(x));h.append(d)}
-    h.append(el('span','one',on?'Replier':refOf(x)));li.append(h);
+    h.append(el('span','one',on?tr('Replier'):refOf(x)));li.append(h);
     if(on){
       const f=el('div','full'),d=el('div','read'),r=el('div','row');ftab==='f'?show(d,x):fill(d,brief(x));
-      if(b)r.append(btn('Lire autour',()=>read(b,x.i,x.j),'txt'));
-      r.append(btn('Copier',e=>copy(quote(x),e.target),'txt'),btn('Retirer',async()=>{if(!await ask(ftab==='h'?'Retirer ce surlignage ?':'Retirer ce favori ?','« '+cut(x.text.replace(/\n/g,' '),110)+' »','Retirer'))return;opened=null;if(ftab==='h')return dropH(x);const n=favs.indexOf(x);favs.splice(n,1);put('favs',favs);render();undo('Favori retiré.',()=>{favs.splice(n,0,x);put('favs',favs)})},'txt'));
+      if(b)r.append(btn(tr('Lire autour'),()=>read(b,x.i,x.j),'txt'));
+      r.append(btn(tr('Copier'),e=>copy(quote(x),e.target),'txt'),btn(tr('Retirer'),async()=>{if(!await ask(ftab==='h'?tr('Retirer ce surlignage ?'):tr('Retirer ce favori ?'),tr('« {0} »',cut(brief(x).replace(/\n/g,' '),110)),tr('Retirer')))return;opened=null;if(ftab==='h')return dropH(x);const n=favs.indexOf(x);favs.splice(n,1);put('favs',favs);render();undo(tr('Favori retiré.'),()=>{favs.splice(n,0,x);put('favs',favs)})},'txt'));
       f.append(d,el('p','ref',refOf(x)),r);li.append(f);
     }
     return li}));
 }
-let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn('Annuler',async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
-async function copy(s,b){const t=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='Copié ✓'}catch{b.textContent='Copie refusée'}setTimeout(()=>b.textContent=t,1500)}
+let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn(en?'Undo':'Annuler',async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
+async function copy(s,b){const t=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent=tr('Copié ✓')}catch{b.textContent=tr('Copie refusée')}setTimeout(()=>b.textContent=t,1500)}
 function ask(title,detail,yes){
   return new Promise(ok=>{const d=$('ask');$('askt').textContent=title;$('askd').textContent=detail;$('askyes').textContent=yes;
     let v=false;$('askyes').onclick=()=>{v=true;d.close()};$('askno').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>ok(v);
@@ -594,14 +647,15 @@ function remind(){
   if(any&&!k.since){k.since=now;put('cfg',cfg)}else if(!any&&k.since){k.since=0;put('cfg',cfg)}
   const age=any?now-k.since:0,show=any&&now>(k.snooze||0)&&(p.n>=10||p.books&&age>DAY||age>14*DAY);
   $('remind').hidden=!show;
-  $('remindt').textContent=[p.books&&(p.books>1?p.books+' livres':'1 livre'),p.n&&(p.n>1?p.n+' changements':'1 changement')].filter(Boolean).join(' et ')+(p.n+p.books>1?' non sauvegardés':' non sauvegardé');
-  $('last').hidden=!k.t;if(k.t)$('last').textContent='Dernière sauvegarde : '+new Date(k.t).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})+(any?', avec des changements depuis.':'. Tout est à jour.');
+  const nb=p.books&&(p.books>1?tr('{0} livres',p.books):tr('1 livre')),nc=p.n&&(p.n>1?tr('{0} changements',p.n):tr('1 changement'));
+  $('remindt').textContent=tr(p.n+p.books>1?'{0} non sauvegardés':'{0} non sauvegardé',nb&&nc?tr('{0} et {1}',nb,nc):nb||nc||'');
+  $('last').hidden=!k.t;if(k.t)$('last').textContent=tr(any?'Dernière sauvegarde : {0}, avec des changements depuis.':'Dernière sauvegarde : {0}. Tout est à jour.',new Date(k.t).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'}));
 }
 function backedUp(full){const c=nowSaved();cfg.bk={...c,bo:full?c.bo:cfg.bk.bo,t:Date.now()};put('cfg',cfg);remind()}
 const stamp=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 async function backup(full){
   const o={app:'florilege',favs,hls,themes:cfg.themes};if(full)o.books=books.map(bare);
-  if(await exportFile('florilege-'+(full?'complet':'favoris')+'-'+stamp()+'.json',o))backedUp(full);
+  if(await exportFile('florilege-'+tr(full?'complet':'favoris')+'-'+stamp()+'.json',o))backedUp(full);
 }
 /* rend vrai si le fichier a été remis à l'appareil, faux si la personne a annulé */
 async function exportFile(name,o){
@@ -614,23 +668,24 @@ const acts={
   next(){const x=mode?pickTheme(mode):pick();if(x){if(cur)past.push(cur);cur=x}render();scrollTo(0,0)},
   back(){cur=past.pop()||cur;render()},
   async today(){mode=null;if(cur)past.push(cur);await today();render()},
-  async fav(){const n=favs.findIndex(f=>f.k===cur.k);if(n>=0&&!await ask('Retirer ce favori ?','Ce passage ne sera plus dans ta liste de favoris.','Retirer'))return;n<0?favs.push({...cur,ref:refOf(cur)}):favs.splice(n,1);put('favs',favs);render()},
+  async fav(){const n=favs.findIndex(f=>f.k===cur.k);if(n>=0&&!await ask(tr('Retirer ce favori ?'),tr('Ce passage ne sera plus dans ta liste de favoris.'),tr('Retirer')))return;n<0?favs.push({...cur,ref:refOf(cur)}):favs.splice(n,1);put('favs',favs);render()},
   around(){read(bookOf(cur),cur.i,cur.j)},
   copy:b=>copy(quote(cur),b),
-  async skip(){const b=bookOf(cur),c=chapName(b,cur.i);if(!c){say("Ce livre n'a pas de chapitres repérés à cet endroit.");return}if(!await ask('Écarter ce chapitre ?','« '+cut(c,90)+' » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.','Écarter'))return;b.off.push(c);saveBook(b);const old=cur;cur=mode?pickTheme(mode):pick();render();undo('« '+cut(c,80)+' » ne sera plus proposé.',()=>{b.off=b.off.filter(x=>x!==c);saveBook(b);cur=old})},
+  async skip(){const b=bookOf(cur),c=chapName(b,cur.i);if(!c){say(tr("Ce livre n'a pas de chapitres repérés à cet endroit."));return}if(!await ask(tr('Écarter ce chapitre ?'),tr('« {0} » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.',cut(c,90)),tr('Écarter')))return;b.off.push(c);saveBook(b);const old=cur;cur=mode?pickTheme(mode):pick();render();undo(tr('« {0} » ne sera plus proposé.',cut(c,80)),()=>{b.off=b.off.filter(x=>x!==c);saveBook(b);cur=old})},
   copyall:b=>copy(items().map(quote).join('\n\n'),b),
   tabf(){ftab='f';opened=null;renderFavs()},tabh(){ftab='h';opened=null;renderFavs()},
   save:()=>backup(false),
   saveall:()=>backup(true),
   backup:()=>backup(pending().books>0),
   later(){cfg.bk.snooze=Date.now()+5*DAY;put('cfg',cfg);remind();say('')},
+  lang(b){self.langNow=b.value;try{localStorage.setItem('florilege-langue',b.value)}catch{}speak();say('');render();search()},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
   morehits:more,close,
   thoff(){theme=null;$('ted').hidden=true;search()},
-  thrand(){const x=pickTheme(theme);if(!x){$('count').textContent='Aucun extrait assez long pour ce thème.';return}mode=theme;if(cur)past.push(cur);cur=x;render();pos.extrait=0;location.hash='extrait'},
+  thrand(){const x=pickTheme(theme);if(!x){$('count').textContent=tr('Aucun extrait assez long pour ce thème.');return}mode=theme;if(cur)past.push(cur);cur=x;render();pos.extrait=0;location.hash='extrait'},
   thedit(){if($('ted').hidden)edit(theme);else{$('ted').hidden=true;search()}},
   thcancel(){$('ted').hidden=true;search()},
-  async thdel(){const o={...cfg.themes},old=cfg.themes,t=editing,back=THEMES[t]&&o[t];if(!await ask(back?'Revenir aux mots d\'origine ?':'Supprimer ce thème ?','« '+t+' »'+(back?' : tes changements seront perdus.':' disparaîtra de la liste.'),back?'Revenir':'Supprimer'))return;if(back||!THEMES[t])delete o[t];else o[t]='';setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();undo(back?'Mots d\'origine rétablis.':'Thème supprimé.',()=>{setThemes(old);theme=t;search()})},
+  async thdel(){const o={...cfg.themes},old=cfg.themes,t=editing,back=THEMES[t]&&o[t];if(!await ask(back?tr("Revenir aux mots d'origine ?"):tr('Supprimer ce thème ?'),tr(back?'« {0} » : tes changements seront perdus.':'« {0} » disparaîtra de la liste.',themeName(t)),back?tr('Revenir'):tr('Supprimer')))return;if(back||!THEMES[t])delete o[t];else o[t]='';setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();undo(back?tr("Mots d'origine rétablis."):tr('Thème supprimé.'),()=>{setThemes(old);theme=t;search()})},
   leave(){mode=null;const x=pick();if(x){if(cur)past.push(cur);cur=x}render()},
   'fs-'(){cfg.fs=Math.max(13,cfg.fs-1);put('cfg',cfg);render()},'fs+'(){cfg.fs=Math.min(28,cfg.fs+1);put('cfg',cfg);render()}
 };
@@ -672,9 +727,9 @@ $('inst').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
   for(let n=0;!ready&&n<4;n++)try{
     if(n){dbp=null;await new Promise(r=>setTimeout(r,400*n))}
     const b=await tx('books','readonly',s=>s.getAll())||[];favs=await get('favs')||[];hls=await get('hls')||[];kept=await get('cfg');cfg={...cfg,...kept};daily=await get('daily')||null;books=b.map(prep);ready=true;
-  }catch(e){console.warn(e);if(n===3){lasting=false;say('Lecture du stockage impossible ('+(e?.name||'erreur')+'). Tes livres sont peut-être toujours là : ferme complètement l\'app et rouvre-la avant de réimporter.')}}
+  }catch(e){console.warn(e);if(n===3){lasting=false;say(tr("Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.",e?.name||'?'))}}
   navigator.storage?.persist?.().then(state,()=>{});
-  const was=seen();if(ready&&!books.length&&was?.n)say("L'appareil a effacé les "+was.n+' livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.');
+  const was=seen();if(ready&&!books.length&&was?.n)say(tr("L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.",was.n));
   delete cfg.q;if(kept&&kept.v!==2){cfg.fs=16;cfg.v=2;put('cfg',cfg)}
   if(books.length)await today();
   render();route();
