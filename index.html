@@ -105,16 +105,17 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #remind{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px;margin-top:4px;color:var(--soft);font-size:14px;text-align:center}
 #remind button{font-size:14px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
-#help,#prefs,#cedit,#cpick,#tdlg,#ndlg,#cross{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
+#help,#prefs,#cedit,#cpick,#tdlg,#ndlg,#cross,#gdlg{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
 #help h2,#prefs h2,#cedit h2,#cpick h2,#tdlg h2,#ndlg h2,#cross h2{margin-bottom:8px}#prefs h3,#cedit h3{font:inherit;margin:14px 0 8px}#prefs .read{margin:12px 0 18px}#prefs .tabs{background:var(--bg)}#langs{display:grid;grid-template-columns:repeat(6,1fr)}#langs button{grid-column:span 2}#langs button:nth-child(n+4){grid-column:span 3}#prefs [data-a^=fs]{background:var(--sheet);color:var(--key);font-weight:600}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
 #help summary{padding:11px 0;font-weight:600;color:var(--key);cursor:pointer}
 #help ol{margin:0 0 14px;padding-left:22px;font-size:15px}#help li{margin-bottom:6px}#help .note{margin-bottom:12px}.foot{justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--sheet)}
-#ask::backdrop,#help::backdrop,#prefs::backdrop,#cedit::backdrop,#cpick::backdrop,#tdlg::backdrop,#ndlg::backdrop,#cross::backdrop{background:#2a1e1a80}
+#ask::backdrop,#help::backdrop,#prefs::backdrop,#cedit::backdrop,#cpick::backdrop,#tdlg::backdrop,#ndlg::backdrop,#cross::backdrop,#gdlg::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
 #ask .row{justify-content:flex-end}
 #reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
 #reader header{position:sticky;top:0;background:var(--sheet);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;gap:10px;align-items:center}
-#reader select{flex:1}
+#toc{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:0 14px;color:var(--ink);font-weight:400;text-align:start}#toc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toc::after{content:"▾";color:var(--soft)}
+#gdlg{padding-top:0;margin-top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px))}#gdlg .top{position:sticky;top:0;z-index:1;background:var(--sheet);padding:16px 0 10px}#gdlg .top .row{justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap}#gdlg h2{margin:0}#gdt:focus{outline:none}#gdlg .top .txt{padding-right:0}#gq{width:100%}#gn{margin:0 0 8px}#gl{background:none;margin:0;border-radius:0;border-top:1px solid var(--line)}#gl .hit{padding:11px 0}#gl [aria-current]{font-weight:600;color:var(--key)}
 #rbody{max-width:680px;margin:auto;padding:24px 20px calc(40px + env(safe-area-inset-bottom,0px))}
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
@@ -218,10 +219,12 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <div class="row foot"><button type="button" class="txt" id="ndel">Supprimer</button><button type="button" data-a="shut">Annuler</button><button class="go">Enregistrer</button></div></form></dialog>
 <dialog id="cross" aria-labelledby="crt"><h2 id="crt" tabindex="-1" autofocus>Lecture croisée</h2><p class="note" id="crq"></p><div class="tags" id="crth" role="group" aria-label="Thèmes"></div><div id="crl"></div>
 <div class="row foot"><button type="button" class="txt" id="crall">Tout voir dans Chercher</button><button type="button" data-a="shut" class="go">Fermer</button></div></dialog>
+<dialog id="gdlg" aria-labelledby="gdt"><form id="gf"><div class="top"><div class="row"><h2 id="gdt" tabindex="-1" autofocus>Aller à…</h2><button type="button" class="txt" data-a="shut">Fermer</button></div>
+<input id="gq" type="search" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Aller à…"></div><p class="note" id="gn" role="status"></p><ul class="list tight" id="gl"></ul></form></dialog>
 <dialog id="cpick" aria-labelledby="cpt"><form id="cpf"><h2 id="cpt"></h2><p class="note" id="cpn"></p><div role="group" aria-labelledby="cpt" id="cpl"></div>
 <input id="cpnew" aria-label="Nouvelle collection" placeholder="Nouvelle collection" maxlength="60" autocomplete="off">
 <div class="row foot"><button type="button" data-a="shut">Annuler</button><button class="go">Enregistrer</button></div></form></dialog>
-<div id="reader" role="dialog" aria-modal="true" aria-label="Lecture" hidden><header><button data-a="close">Fermer</button><select id="toc" aria-label="Chapitre"></select></header><div id="rbody" class="read"></div></div>
+<div id="reader" role="dialog" aria-modal="true" aria-label="Lecture" hidden><header><button data-a="close">Fermer</button><button id="toc" data-a="goto" aria-haspopup="dialog"><span></span></button></header><div id="rbody" class="read"></div></div>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -230,6 +233,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Aller à…":"Go to…","Page {0}":"Page {0}","Titre du chapitre":"Chapter title","Titre du chapitre ou page":"Chapter title or page","Chapitre ou verset, p. ex. {0}":"Chapter or verse, e.g. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nothing found in the table of contents. To look for a word in the text, use “Search”.",
 "Inspiration & Étude approfondie":"Inspiration & Deep Study","Ajoute les textes qui comptent pour toi, à lire un passage à la fois ou à étudier en profondeur.":"Add the texts that matter to you, to read one passage at a time or to study in depth.","Note personnelle":"Personal note","Ce que ce passage t'inspire, une question, un lien avec un autre texte…":"What this passage stirs in you, a question, a link with another text…","Note supprimée.":"Note deleted.","Ajouter une note":"Add a note","Modifier la note":"Edit note","Note":"Note","Note : {0}":"Note: {0}","Surligné.":"Highlighted.","Retirer des favoris":"Remove from favourites","Ce passage et ta note ne seront plus dans tes favoris.":"This passage and your note will no longer be in your favourites.","Lecture croisée":"Cross-reading","Tout voir dans Chercher":"See all in Search","Tes autres livres ne disent rien sur ce thème.":"Your other books say nothing on this theme.","Ce que tes autres livres disent des thèmes de ce passage.":"What your other books say about the themes of this passage.","Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.":"No theme recognised in this passage. Choose the one you want to follow.","Partager cette collection":"Share this collection","Envoie seulement son nom et ses thèmes : ni livres, ni passages, ni notes.":"Sends only its name and themes: no books, passages or notes.","Choisis d'abord au moins un thème.":"Choose at least one theme first.","Collection « {0} » reçue, avec {1} thème(s). Ajoute-y tes livres.":"Collection “{0}” received, with {1} theme(s). Add your books to it.",
 "Supprimer ce livre":"Delete this book","Supprimer ce livre ?":"Delete this book?","« {0} » supprimé. Tes favoris sont conservés.":"“{0}” deleted. Your favourites are kept.",
 "Modifier le thème":"Edit theme",
@@ -290,6 +294,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Aller à…":"Vai a…","Page {0}":"Pagina {0}","Titre du chapitre":"Titolo del capitolo","Titre du chapitre ou page":"Titolo del capitolo o pagina","Chapitre ou verset, p. ex. {0}":"Capitolo o versetto, es. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nulla trovato nell'indice. Per cercare una parola nel testo, vai in «Cerca».",
 "Inspiration & Étude approfondie":"Ispirazione & studio profondo","Ajoute les textes qui comptent pour toi, à lire un passage à la fois ou à étudier en profondeur.":"Aggiungi i testi che contano per te, da leggere un brano alla volta o da studiare a fondo.","Note personnelle":"Nota personale","Ce que ce passage t'inspire, une question, un lien avec un autre texte…":"Ciò che questo brano ti ispira, una domanda, un legame con un altro testo…","Note supprimée.":"Nota eliminata.","Ajouter une note":"Aggiungi una nota","Modifier la note":"Modifica la nota","Note":"Nota","Note : {0}":"Nota: {0}","Surligné.":"Evidenziato.","Retirer des favoris":"Rimuovi dai preferiti","Ce passage et ta note ne seront plus dans tes favoris.":"Questo brano e la tua nota non saranno più tra i preferiti.","Lecture croisée":"Lettura incrociata","Tout voir dans Chercher":"Vedi tutto in Cerca","Tes autres livres ne disent rien sur ce thème.":"Gli altri tuoi libri non dicono nulla su questo tema.","Ce que tes autres livres disent des thèmes de ce passage.":"Ciò che gli altri tuoi libri dicono sui temi di questo brano.","Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.":"Nessun tema riconosciuto in questo brano. Scegli quello che vuoi seguire.","Partager cette collection":"Condividi questa raccolta","Envoie seulement son nom et ses thèmes : ni livres, ni passages, ni notes.":"Invia solo il nome e i temi: né libri, né brani, né note.","Choisis d'abord au moins un thème.":"Scegli prima almeno un tema.","Collection « {0} » reçue, avec {1} thème(s). Ajoute-y tes livres.":"Raccolta «{0}» ricevuta, con {1} tema/i. Aggiungi i tuoi libri.",
 "Supprimer ce livre":"Elimina questo libro","Supprimer ce livre ?":"Eliminare questo libro?","« {0} » supprimé. Tes favoris sont conservés.":"«{0}» eliminato. I tuoi preferiti sono conservati.",
 "Modifier le thème":"Modifica tema",
@@ -497,6 +502,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Aller à…":"Gehe zu…","Page {0}":"Seite {0}","Titre du chapitre":"Kapiteltitel","Titre du chapitre ou page":"Kapiteltitel oder Seite","Chapitre ou verset, p. ex. {0}":"Kapitel oder Vers, z. B. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nichts im Inhaltsverzeichnis gefunden. Um ein Wort im Text zu suchen, gehe zu «Suchen».",
 "Inspiration & Étude approfondie":"Inspiration & vertieftes Studium","Ajoute les textes qui comptent pour toi, à lire un passage à la fois ou à étudier en profondeur.":"Füge die Texte hinzu, die dir wichtig sind, um sie Stelle für Stelle zu lesen oder vertieft zu studieren.","Note personnelle":"Persönliche Notiz","Ce que ce passage t'inspire, une question, un lien avec un autre texte…":"Was dich an dieser Stelle berührt, eine Frage, ein Bezug zu einem anderen Text…","Note supprimée.":"Notiz gelöscht.","Ajouter une note":"Notiz hinzufügen","Modifier la note":"Notiz bearbeiten","Note":"Notiz","Note : {0}":"Notiz: {0}","Surligné.":"Markiert.","Retirer des favoris":"Aus Favoriten entfernen","Ce passage et ta note ne seront plus dans tes favoris.":"Diese Stelle und deine Notiz sind dann nicht mehr in deinen Favoriten.","Lecture croisée":"Querlesen","Tout voir dans Chercher":"Alle in der Suche zeigen","Tes autres livres ne disent rien sur ce thème.":"Deine anderen Bücher sagen nichts zu diesem Thema.","Ce que tes autres livres disent des thèmes de ce passage.":"Was deine anderen Bücher zu den Themen dieser Stelle sagen.","Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.":"In dieser Stelle wurde kein Thema erkannt. Wähle eines, dem du folgen willst.","Partager cette collection":"Diese Sammlung teilen","Envoie seulement son nom et ses thèmes : ni livres, ni passages, ni notes.":"Sendet nur Namen und Themen: keine Bücher, Stellen oder Notizen.","Choisis d'abord au moins un thème.":"Wähle zuerst mindestens ein Thema.","Collection « {0} » reçue, avec {1} thème(s). Ajoute-y tes livres.":"Sammlung «{0}» erhalten, mit {1} Thema/Themen. Füge deine Bücher hinzu.",
 "Supprimer ce livre":"Dieses Buch löschen","Supprimer ce livre ?":"Dieses Buch löschen?","« {0} » supprimé. Tes favoris sont conservés.":"«{0}» gelöscht. Deine Favoriten bleiben erhalten.",
 "Modifier le thème":"Thema bearbeiten",
@@ -924,7 +930,7 @@ function editCol(c){ // c : null pour une nouvelle collection
 /* clavier ouvert : la fenêtre se cale dans la partie visible de l'écran, sinon iOS la fait glisser hors de vue */
 function fit(e){
   const v=visualViewport,kb=v.scale<1.05&&document.documentElement.clientHeight-v.height>120;
-  for(const d of[$('cedit'),$('cpick'),$('tdlg'),$('ndlg')]){
+  for(const d of[$('cedit'),$('cpick'),$('tdlg'),$('ndlg'),$('gdlg')]){
     const on=kb&&d.open;Object.assign(d.style,on?{top:v.offsetTop+8+'px',bottom:'auto',marginTop:0,maxHeight:v.height-16+'px'}:{top:'',bottom:'',marginTop:'',maxHeight:''});
     const f=document.activeElement;if(on&&e.type==='resize'&&d.contains(f)&&f.matches('textarea,input:not([type=checkbox])'))d.scrollTop+=f.getBoundingClientRect().top-d.getBoundingClientRect().top-70;
   }
@@ -1195,7 +1201,7 @@ function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':
 function read(b,i,j=i,s=false){
   if($('reader').hidden)ret=document.activeElement;
   rd={b,i,j,s,a:Math.max(0,i-15),z:Math.min(b.p.length,j+40)};
-  $('toc').replaceChildren(...(b.toc.length&&b.toc[0][0]===0?[]:[new Option(tr('Début'),-1)]),...b.toc.map(([,t],n)=>new Option(cut(t,70),n)));$('toc').value=chapAt(b,i);
+  place(b,i);
   const up=btn(tr('Plus haut'),()=>{const a=Math.max(0,rd.a-40),R=$('reader'),h=R.scrollHeight,t=R.scrollTop;for(let k=rd.a-1;k>=a;k--)up.after(para(k));rd.a=a;up.hidden=!a;R.scrollTop=t+R.scrollHeight-h},'more');
   const dn=btn(tr('Suite'),()=>{const z=Math.min(b.p.length,rd.z+40);for(let k=rd.z;k<z;k++)dn.before(para(k));rd.z=z;dn.hidden=z>=b.p.length},'more');
   up.hidden=!rd.a;dn.hidden=rd.z>=b.p.length;
@@ -1205,7 +1211,48 @@ function read(b,i,j=i,s=false){
   const t=$('rbody').querySelector('[data-i="'+i+'"]');$('reader').scrollTop=0;$('reader').scrollTop=t.getBoundingClientRect().top-110;
 }
 const close=()=>{bar();$('reader').hidden=true;document.body.style.overflow='';ret?.focus?.({preventScroll:true});const f=goBack;goBack=null;f?.()};
-$('toc').onchange=()=>{const n=+$('toc').value,i=n<0?0:rd.b.toc[n][0];read(rd.b,Math.min(i,rd.b.p.length-1));rd.i=rd.j=-1;$('rbody').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))};
+/* titre du chapitre en cours, en haut de la lecture ; il suit le défilement */
+const place=(b,i)=>{$('toc').firstChild.textContent=chapName(b,i)||tr('Début');rd.at=i};
+{let wait=0;$('reader').addEventListener('scroll',()=>{if(wait)return;wait=requestAnimationFrame(()=>{wait=0;if($('reader').hidden)return;
+  const p=document.elementsFromPoint(innerWidth/2,$('reader').querySelector('header').offsetHeight+24).map(x=>x.closest('[data-i]')).find(Boolean);if(p)place(rd.b,+p.dataset.i)})},{passive:true})}
+/* ---------- aller à ----------
+   Titre de chapitre, verset (« job 4, 12 », « Jb 4,12 », « 1 Co 13 ») ou page. */
+const tight=s=>norm(s).replace(/[\s.]+/g,'');
+/* noms possibles d'un livre de la Bible : [« 1corinthiens », « 1co »] */
+function names(b,n){
+  const m=n.trim().match(/^(?:([1-5])\.?\s?|(I{1,3})\s)?(.+)$/u);if(!m)return[];const k=m[1]||m[2]?.length||'',a=abbrs(b).get(norm(m[3]).trim());return[k+tight(m[3]),a?k+tight(a):null];
+}
+const CV=/^(.*\D)(\d{1,3})\s*[,:. ]\s*(\d{1,3})$/u,C1=/^(.*\D)\s*?(\d{1,3})$/u;
+function targets(b,raw){
+  const q=norm(raw).trim(),out=[];
+  if(!q)return b.toc.map(([i,t])=>({i:i,t}));
+  const like=(n,want)=>{const[f,a]=names(b,n);return a===want?0:f===want?1:f?.startsWith(want)?2:9};
+  let m=q.match(/^(?:p(?:age|agina|\.)?|s(?:eite|\.)?)?\s*(\d+)$/);
+  if(m){const p=b.pg.find(x=>x[1]===m[1]);if(p)out.push({i:p[0],t:tr('Page {0}',p[1]),sub:chapName(b,p[0])})}
+  const bible=verse(b,0)||b._v;
+  if(bible&&(m=q.match(CV))&&/\p{L}/u.test(m[1])){const want=tight(m[1]),h=[];
+    b.p.forEach((t,i)=>{const v=verse(b,i);if(!v)return;const y=t.slice(0,v).match(/^(.+?)\s(\d{1,3})\s?[,:.]\s?(\d{1,3})/u);if(y&&y[2]===m[2]&&y[3]===m[3]){const n=like(y[1],want);if(n<9)h.push([n,i,v])}});
+    const best=Math.min(...h.map(x=>x[0]));for(const[n,i,v]of h.sort((x,y)=>x[0]-y[0]||x[1]-y[1]))if(best===2||n===best)out.push({i,t:b.p[i].slice(0,v),sub:cut(b.p[i].slice(v).trim(),90),on:true});
+    if(out.length)return out;
+    m=[0,m[1],m[2]];
+  }else m=q.match(C1);
+  const w=q.split(/\s+/),rxs=w.map(x=>new RegExp(/^\d+$/.test(x)?'(?<!\\d)'+x+'(?!\\d)':'(?<!'+L+')'+esc(x),'u')),hit=[];
+  b.toc.forEach(([i,t])=>{const s=norm(t);let n=9;
+    if(s===q)n=0;else if(bible){const y=t.match(/^(.*\D)\s*?(\d{1,3})$/u);if(m&&/\p{L}/u.test(m[1])){if(y&&y[2]===m[2])n=Math.min(n,1+like(y[1],tight(m[1])))}else if(like(y?y[1]:t,tight(q))<9)n=1+like(y?y[1]:t,tight(q))}
+    if(n>8&&rxs.every(x=>x.test(s)))n=5;if(n<9)hit.push([n,i,t])});
+  return[...out,...hit.sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(([,i,t])=>({i,t}))];
+}
+function jump(o){$('gdlg').close();const b=rd.b;read(b,Math.min(o.i,b.p.length-1));if(!o.on){rd.i=rd.j=-1;$('rbody').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}}
+function goto(){
+  const b=rd.b,d=$('gdlg'),here=b.toc[chapAt(b,rd.at)]?.[0];let list=[];
+  const draw=()=>{const q=$('gq').value.trim();list=targets(b,q);
+    if(!q&&(!b.toc.length||b.toc[0][0]>0))list.unshift({i:0,t:tr('Début')});
+    $('gn').textContent=q&&!list.length?tr('Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».'):'';$('gl').hidden=!list.length;
+    $('gl').replaceChildren(...list.slice(0,q?200:1e5).map(o=>{const li=el('li'),h=btn('',()=>jump(o),'hit');h.type='button';h.append(el('span','clamp',o.t));if(o.sub)h.append(el('span','one',o.sub));if(!q&&o.i===here)h.setAttribute('aria-current','true');li.append(h);return li}))};
+  $('gq').value='';$('gq').placeholder=b._v?tr('Chapitre ou verset, p. ex. {0}',(k=>k<0?'':brief({b:b.id,i:k,s:0,text:b.p[k].slice(0,verse(b,k))}))(b.p.findIndex((_,i)=>i>=rd.at&&verse(b,i)))):b.pg.length?tr('Titre du chapitre ou page'):tr('Titre du chapitre');
+  draw();$('gq').oninput=()=>{draw();d.scrollTop=0};$('gf').onsubmit=e=>{e.preventDefault();if(list.length&&$('gq').value.trim())jump(list[0])};
+  d.showModal();d.scrollTop=0;const c=$('gl').querySelector('[aria-current]');if(c)d.scrollTop=c.offsetTop-d.clientHeight/2;
+}
 
 /* ---------- notes personnelles ----------
    x.n : note d'un favori ou d'un surlignage. */
@@ -1394,6 +1441,7 @@ const acts={
     const u=navigator.userAgent,os=/iPhone|iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':'pc';
     for(const d of document.querySelectorAll('#help details'))d.open=d.dataset.os===os;$('help').showModal();$('help').scrollTop=0},
   prefs(){$('prefs').showModal();$('prefs').scrollTop=0},
+  goto,
   shut(b){b.closest('dialog').close()},
   async share(b){const url=location.origin+location.pathname;if(navigator.share)try{await navigator.share({title:'Florilège',url});return}catch(e){if(e.name==='AbortError')return}copy(url,b)},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
@@ -1408,7 +1456,7 @@ const acts={
   'fs-'(){cfg.fs=Math.max(13,cfg.fs-1);put('cfg',cfg);render()},'fs+'(){cfg.fs=Math.min(28,cfg.fs+1);put('cfg',cfg);render()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-v]');if(!b)return;if(b.dataset.v){say('');if(location.hash.slice(1)!==b.dataset.v)location.hash=b.dataset.v;else route()}else acts[b.dataset.a](b)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reader').hidden)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reader').hidden&&!document.querySelector('dialog[open]'))close()});
 addEventListener('hashchange',route);
 $('file').onchange=e=>load([...e.target.files]);
 $('sf').onsubmit=e=>{e.preventDefault();$('q').blur();search()};
@@ -1441,7 +1489,7 @@ $('lotus').innerHTML=o;
 }
 
 $('instb').hidden=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-for(const d of[$('help'),$('prefs'),$('cedit'),$('cpick'),$('tdlg'),$('cross')])d.onclick=e=>{if(e.target===d)d.close()};
+for(const d of[$('help'),$('prefs'),$('cedit'),$('cpick'),$('tdlg'),$('cross'),$('gdlg')])d.onclick=e=>{if(e.target===d)d.close()};
 $('inst').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
 (async()=>{
   for(let n=0;!ready&&n<4;n++)try{
