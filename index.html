@@ -71,7 +71,8 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px
 .full{padding:4px 16px 12px}
 .full .row{gap:2px;margin:8px 0 0 -8px}
 #bar,#toast{position:fixed;left:0;right:0;margin:auto;width:max-content;max-width:calc(100% - 32px);z-index:5;display:flex;align-items:center;gap:6px;background:var(--act);color:var(--onact);border-radius:24px;padding:4px 6px 4px 18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));box-shadow:0 3px 14px #4b435033}
-#toast button{flex:none}#bar{padding:4px}#bar button,#toast button{border:0;background:none;color:var(--onact);font-weight:600}
+#toast button{flex:none}#bar{padding:3px;background:var(--key);box-shadow:0 4px 18px #0007}#bar button{padding:0 22px;font-size:16px}#bar button,#toast button{border:0;background:none;color:var(--onact);font-weight:600}
+#bar button{color:var(--sheet)}
 .note{color:var(--soft);font-size:15px}
 #msg{background:var(--sheet);border-radius:12px;padding:12px 16px;margin-bottom:16px;white-space:pre-line}
 nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bar);display:flex;justify-content:center;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
@@ -1019,10 +1020,21 @@ function addH(h){
   while(hit=hls.find(x=>touch(x,h))){hls.splice(hls.indexOf(hit),1);if(before(hit.i,hit.s,h.i,h.s)){h.i=hit.i;h.s=hit.s}if(before(h.j,h.e,hit.j,hit.e)){h.j=hit.j;h.e=hit.e}}
   h.text=textOf(b,h);h.ref=ref(b,h.i);hls.push(h);saveH();getSelection().removeAllRanges();redraw();
 }
-const bar=(s,f)=>{$('bar').hidden=!s;if(s){$('toast').hidden=true;$('barb').textContent=s;$('barb').onclick=()=>{$('bar').hidden=true;f()}}};
-document.addEventListener('selectionchange',()=>{const h=readSel();if(h){sel=h;bar(tr('Surligner'),()=>addH(sel))}else setTimeout(()=>{if(getSelection().isCollapsed&&$('barb').textContent===tr('Surligner'))bar()},250)});
+/* Le menu d'iOS ou d'Android ne peut pas être masqué : il se colle à la sélection, au-dessus ou au-dessous,
+   sur environ 55 px. Le bouton se place donc juste après cette bande, sous la sélection, sinon au-dessus. */
+let near=null,settle;
+function placeBar(){
+  const b=$('bar');if(b.hidden||!near)return;const r=near.rect();if(!r||!r.width&&!r.height)return;
+  const h=b.offsetHeight,low=$('reader').hidden?document.querySelector('nav').getBoundingClientRect().top:innerHeight,high=$('reader').hidden?8:$('reader').querySelector('header').offsetHeight;
+  let y=r.bottom+near.gap;if(y+h>low-8)y=r.top-near.gap-h;if(y<high+4)y=low-h-10; // sélection trop haute : en bas de l'écran
+  b.style.bottom='auto';b.style.top=Math.round(Math.min(y,low-h-10))+'px';
+}
+addEventListener('scroll',placeBar,{capture:true,passive:true});addEventListener('resize',placeBar);
+const selRect=()=>{const g=getSelection();return g.rangeCount&&!g.isCollapsed?g.getRangeAt(0).getBoundingClientRect():null};
+const bar=(s,f,at)=>{const shown=!$('bar').hidden;$('bar').hidden=!s;near=at||null;clearTimeout(settle);if(s){$('toast').hidden=true;$('barb').textContent=s;$('barb').onclick=()=>{$('bar').hidden=true;f()};if(shown)settle=setTimeout(placeBar,120);else placeBar()}};
+document.addEventListener('selectionchange',()=>{const h=readSel();if(h){sel=h;bar(tr('Surligner'),()=>addH(sel),{rect:selRect,gap:matchMedia('(pointer:coarse)').matches?62:12})}else setTimeout(()=>{if(getSelection().isCollapsed&&$('barb').textContent===tr('Surligner'))bar()},250)});
 $('barb').addEventListener('pointerdown',e=>e.preventDefault());
-document.addEventListener('click',e=>{const w=e.target.closest?.('.hl');if(w&&!w.closest('.hit')&&getSelection().isCollapsed)bar(tr('Retirer le surlignage'),()=>dropH(w._h));else if(!e.target.closest?.('#bar')&&getSelection().isCollapsed)bar()});
+document.addEventListener('click',e=>{const w=e.target.closest?.('.hl');if(w&&!w.closest('.hit')&&getSelection().isCollapsed)bar(tr('Retirer le surlignage'),()=>dropH(w._h),{rect:()=>w.isConnected?w.getBoundingClientRect():null,gap:12});else if(!e.target.closest?.('#bar')&&getSelection().isCollapsed)bar()});
 function more(){
   for(const[b,i]of hits.slice(shown,shown+30)){
     const t=b.p[i],m=Math.max(0,norm(t).search(found())),d=el('span','read clamp');
