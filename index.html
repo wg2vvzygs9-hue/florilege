@@ -20,7 +20,7 @@ dress();night.addEventListener("change",dress);
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--bg2)}
-body{margin:0;min-height:100vh;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 main{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 h1{font:400 28px/1.15 Literata,Georgia,serif;margin:0 0 16px;text-wrap:balance}
 h2{font:600 19px/1.25 Literata,Georgia,serif;margin:0}
@@ -71,7 +71,13 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px
 nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bar);display:flex;justify-content:center;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 nav button{flex:1;max-width:170px;border:0;background:none;border-radius:12px;padding:0 4px;min-height:48px;font-size:15px;color:var(--leafink)}
 nav button[aria-current=page]{background:var(--act);color:var(--onact)}
-#lotus{display:block;width:100%;max-width:400px;margin:22px auto 0}
+main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+#v-extrait:not([hidden]){flex:1;display:flex;flex-direction:column}
+#lotus{display:block;width:100%;max-width:400px;margin:auto auto -1px;padding-top:28px;flex:none}
+#ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
+#ask::backdrop{background:#2a1e1a80}
+#ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
+#ask .row{justify-content:flex-end}
 #reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
 #reader header{position:sticky;top:0;background:var(--sheet);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;gap:10px;align-items:center}
 #reader select{flex:1}
@@ -97,7 +103,7 @@ nav button[aria-current=page]{background:var(--act);color:var(--onact)}
     <div class="row"><button class="go" data-a="next">Un autre</button><button data-a="fav" id="favb">Garder</button><button data-a="around">Lire autour</button><button data-a="copy">Copier</button></div>
     <div class="row" style="margin-top:8px"><button class="txt" data-a="back" id="backb">Précédent</button><button class="txt" data-a="today" id="todayb">Extrait du jour</button><button class="txt" data-a="skip">Écarter ce chapitre</button></div>
   </div>
-  <svg id="lotus" viewBox="0 0 560 470" aria-hidden="true"></svg>
+  <svg id="lotus" viewBox="0 34 560 267" aria-hidden="true"></svg>
 </section>
 <section id="v-recherche" hidden>
   <h1>Chercher</h1>
@@ -133,6 +139,7 @@ nav button[aria-current=page]{background:var(--act);color:var(--onact)}
 </main>
 <nav aria-label="Sections"><button data-v="extrait">Extrait</button><button data-v="recherche">Chercher</button><button data-v="favoris">Favoris</button><button data-v="livres">Livres</button></nav>
 <div id="bar" hidden><button id="barb"></button></div><div id="toast" role="status" hidden></div>
+<dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd"></p><div class="row"><button id="askno">Annuler</button><button class="go" id="askyes"></button></div></dialog>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Lecture" hidden><header><button data-a="close">Fermer</button><select id="toc" aria-label="Chapitre"></select></header><div id="rbody" class="read"></div></div>
 <script>
 {
@@ -506,7 +513,7 @@ function render(){
     const r=el('div','row');
     r.append(btn(b.on?'Dans les extraits ✓':'Hors des extraits',()=>{b.on=!b.on;saveBook(b);render()}),btn('Lire',()=>{read(b,0);$('rbody').querySelector('.on')?.classList.remove('on')}));
     if(b.off.length)r.append(btn('Rétablir '+b.off.length+' chapitre(s)',()=>{b.off=[];saveBook(b);render()},'txt'));
-    r.append(btn('Retirer',()=>{const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo('« '+b.title+' » retiré. Tes favoris sont conservés.',()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
+    r.append(btn('Retirer',async()=>{if(!await ask('Retirer ce livre ?','« '+cut(b.title,90)+' » sera effacé de l\'app. Tes favoris et surlignages restent.','Retirer'))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo('« '+b.title+' » retiré. Tes favoris sont conservés.',()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
     const i=el('p','note',[b.author,b.p.length.toLocaleString('fr-CH')+' paragraphes',b.toc.length+' chapitres',starts(b).length.toLocaleString('fr-CH')+' débuts d\'extraits'].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     li.append(n,i,r);return li}));
 }
@@ -531,13 +538,18 @@ function renderFavs(){
     if(on){
       const f=el('div','full'),d=el('div','read'),r=el('div','row');ftab==='f'?show(d,x):fill(d,x.text);
       if(b)r.append(btn('Lire autour',()=>read(b,x.i,x.j),'txt'));
-      r.append(btn('Copier',e=>copy(quote(x),e.target),'txt'),btn('Retirer',()=>{opened=null;if(ftab==='h')return dropH(x);const n=favs.indexOf(x);favs.splice(n,1);put('favs',favs);render();undo('Favori retiré.',()=>{favs.splice(n,0,x);put('favs',favs)})},'txt'));
+      r.append(btn('Copier',e=>copy(quote(x),e.target),'txt'),btn('Retirer',async()=>{if(!await ask(ftab==='h'?'Retirer ce surlignage ?':'Retirer ce favori ?','« '+cut(x.text.replace(/\n/g,' '),110)+' »','Retirer'))return;opened=null;if(ftab==='h')return dropH(x);const n=favs.indexOf(x);favs.splice(n,1);put('favs',favs);render();undo('Favori retiré.',()=>{favs.splice(n,0,x);put('favs',favs)})},'txt'));
       f.append(d,el('p','ref',refOf(x)),r);li.append(f);
     }
     return li}));
 }
 let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn('Annuler',async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
 async function copy(s,b){const t=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='Copié ✓'}catch{b.textContent='Copie refusée'}setTimeout(()=>b.textContent=t,1500)}
+function ask(title,detail,yes){
+  return new Promise(ok=>{const d=$('ask');$('askt').textContent=title;$('askd').textContent=detail;$('askyes').textContent=yes;
+    let v=false;$('askyes').onclick=()=>{v=true;d.close()};$('askno').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>ok(v);
+    d.showModal();$('askno').focus()});
+}
 const VIEWS=['extrait','recherche','favoris','livres'];
 let here=null;const pos={};
 function view(v){if(here)pos[here]=scrollY;const same=here===v;here=v;bar();for(const x of VIEWS){$('v-'+x).hidden=x!==v;document.querySelector('[data-v='+x+']').toggleAttribute('aria-current',x===v);if(x===v)document.querySelector('[data-v='+x+']').setAttribute('aria-current','page')}if(v==='recherche'&&(!hits.length||$('q').value!==lastq))search();scrollTo(0,same?0:pos[v]||0)}
@@ -552,10 +564,10 @@ const acts={
   next(){const x=mode?pickTheme(mode):pick();if(x){if(cur)past.push(cur);cur=x}render();scrollTo(0,0)},
   back(){cur=past.pop()||cur;render()},
   async today(){mode=null;if(cur)past.push(cur);await today();render()},
-  fav(){const n=favs.findIndex(f=>f.k===cur.k);n<0?favs.push({...cur,ref:refOf(cur)}):favs.splice(n,1);put('favs',favs);render()},
+  async fav(){const n=favs.findIndex(f=>f.k===cur.k);if(n>=0&&!await ask('Retirer ce favori ?','Ce passage ne sera plus dans ta liste de favoris.','Retirer'))return;n<0?favs.push({...cur,ref:refOf(cur)}):favs.splice(n,1);put('favs',favs);render()},
   around(){read(bookOf(cur),cur.i,cur.j)},
   copy:b=>copy(quote(cur),b),
-  skip(){const b=bookOf(cur),c=chapName(b,cur.i);if(!c){say("Ce livre n'a pas de chapitres repérés à cet endroit.");return}b.off.push(c);saveBook(b);const old=cur;cur=mode?pickTheme(mode):pick();render();undo('« '+cut(c,80)+' » ne sera plus proposé.',()=>{b.off=b.off.filter(x=>x!==c);saveBook(b);cur=old})},
+  async skip(){const b=bookOf(cur),c=chapName(b,cur.i);if(!c){say("Ce livre n'a pas de chapitres repérés à cet endroit.");return}if(!await ask('Écarter ce chapitre ?','« '+cut(c,90)+' » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.','Écarter'))return;b.off.push(c);saveBook(b);const old=cur;cur=mode?pickTheme(mode):pick();render();undo('« '+cut(c,80)+' » ne sera plus proposé.',()=>{b.off=b.off.filter(x=>x!==c);saveBook(b);cur=old})},
   copyall:b=>copy(items().map(quote).join('\n\n'),b),
   tabf(){ftab='f';opened=null;renderFavs()},tabh(){ftab='h';opened=null;renderFavs()},
   save:()=>exportFile('florilege-favoris.json',{app:'florilege',favs,hls,themes:cfg.themes}),
@@ -566,7 +578,7 @@ const acts={
   thrand(){const x=pickTheme(theme);if(!x){$('count').textContent='Aucun extrait assez long pour ce thème.';return}mode=theme;if(cur)past.push(cur);cur=x;render();pos.extrait=0;location.hash='extrait'},
   thedit(){if($('ted').hidden)edit(theme);else{$('ted').hidden=true;search()}},
   thcancel(){$('ted').hidden=true;search()},
-  thdel(){const o={...cfg.themes},old=cfg.themes,t=editing,back=THEMES[t]&&o[t];if(back||!THEMES[t])delete o[t];else o[t]='';setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();undo(back?'Mots d\'origine rétablis.':'Thème supprimé.',()=>{setThemes(old);theme=t;search()})},
+  async thdel(){const o={...cfg.themes},old=cfg.themes,t=editing,back=THEMES[t]&&o[t];if(!await ask(back?'Revenir aux mots d\'origine ?':'Supprimer ce thème ?','« '+t+' »'+(back?' : tes changements seront perdus.':' disparaîtra de la liste.'),back?'Revenir':'Supprimer'))return;if(back||!THEMES[t])delete o[t];else o[t]='';setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();undo(back?'Mots d\'origine rétablis.':'Thème supprimé.',()=>{setThemes(old);theme=t;search()})},
   leave(){mode=null;const x=pick();if(x){if(cur)past.push(cur);cur=x}render()},
   'fs-'(){cfg.fs=Math.max(13,cfg.fs-1);put('cfg',cfg);render()},'fs+'(){cfg.fs=Math.min(28,cfg.fs+1);put('cfg',cfg);render()}
 };
@@ -592,13 +604,8 @@ function petal(x,y,ang,len,w,curl,fill,ink,veins=6){
   return o;
 }
 const g=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0">${c.map((k,n)=>`<stop offset="${n/(c.length-1)}" stop-color="${k}"/>`).join('')}</linearGradient>`;
-const P='#a8625c',D='#a05a54',S='#a3563a',G='#6b7f4b',X=280,Y=318;
-let o='<defs>'+g('l1','#fbe3b0','#f8e0cb','#dfa3a0')+g('l2','#fbdc98','#fcecd6','#e9bdb2')+g('l3','#f3bd6c','#e9a273','#cf8272')+g('l4','#9fb27c','#c3cc98')+'</defs>';
-// feuille et tige
-const leaf=[];for(let k=0;k<=60;k++){const t=k/60*Math.PI*2;leaf.push([X+Math.cos(t)*(232+9*Math.sin(3*t+1)),400+Math.sin(t)*(48+7*Math.sin(4*t))+Math.cos(t)*-10])}
-o+=line(leaf,`fill="url(#l4)" stroke="${G}" stroke-width="1.4"`);
-for(let k=0;k<17;k++){const t=k/17*Math.PI*2+.1,p=[];for(let n=2;n<=10;n++){const u=n/10*.9;p.push([X+Math.cos(t)*230*u,396+Math.sin(t)*46*u-Math.cos(t)*10*u+Math.sin(u*3)*4])}o+=line(p,`fill="none" stroke="${G}" stroke-width=".8" stroke-linecap="round" opacity=".6"`)}
-o+=`<path d="M276 316C277 345 279 372 277 396Q281 399 285 396C287 372 285 345 285 316" fill="#94a96f" stroke="${G}" stroke-width="1.3"/>`;
+const P='#a8625c',D='#a05a54',S='#a3563a',X=280,Y=318;
+let o='<defs>'+g('l1','#fbe3b0','#f8e0cb','#dfa3a0')+g('l2','#fbdc98','#fcecd6','#e9bdb2')+g('l3','#f3bd6c','#e9a273','#cf8272')+'</defs>';
 const p=(a,l,w,c,k='l1',ink=P,v=6,y=Y)=>o+=petal(X+a*8,y,a,l,w,c,k,ink,v);
 p(-.34,262,42,.12);p(.36,258,42,-.1);p(.02,272,46,.05);
 p(-.72,238,42,.2);p(.74,240,42,-.22);
