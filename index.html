@@ -150,7 +150,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <h1>Chercher</h1>
   <form id="sf" class="row"><input id="q" type="search" placeholder="Un ou plusieurs mots" aria-label="Mots à chercher" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" style="flex:1 1 220px"><select id="qb" aria-label="Livre" style="flex:1 1 180px"></select></form>
   <div id="ton" class="row" hidden><button class="go" data-a="thoff" id="thn"></button><button data-a="thrand">Extrait au hasard</button><button class="txt" data-a="thedit">Mots</button></div>
-  <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><p class="note" id="tnw" role="alert" hidden>Ce nom est déjà pris.</p><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, seren*, calme*"></textarea><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.</p><div id="tcb" hidden><p id="tcl" style="margin-bottom:8px">Collections</p><div class="tags" role="group" aria-labelledby="tcl" id="tc"></div></div><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
+  <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><p class="note" id="tnw" role="alert" hidden>Ce nom est déjà pris.</p><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, serein*, calme*"></textarea><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.</p><div id="tcb" hidden><p id="tcl" style="margin-bottom:8px">Collections</p><div class="tags" role="group" aria-labelledby="tcl" id="tc"></div></div><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
   <p class="note" id="count" style="margin-top:12px" role="status"></p>
   <p class="row" id="thbar" style="margin-top:4px"><button class="txt" data-a="thmode" id="thmode"></button></p>
   <div id="themes"></div>
@@ -274,8 +274,8 @@ const EN={
 "Importe tes livres. Leur texte reste sur cet appareil : rien n'est envoyé.":"Import your books. Their text stays on this device: nothing is sent anywhere.",
 "Importer des livres":"Import books","Quitter le thème":"Leave theme","Un autre":"Another","Garder":"Keep","Gardé ✓":"Kept ✓","Lire autour":"In context","Copier":"Copy","Copié ✓":"Copied ✓","Copie refusée":"Copy refused",
 "Précédent":"Previous","Extrait du jour":"Passage of the day","Écarter ce chapitre":"Skip this chapter","Sauvegarder":"Back up","Plus tard":"Later",
-"Chercher":"Search","Un ou plusieurs mots":"One or more words","Mots à chercher":"Words to search for","Livre":"Book","Extrait au hasard":"Random passage","Mots":"Words","Nom du thème":"Theme name","Mots du thème":"Theme words","paix, seren*, calme*":"peace, seren*, calm*",
-"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Separate words with commas. An asterisk accepts any ending: “seren*” finds serene and serenity. Accents are ignored.",
+"Chercher":"Search","Un ou plusieurs mots":"One or more words","Mots à chercher":"Words to search for","Livre":"Book","Extrait au hasard":"Random passage","Mots":"Words","Nom du thème":"Theme name","Mots du thème":"Theme words","paix, serein*, calme*":"peace, seren*, calm*",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.":"Separate words with commas. An asterisk accepts any ending: “seren*” finds serene and serenity. A minus sign excludes a word: “-meditat*” leaves out meditation. Accents are ignored.",
 "Enregistrer":"Save","Annuler":"Cancel","Afficher plus":"Show more","Favoris":"Favourites","Passages":"Passages","Surlignages":"Highlights","Filtrer":"Filter","Filtrer la liste":"Filter the list","Ordre":"Order","Récents":"Recent","Par livre":"By book","Tout copier":"Copy all","Livres":"Books","Sauvegarde complète":"Full backup",
 "Couleurs":"Colours","Auto":"Auto","Clair":"Light","Nuit":"Night","Auto suit le mode sombre de l'appareil.":"Auto follows the device's dark mode.","Langue de l'app":"App language","Taille du texte":"Text size","Réduire le texte":"Smaller text","Agrandir le texte":"Larger text","Sections":"Sections","Extrait":"Passage","Lecture":"Reading","Fermer":"Close","Chapitre":"Chapter",
 "Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.":"Saving failed ({0}): books and favourites will be lost when the page closes.",
@@ -356,8 +356,8 @@ const IT={
 "Mots":"Parole",
 "Nom du thème":"Nome del tema",
 "Mots du thème":"Parole del tema",
-"paix, seren*, calme*":"pace, seren*, calm*",
-"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Separa le parole con virgole. L'asterisco accetta ogni finale: «seren*» trova sereno e serenità. Gli accenti non contano.",
+"paix, serein*, calme*":"pace, seren*, calm*",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.":"Separa le parole con virgole. L'asterisco accetta ogni finale: «seren*» trova sereno e serenità. Un segno meno esclude una parola: «-spost*» tiene lontano spostare da sposo. Gli accenti non contano.",
 "Enregistrer":"Salva",
 "Annuler":"Annulla",
 "Afficher plus":"Mostra altri",
@@ -569,8 +569,8 @@ const DE={
 "Mots":"Wörter",
 "Nom du thème":"Name des Themas",
 "Mots du thème":"Wörter des Themas",
-"paix, seren*, calme*":"friede*, ruhe, gelassen*",
-"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Trenne die Wörter mit Kommas. Ein Sternchen erlaubt jede Endung: «fried*» findet Friede und friedlich. Akzente und Umlautpunkte zählen nicht.",
+"paix, serein*, calme*":"friede*, ruhe, gelassen*",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.":"Trenne die Wörter mit Kommas. Ein Sternchen erlaubt jede Endung: «fried*» findet Friede und friedlich. Ein Minuszeichen schliesst ein Wort aus: «-friedhof*» lässt Friedhof weg. Akzente und Umlautpunkte zählen nicht.",
 "Enregistrer":"Speichern",
 "Annuler":"Abbrechen",
 "Afficher plus":"Mehr anzeigen",
@@ -994,7 +994,7 @@ const THEMES={
 'Amitié':'ami, amis, amie, amies, amiti*, friend*, compagnon*, amico, amici, amica, amiche, amicizi*, compagno, compagni, freund*',
 'Amour':'amour*, aimer, aimez, aime, aimant*, tendresse, compassion*, love, loving*, compassionate, amore, amori, amare, amate, ama, amato, amata, amorevol*, tenerezza, liebe*, lieben*, geliebt*, nachstenliebe, mitgefuhl*, zartlich*',
 'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emportement*, s\'emport*, anger, angry, wrath, hatred, resentment, collera, rabbia, ira, irat*, odio, odia*, risentiment*, rancor*, furia, furios*, zorn*, wut, wutend*, arger*, hass, hassen, groll*, bitterkeit',
-'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*, matrimoni*, marito, mariti, moglie, mogli, spos*, coniug*, coppia, coppie, divorzi*, ehe, ehen, ehemann*, ehefrau*, ehepaar*, ehepartner*, heirat*, verheiratet*, gatte, gatten, gattin, hochzeit*, scheidung*',
+'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*, matrimoni*, marito, mariti, moglie, mogli, spos*, -spost*, coniug*, coppia, coppie, divorzi*, ehe, ehen, ehemann*, ehefrau*, ehepaar*, ehepartner*, heirat*, verheiratet*, gatte, gatten, gattin, hochzeit*, scheidung*',
 'Courage et volonté':'courage*, volonte, volontes, determination*, persever*, bravoure, vaillan*, tenacite, willpower, will power, determined, coraggi*, volonta, determinazion*, tenacia, mut, mutig*, tapfer*, wille, willen, willenskraft, ausdauer*, entschlossen*, beharrlich*',
 'Désir et attachement':'desir*, attachement*, detachement*, convoit*, passion*, envie, envies, avidit*, desire*, attachment*, craving*, greed*, desider*, attaccament*, distacco, brama, brame, bramos*, verlangen*, begierde*, begehr*, sehnsucht*, anhaft*, gier, gierig*, neid, wunsch, wunsche, wunschen',
 'Ego et humilité':'ego, ego*sme, ego*ste, egotis*, orgueil*, humilit*, humble*, vanite*, pride, humility, selfish*, egois*, orgogli*, superbia, umil*, vanita, egois*, stolz*, hochmut*, eitel*, demut*, demutig*, bescheiden*, selbstsucht*',
@@ -1003,12 +1003,12 @@ const THEMES={
 'Habitudes':'habitude*, habituel*, bad habit*, good habit*, autodiscipline*, self-discipline, self-control, maitrise de soi, abitudin*, abitual*, autodisciplina, autocontrollo, padronanza di se, gewohnheit*, selbstbeherrschung, selbstdisziplin',
 'Intuition et discernement':'intuiti*, discern*, voix interieure, sagesse, discriminat*, wisdom, inner voice, intuizion*, saggezza, sapienza, voce interiore, unterscheidung*, weisheit*, innere stimme, inneren stimme, einsicht*',
 'Joie':'joie*, joyeu*, bonheur, heureu*, beatitude*, felicit*, bliss*, joy, joys, joyful*, joyous*, happiness, happy, gioia, gioie, gioios*, beatitudin*, felice, felici, letizia, freude*, freudig*, frohlich*, gluck, glucklich*, gluckselig*, selig*, wonne*',
-'Karma':'karma*, cause et effet, cause et de l\'effet, destin*, cause and effect, destiny, causa ed effetto, causa e effetto, ursache und wirkung, schicksal*',
-'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male, versuchung*, sunde*, sundig*, teufel*, damon*, bose, bosen, boses, ubel',
+'Karma':'karma*, cause et effet, cause et de l\'effet, destin, destins, destinee, destinees, destino, destini, cause and effect, destiny, causa ed effetto, causa e effetto, ursache und wirkung, schicksal*',
+'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, -demonstr*, -demont*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male, versuchung*, sunde*, sundig*, teufel*, damon*, bose, bosen, boses, ubel',
 'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters, maestro, maestri, discepol*, meister*, jungern, schuler*',
-'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueillement*, se recueill*, ecsta*, concentrazion*, estasi, raccogliment*, konzentration*, ekstase*, versenkung*',
+'Méditation':'medit*, -medit, -mediterr*, concentration*, samadhi*, extase*, kriya, recueillement*, se recueill*, ecsta*, concentrazion*, estasi, raccogliment*, konzentration*, ekstase*, versenkung*',
 'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*, morte, morti, morire, muore, muoiono, rinascit*, aldila, tod, todes, tode, tot, toten, sterben*, stirbt, gestorben*, verstorben*, wiedergeburt*, unsterblich*, jenseits',
-'Paix intérieure':'paix, calme*, seren*, tranquil*, quietude*, apais*, peace*, calm*, pace, quiete, friede*, friedlich*, friedvoll*, ruhe, ruhig*, gelassen*',
+'Paix intérieure':'paix, calme*, serein*, seren*, tranquil*, quietude*, apais*, peace*, calm*, pace, quiete, friede*, friedlich*, friedvoll*, ruhe, ruhig*, gelassen*',
 'Pardon':'pardon*, misericord*, clemen*, indulgen*, forgiv*, mercy, merciful*, perdon*, vergeb*, vergib*, verzeih*, barmherzig*, gnade*',
 'Peur et anxiété':'peur*, crainte*, craindre, craignez, craint*, angoiss*, anxi*, inquiet*, souci, soucis, effroi, terreur*, effray*, fear*, worr*, terror*, paur*, timor*, temere, ansia, ansie, ansios*, angosci*, preoccup*, terror*, angst*, furcht*, sorge, sorgen, schrecken*',
 'Prière':'priere*, prier, priez, prie, prient, supplic*, invocation*, invoqu*, prayer*, pray, praying, prayed, preghier*, pregare, pregate, prega, pregando, invocazion*, gebet, gebete*, gebets*, beten, betet, betete*, anrufung*',
@@ -1016,7 +1016,7 @@ const THEMES={
 'Service et don de soi':'servir, service desinteress*, altrui*, charite*, desinteress*, generos*, genereu*, donner aux autres, service to others, serve, serving, unselfish*, generous*, charity, servire, servizio, altruis*, carita, disinteressat*, dienen, dient, dienst am, hingabe*, selbstlos*, grosszugig*, wohltatig*, nachstenliebe',
 'Silence et solitude':'silence*, silencieu*, solitude*, solitaire*, seclusion, silent*, solitary, silenzi*, solitudin*, solitari*, stille, stillen, schweigen*, einsam*, alleinsein',
 'Souffle et énergie':'souffle, souffles, respir*, pranayama*, prana*, energie vitale, force vitale, kundalini, colonne vertebrale, breath*, life force, life energy, spine, spinal, soffio, energia vitale, forza vitale, spina dorsale, colonna vertebrale, atem*, atmen*, atmung*, lebenskraft*, lebensenergie*, wirbelsaule*, ruckgrat*',
-'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery, soffr*, sofferen*, dolor*, avversita, tristezza, infelic*, miseria, leid, leiden*, leidvoll*, schmerz*, kummer*, trauer*, traurig*, elend*, prufung*',
+'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery, soffr*, sofferen*, dolor*, avversita, tristezza, infelic*, miseria, leid, leiden*, -leidenschaft*, leidvoll*, schmerz*, kummer*, trauer*, traurig*, elend*, prufung*',
 'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity, lavor*, successo, successi, falliment*, insuccess*, arbeit, arbeiten*, arbeitet*, erfolg*, misserfolg*, scheitern*, wohlstand*'};
 /* mots des thèmes qui veulent dire autre chose dans une autre langue : ignorés selon la langue du livre */
 const TRAP={it:['sin','serve','ami','stille','bose'],en:['pace','salute','male','bose','dank','wonne*','gier','tot'],fr:['ira','male','ama','amate','bose','mut','tot'],de:['male','ami','ama','fede','anger','mort']};
@@ -1025,8 +1025,13 @@ function tongue(b){ // langue réelle, comptée dans le texte : les fichiers l'i
   if(b._l)return b._l;const n=b.p.length,t=norm(Array.from({length:Math.min(n,200)},(_,k)=>b.p[Math.floor(k*n/Math.min(n,200))]).join(' '));
   return b._l=Object.entries(LEX).map(([l,x])=>[l,(t.match(x)||[]).length]).sort((a,c)=>c[1]-a[1])[0][0]}
 const themes=()=>Object.fromEntries(Object.entries({...THEMES,...cfg.themes}).filter(x=>x[1]).sort((a,b)=>themeName(a[0]).localeCompare(themeName(b[0]),lg)));
-const toks=(t,l)=>(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).trim().replace(/\s+/g,' ')).filter(x=>x.replace(/\*/g,'').length>1&&!(l&&!cfg.themes?.[t]&&TRAP[l].includes(x)));
-const tokRx=x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')');
+/* mots d'un thème. Un signe moins exclut un mot (« -médit ») ; les exclusions utiles suivent chaque mot après « ! ». */
+function toks(t,l){
+  const a=(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).replace(/!/g,'').trim().replace(/\s+/g,' ')),no=a.filter(x=>/^[-–−]/.test(x)).map(x=>x.slice(1).trim()).filter(x=>/[^*\s]/.test(x));
+  return a.filter(x=>!/^[-–−]/.test(x)&&x.replace(/\*/g,'').length>1&&!(l&&!cfg.themes?.[t]&&TRAP[l].includes(x))).map(x=>[x,...no.filter(n=>n.startsWith(x.split('*')[0]))].join('!'));
+}
+const one=x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')');
+const tokRx=x=>{const[k,...no]=x.split('!');return(no.length?'(?!'+no.map(one).join('|')+')':'')+one(k)};
 const words=(t,l)=>toks(t,l).map(tokRx);
 /* Un paragraphe compte d'autant plus qu'il contient des mots différents du thème, souvent, et qu'il est court. */
 const themed=t=>scan(l=>words(t,l));
