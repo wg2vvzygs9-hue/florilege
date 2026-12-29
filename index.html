@@ -150,7 +150,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <h1>Chercher</h1>
   <form id="sf" class="row"><input id="q" type="search" placeholder="Un ou plusieurs mots" aria-label="Mots à chercher" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" style="flex:1 1 220px"><select id="qb" aria-label="Livre" style="flex:1 1 180px"></select></form>
   <div id="ton" class="row" hidden><button class="go" data-a="thoff" id="thn"></button><button data-a="thrand">Extrait au hasard</button><button class="txt" data-a="thedit">Mots</button></div>
-  <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><p class="note" id="tnw" role="alert" hidden>Ce nom est déjà pris.</p><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, serein*, calme*"></textarea><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.</p><div id="tcb" hidden><p id="tcl" style="margin-bottom:8px">Collections</p><div class="tags" role="group" aria-labelledby="tcl" id="tc"></div></div><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
+  <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><p class="note" id="tnw" role="alert" hidden>Ce nom est déjà pris.</p><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, serein*, calme*"></textarea><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas, sauf pour distinguer pécheur et pêcheur.</p><div id="tcb" hidden><p id="tcl" style="margin-bottom:8px">Collections</p><div class="tags" role="group" aria-labelledby="tcl" id="tc"></div></div><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
   <p class="note" id="count" style="margin-top:12px" role="status"></p>
   <p class="row" id="thbar" style="margin-top:4px"><button class="txt" data-a="thmode" id="thmode"></button></p>
   <div id="themes"></div>
@@ -275,7 +275,7 @@ const EN={
 "Importer des livres":"Import books","Quitter le thème":"Leave theme","Un autre":"Another","Garder":"Keep","Gardé ✓":"Kept ✓","Lire autour":"In context","Copier":"Copy","Copié ✓":"Copied ✓","Copie refusée":"Copy refused",
 "Précédent":"Previous","Extrait du jour":"Passage of the day","Écarter ce chapitre":"Skip this chapter","Sauvegarder":"Back up","Plus tard":"Later",
 "Chercher":"Search","Un ou plusieurs mots":"One or more words","Mots à chercher":"Words to search for","Livre":"Book","Extrait au hasard":"Random passage","Mots":"Words","Nom du thème":"Theme name","Mots du thème":"Theme words","paix, serein*, calme*":"peace, seren*, calm*",
-"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.":"Separate words with commas. An asterisk accepts any ending: “seren*” finds serene and serenity. A minus sign excludes a word: “-meditat*” leaves out meditation. Accents are ignored.",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas, sauf pour distinguer pécheur et pêcheur.":"Separate words with commas. An asterisk accepts any ending: “seren*” finds serene and serenity. A minus sign excludes a word: “-meditat*” leaves out meditation. Accents are ignored.",
 "Enregistrer":"Save","Annuler":"Cancel","Afficher plus":"Show more","Favoris":"Favourites","Passages":"Passages","Surlignages":"Highlights","Filtrer":"Filter","Filtrer la liste":"Filter the list","Ordre":"Order","Récents":"Recent","Par livre":"By book","Tout copier":"Copy all","Livres":"Books","Sauvegarde complète":"Full backup",
 "Couleurs":"Colours","Auto":"Auto","Clair":"Light","Nuit":"Night","Auto suit le mode sombre de l'appareil.":"Auto follows the device's dark mode.","Langue de l'app":"App language","Taille du texte":"Text size","Réduire le texte":"Smaller text","Agrandir le texte":"Larger text","Sections":"Sections","Extrait":"Passage","Lecture":"Reading","Fermer":"Close","Chapitre":"Chapter",
 "Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.":"Saving failed ({0}): books and favourites will be lost when the page closes.",
@@ -357,7 +357,7 @@ const IT={
 "Nom du thème":"Nome del tema",
 "Mots du thème":"Parole del tema",
 "paix, serein*, calme*":"pace, seren*, calm*",
-"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.":"Separa le parole con virgole. L'asterisco accetta ogni finale: «seren*» trova sereno e serenità. Un segno meno esclude una parola: «-spost*» tiene lontano spostare da sposo. Gli accenti non contano.",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas, sauf pour distinguer pécheur et pêcheur.":"Separa le parole con virgole. L'asterisco accetta ogni finale: «seren*» trova sereno e serenità. Un segno meno esclude una parola: «-spost*» tiene lontano spostare da sposo. Gli accenti non contano.",
 "Enregistrer":"Salva",
 "Annuler":"Annulla",
 "Afficher plus":"Mostra altri",
@@ -570,7 +570,7 @@ const DE={
 "Nom du thème":"Name des Themas",
 "Mots du thème":"Wörter des Themas",
 "paix, serein*, calme*":"friede*, ruhe, gelassen*",
-"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas.":"Trenne die Wörter mit Kommas. Ein Sternchen erlaubt jede Endung: «fried*» findet Friede und friedlich. Ein Minuszeichen schliesst ein Wort aus: «-friedhof*» lässt Friedhof weg. Akzente und Umlautpunkte zählen nicht.",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas, sauf pour distinguer pécheur et pêcheur.":"Trenne die Wörter mit Kommas. Ein Sternchen erlaubt jede Endung: «fried*» findet Friede und friedlich. Ein Minuszeichen schliesst ein Wort aus: «-friedhof*» lässt Friedhof weg. Akzente und Umlautpunkte zählen nicht.",
 "Enregistrer":"Speichern",
 "Annuler":"Abbrechen",
 "Afficher plus":"Mehr anzeigen",
@@ -985,7 +985,8 @@ async function today(){
 }
 
 /* ---------- recherche ---------- */
-const norm=s=>s.toLowerCase().replace(/[^\x00-\x7f]/g,c=>c==='’'||c==='‘'?"'":c==='“'||c==='”'?'"':(c.normalize('NFD')[0]||c)); 
+/* sans accents, même longueur ; seule exception : « pêche, pêcheur » garde son ê, pour ne pas se confondre avec « péché, pécheur » */
+const norm=s=>s.toLowerCase().replace(/[^\x00-\x7f]/g,(c,i,t)=>c==='ê'&&/(^|[^\p{L}])p$/u.test(t.slice(Math.max(0,i-2),i))&&t.startsWith('ch',i+1)?c:c==='’'||c==='‘'?"'":c==='“'||c==='”'?'"':(c.normalize('NFD')[0]||c)); 
 let hits=[],shown=0,pats=[],theme=null,mode=null,lastq='';
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/oe|œ/g,'(?:oe|œ)').replace(/ae|æ/g,'(?:ae|æ)');
 const L='[\\p{L}\\p{N}]',rx=(a,f='u')=>new RegExp('(?<!'+L+')(?:'+a.join('|')+')',f);
@@ -1004,7 +1005,7 @@ const THEMES={
 'Intuition et discernement':'intuiti*, discern*, voix interieure, sagesse, discriminat*, wisdom, inner voice, intuizion*, saggezza, sapienza, voce interiore, unterscheidung*, weisheit*, innere stimme, inneren stimme, einsicht*',
 'Joie':'joie*, joyeu*, bonheur, heureu*, beatitude*, felicit*, bliss*, joy, joys, joyful*, joyous*, happiness, happy, gioia, gioie, gioios*, beatitudin*, felice, felici, letizia, freude*, freudig*, frohlich*, gluck, glucklich*, gluckselig*, selig*, wonne*',
 'Karma':'karma*, cause et effet, cause et de l\'effet, destin, destins, destinee, destinees, destino, destini, cause and effect, destiny, causa ed effetto, causa e effetto, ursache und wirkung, schicksal*',
-'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, -demonstr*, -demont*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male, versuchung*, sunde*, sundig*, teufel*, damon*, bose, bosen, boses, ubel',
+'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, -demonstr*, -demont*, peche, peches, pecher, pechent, pecheur*, pecheresse*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male, versuchung*, sunde*, sundig*, teufel*, damon*, bose, bosen, boses, ubel',
 'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters, maestro, maestri, discepol*, meister*, jungern, schuler*',
 'Méditation':'medit*, -medit, -mediterr*, concentration*, samadhi*, extase*, kriya, recueillement*, se recueill*, ecsta*, concentrazion*, estasi, raccogliment*, konzentration*, ekstase*, versenkung*',
 'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*, morte, morti, morire, muore, muoiono, rinascit*, aldila, tod, todes, tode, tot, toten, sterben*, stirbt, gestorben*, verstorben*, wiedergeburt*, unsterblich*, jenseits',
@@ -1044,8 +1045,8 @@ function scan(f){ // f : expressions à chercher, selon la langue du livre
   return out.sort((x,y)=>y[2]-x[2]);
 }
 function search(){
-  const raw=norm($('q').value).replace(/[«»]/g,'"');lastq=$('q').value;
-  const q=[...raw.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(m=>(m[1]||m[2]).trim()).filter(t=>t.length>1).map(t=>esc(t)+'\\p{L}*');
+  const raw=norm($('q').value.replace(/(?<!\p{L})pech/giu,'p¤ch')).replace(/[«»]/g,'"');lastq=$('q').value;
+  const q=[...raw.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(m=>(m[1]||m[2]).trim()).filter(t=>t.length>1).map(t=>esc(t).replace(/¤/g,'[eê]')+'\\p{L}*');
   hits=[];shown=0;$('hits').textContent='';$('moreh').hidden=true;
   $('ton').hidden=!theme;$('thn').textContent=themeName(theme||'')+' ✕';$('thn').setAttribute('aria-label',tr('Quitter le thème {0}',themeName(theme||'')));
   $('themes').hidden=$('thbar').hidden=!!(theme||q.length||!$('ted').hidden);$('thmode').textContent=thEdit?tr('Terminé'):tr('Modifier les thèmes');
@@ -1371,7 +1372,7 @@ let bopen=null; // livre déplié dans la liste
 /* liste compacte : deux lignes par passage, un toucher pour déplier */
 let ftab='f',opened=null;
 const order=x=>{const n=books.findIndex(b=>b.id===x.b);return(n<0?1e3:n)*1e7+x.i};
-const items=()=>{const w=norm($('fq').value).split(/\s+/).filter(Boolean),a=(ftab==='f'?favs:hls).filter(x=>{const n=norm(x.text+' '+refOf(x)+' '+(x.n||''));return w.every(t=>n.includes(t))&&(!colOf($('fc').value)||holds(colOf($('fc').value),x))}).reverse();return $('fs').value==='book'?a.sort((x,y)=>order(x)-order(y)||(x.s||0)-(y.s||0)):a};
+const items=()=>{const flat=t=>norm(t).replace(/ê/g,'e'),w=flat($('fq').value).split(/\s+/).filter(Boolean),a=(ftab==='f'?favs:hls).filter(x=>{const n=flat(x.text+' '+refOf(x)+' '+(x.n||''));return w.every(t=>n.includes(t))&&(!colOf($('fc').value)||holds(colOf($('fc').value),x))}).reverse();return $('fs').value==='book'?a.sort((x,y)=>order(x)-order(y)||(x.s||0)-(y.s||0)):a};
 function preview(x){ // un favori surligné montre d'abord ce qui l'est
   const b=bookOf(x);if(ftab==='f'&&b){const h=hls.find(h=>h.b===x.b&&h.i>=x.i&&h.j<=x.j&&x.text.includes(h.text));if(h)return el('span','hl',cut(brief(h).replace(/\n/g,' '),260))}
   const ab=b&&!x.s&&!x.text.startsWith('[…] ')&&abbr(b,x.i),t=cut(brief(x).replace(/\n/g,' '),260),n=b&&!x.s&&!x.text.startsWith('[…] ')?verse(b,x.i)-(ab?ab[0]-ab[1].length:0):0;
