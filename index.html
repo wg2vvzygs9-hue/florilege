@@ -4,7 +4,13 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#f4e5c8">
-<script>try{if(localStorage.getItem("florilege-nuit"))document.documentElement.dataset.theme="dark"}catch{}</script>
+<script>
+/* apparence : "clair", "nuit" ou, par défaut, celle de l'appareil */
+const night=matchMedia("(prefers-color-scheme: dark)");
+const look=()=>{try{return localStorage.getItem("florilege-mode")||"auto"}catch{return self.lookNow||"auto"}};
+const dress=()=>{const l=look(),n=l==="nuit"||l==="auto"&&night.matches;document.documentElement.dataset.theme=n?"dark":"light";document.querySelector("meta[name=theme-color]").content=n?"#372b29":"#f4e5c8"};
+dress();night.addEventListener("change",dress);
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Florilège">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
@@ -118,7 +124,9 @@ nav button[aria-current=page]{background:var(--act);color:var(--onact)}
   <p class="row" id="allrow"><button data-a="saveall">Sauvegarde complète</button></p>
   <p class="note" style="margin-top:12px">EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.</p>
   <p class="note" id="state" style="margin-top:12px"></p>
-  <p class="row" style="margin-top:20px"><button data-a="night" id="nightb"></button></p>
+  <p style="margin:20px 0 8px" id="lookl">Couleurs</p>
+  <div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
+  <p class="note">Auto suit le mode sombre de l'appareil.</p>
   <p class="row" style="margin-top:10px"><span>Taille du texte</span><button data-a="fs-" aria-label="Réduire le texte">A−</button><button data-a="fs+" aria-label="Agrandir le texte">A+</button></p>
 </section>
 <input id="file" type="file" multiple hidden>
@@ -480,7 +488,7 @@ async function state(){
   $('state').textContent='Ouvert depuis '+(app?"l'icône":'le navigateur, dont les livres sont séparés de ceux de l\'icône')+'. Protection contre l\'effacement : '+(k?'accordée':'non accordée')+' par l\'appareil.';
 }
 function render(){
-  {const n=document.documentElement.dataset.theme==='dark';$('nightb').textContent=n?'Couleurs claires':'Couleurs de nuit';document.querySelector('meta[name=theme-color]').content=n?'#372b29':'#f4e5c8'}
+  for(const b of $('looks').children)b.setAttribute('aria-pressed',b.value===look());
   if(ready&&books.length)seen({n:books.length});state();$('allrow').hidden=!books.length;
   document.documentElement.style.setProperty('--fs',cfg.fs+'px');
   $('empty').hidden=!!books.length;$('card').hidden=!books.length;
@@ -552,7 +560,7 @@ const acts={
   tabf(){ftab='f';opened=null;renderFavs()},tabh(){ftab='h';opened=null;renderFavs()},
   save:()=>exportFile('florilege-favoris.json',{app:'florilege',favs,hls,themes:cfg.themes}),
   saveall:()=>exportFile('florilege-complet.json',{app:'florilege',favs,hls,themes:cfg.themes,books:books.map(bare)}),
-  night(){const d=document.documentElement,n=d.dataset.theme!=='dark';d.dataset.theme=n?'dark':'light';try{n?localStorage.setItem('florilege-nuit','1'):localStorage.removeItem('florilege-nuit')}catch{}render()},
+  look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
   morehits:more,close,
   thoff(){theme=null;$('ted').hidden=true;search()},
   thrand(){const x=pickTheme(theme);if(!x){$('count').textContent='Aucun extrait assez long pour ce thème.';return}mode=theme;if(cur)past.push(cur);cur=x;render();pos.extrait=0;location.hash='extrait'},
