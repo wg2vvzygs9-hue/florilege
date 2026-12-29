@@ -37,7 +37,7 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 .read p+p{margin-top:.8em}
 .ref{color:var(--soft);font-size:14px;margin:18px 0}
 .ref b{color:var(--ink);font-weight:500}
-.day{color:var(--soft);margin-bottom:14px}
+.day{color:var(--soft);min-height:30px;padding:0 40px;margin-bottom:8px}
 .list{list-style:none;margin:16px 0 0;padding:0}
 .list li{background:var(--sheet);border-radius:14px;padding:16px;margin-bottom:12px}
 .list .read{font-size:calc(var(--fs,16px) - 1px);line-height:1.6}
@@ -87,7 +87,15 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #remind{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px;margin-top:4px;color:var(--soft);font-size:14px;text-align:center}
 #remind button{font-size:14px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
-#ask::backdrop{background:#2a1e1a80}
+main{position:relative}
+#helpb{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;padding:0;background:none;border:0}
+#helpb span{display:grid;place-items:center;width:30px;height:30px;margin:auto;border:1px solid var(--line);border-radius:50%;background:var(--sheet);font-weight:600}
+#msg{padding-right:48px}main h1{padding-right:40px}
+#help{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
+#help h2{margin-bottom:8px}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
+#help summary{padding:11px 0;font-weight:600;color:var(--key);cursor:pointer}
+#help ol{margin:0 0 14px;padding-left:22px;font-size:15px}#help li{margin-bottom:6px}#help .note{margin-bottom:12px}#help .row{justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--sheet)}
+#ask::backdrop,#help::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
 #ask .row{justify-content:flex-end}
 #reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
@@ -100,13 +108,14 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 .name{font-weight:600;margin-bottom:8px}
 </style></head><body>
 <main>
+<button id="helpb" data-a="help" aria-label="Aide et installation"><span aria-hidden="true">?</span></button>
 <p id="msg" role="status" hidden></p>
 <section id="v-extrait">
   <div id="empty" hidden>
     <h1>Un passage de tes livres, chaque jour</h1>
     <p>Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.</p>
-    <p class="note" id="inst" style="margin-top:12px" hidden>D'abord : Partager, puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis son icône pour importer tes livres, car elle a son propre stockage.</p>
-    <p class="row" style="margin-top:20px"><button class="go" data-a="pick">Importer des livres</button></p>
+    <p class="note" id="inst" style="margin-top:12px" hidden>Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.</p>
+    <p class="row" style="margin-top:20px"><button class="go" data-a="pick">Importer des livres</button><button data-a="help" id="instb">Installer l'app</button></p>
   </div>
   <div id="card" hidden>
     <p class="day row" style="gap:0 8px"><span id="day"></span><button class="txt" data-a="leave" id="leaveb" hidden>Quitter le thème</button></p>
@@ -148,7 +157,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
   <p class="note">Auto suit le mode sombre de l'appareil.</p>
   <p style="margin:0 0 8px" id="langl">Langue de l'app</p>
-  <div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="en" lang="en">English</button></div>
+  <div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="en" lang="en">English</button><button data-a="lang" value="it" lang="it">Italiano</button></div>
   <p class="row" style="margin-top:10px"><span>Taille du texte</span><button data-a="fs-" aria-label="Réduire le texte">A−</button><button data-a="fs+" aria-label="Agrandir le texte">A+</button></p>
 </section>
 <input id="file" type="file" multiple hidden>
@@ -156,6 +165,14 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <nav aria-label="Sections"><button data-v="extrait">Extrait</button><button data-v="recherche">Chercher</button><button data-v="favoris">Favoris</button><button data-v="livres">Livres</button></nav>
 <div id="bar" hidden><button id="barb"></button></div><div id="toast" role="status" hidden></div>
 <dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd"></p><div class="row"><button id="askno">Annuler</button><button class="go" id="askyes"></button></div></dialog>
+<dialog id="help" aria-labelledby="helpt"><h2 id="helpt">Installer Florilège</h2>
+<p class="note">L'app s'installe depuis le navigateur, sans compte ni magasin d'applications. Elle marche ensuite hors ligne.</p>
+<details name="os" data-os="ios"><summary>iPhone et iPad</summary><ol><li>Ouvre cette page dans Safari.</li><li>Touche Partager (le carré avec une flèche vers le haut). S'il n'est pas visible, touche d'abord « ••• ».</li><li>Fais défiler, puis choisis « Sur l'écran d'accueil ». S'il manque, ajoute-le tout en bas avec « Modifier les actions ».</li><li>Si « Ouvrir comme app web » apparaît, laisse-le activé, puis touche « Ajouter ».</li><li>Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans Safari.</li></ol></details>
+<details name="os" data-os="android"><summary>Android</summary><ol><li>Ouvre cette page dans Chrome.</li><li>Touche le menu ⋮, puis « Installer et créer un raccourci » (ou « Ajouter à l'écran d'accueil »).</li><li>Confirme avec « Installer ».</li><li>Ouvre Florilège depuis sa nouvelle icône et importe tes livres.</li></ol></details>
+<details name="os" data-os="mac"><summary>Mac</summary><ol><li>Dans Safari (macOS Sonoma ou plus récent) : menu Fichier, puis « Ajouter au Dock ».</li><li>Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».</li><li>Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans le navigateur.</li></ol></details>
+<details name="os" data-os="pc"><summary>PC Windows</summary><ol><li>Ouvre cette page dans Edge ou Chrome.</li><li>Clique sur l'icône d'installation, à droite dans la barre d'adresse.</li><li>Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».</li><li>Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».</li><li>Ouvre Florilège depuis sa nouvelle icône et importe tes livres.</li></ol></details>
+<p class="note">Le nom des menus peut varier un peu selon la version. Chacun importe ses propres livres : ils restent sur son appareil.</p>
+<div class="row"><button data-a="share">Partager l'app</button><button class="go" data-a="helpx">Fermer</button></div></dialog>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Lecture" hidden><header><button data-a="close">Fermer</button><select id="toc" aria-label="Chapitre"></select></header><div id="rbody" class="read"></div></div>
 <script>
 {
@@ -163,11 +180,36 @@ const $=i=>document.getElementById(i);
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
-   Le français écrit dans le code sert de clé ; EN donne l'anglais. {0}, {1}… sont remplacés par les valeurs. */
+   Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien. {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Install the app first, then open it from its icon to import your books: it has its own storage.",
+"Aide et installation":"Help and installation",
+"Installer l'app":"Install the app",
+"Installer Florilège":"Install Florilège",
+"iPhone et iPad":"iPhone and iPad",
+"Android":"Android",
+"Mac":"Mac",
+"PC Windows":"Windows PC",
+"Partager l'app":"Share the app",
+"L'app s'installe depuis le navigateur, sans compte ni magasin d'applications. Elle marche ensuite hors ligne.":"The app installs from the browser, with no account and no app store. It then works offline.",
+"Le nom des menus peut varier un peu selon la version. Chacun importe ses propres livres : ils restent sur son appareil.":"Menu names may vary slightly between versions. Everyone imports their own books, which stay on their device.",
+"Ouvre cette page dans Safari.":"Open this page in Safari.",
+"Touche Partager (le carré avec une flèche vers le haut). S'il n'est pas visible, touche d'abord « ••• ».":"Tap Share (the square with an upward arrow). If you can't see it, tap “•••” first.",
+"Fais défiler, puis choisis « Sur l'écran d'accueil ». S'il manque, ajoute-le tout en bas avec « Modifier les actions ».":"Scroll down, then choose “Add to Home Screen”. If it's missing, add it at the very bottom with “Edit Actions”.",
+"Si « Ouvrir comme app web » apparaît, laisse-le activé, puis touche « Ajouter ».":"If “Open as Web App” appears, leave it on, then tap “Add”.",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans Safari.":"Open Florilège from its new icon and import your books there, not in Safari.",
+"Ouvre cette page dans Chrome.":"Open this page in Chrome.",
+"Touche le menu ⋮, puis « Installer et créer un raccourci » (ou « Ajouter à l'écran d'accueil »).":"Tap the ⋮ menu, then “Install and create shortcut” (or “Add to Home screen”).",
+"Confirme avec « Installer ».":"Confirm with “Install”.",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres.":"Open Florilège from its new icon and import your books.",
+"Dans Safari (macOS Sonoma ou plus récent) : menu Fichier, puis « Ajouter au Dock ».":"In Safari (macOS Sonoma or later): File menu, then “Add to Dock”.",
+"Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».":"In Chrome: ⋮ menu, “Cast, save, and share”, then “Install page as app”.",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans le navigateur.":"Open Florilège from its new icon and import your books there, not in the browser.",
+"Ouvre cette page dans Edge ou Chrome.":"Open this page in Edge or Chrome.",
+"Clique sur l'icône d'installation, à droite dans la barre d'adresse.":"Click the install icon, on the right of the address bar.",
+"Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».":"If it isn't there, in Edge: “…” menu, “More tools”, “Apps”, then “Install this site as an app”.",
 "Un passage de tes livres, chaque jour":"A passage from your books, every day",
 "Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.":"Import your EPUB or DOCX files. Their text stays on this device: nothing is sent anywhere.",
-"D'abord : Partager, puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis son icône pour importer tes livres, car elle a son propre stockage.":"First: Share, then “Add to Home Screen”. Then open the app from its icon to import your books, because it has its own storage.",
 "Importer des livres":"Import books","Quitter le thème":"Leave theme","Un autre":"Another","Garder":"Keep","Gardé ✓":"Kept ✓","Lire autour":"In context","Copier":"Copy","Copié ✓":"Copied ✓","Copie refusée":"Copy refused",
 "Précédent":"Previous","Extrait du jour":"Passage of the day","Écarter ce chapitre":"Skip this chapter","Sauvegarder":"Back up","Plus tard":"Later",
 "Chercher":"Search","Un ou plusieurs mots":"One or more words","Mots à chercher":"Words to search for","Livre":"Book","Extrait au hasard":"Random passage","Mots":"Words","Nom du thème":"Theme name","Mots du thème":"Theme words","paix, seren*, calme*":"peace, seren*, calm*",
@@ -192,17 +234,217 @@ const EN={
 "Revenir aux mots d'origine ?":"Go back to the original words?","Supprimer ce thème ?":"Delete this theme?","« {0} » : tes changements seront perdus.":"“{0}”: your changes will be lost.","« {0} » disparaîtra de la liste.":"“{0}” will disappear from the list.","Revenir":"Go back","Mots d'origine rétablis.":"Original words restored.","Thème supprimé.":"Theme deleted.",
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
+const IT={
+"Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Installa prima l'app, poi aprila dalla sua icona per importare i tuoi libri: ha una memoria propria.",
+"Aide et installation":"Aiuto e installazione",
+"Installer l'app":"Installa l'app",
+"Installer Florilège":"Installare Florilège",
+"iPhone et iPad":"iPhone e iPad",
+"Android":"Android",
+"Mac":"Mac",
+"PC Windows":"PC Windows",
+"Partager l'app":"Condividi l'app",
+"L'app s'installe depuis le navigateur, sans compte ni magasin d'applications. Elle marche ensuite hors ligne.":"L'app si installa dal browser, senza account né negozio di app. Poi funziona anche offline.",
+"Le nom des menus peut varier un peu selon la version. Chacun importe ses propres livres : ils restent sur son appareil.":"I nomi dei menu possono variare un po' secondo la versione. Ognuno importa i propri libri, che restano sul suo dispositivo.",
+"Ouvre cette page dans Safari.":"Apri questa pagina in Safari.",
+"Touche Partager (le carré avec une flèche vers le haut). S'il n'est pas visible, touche d'abord « ••• ».":"Tocca Condividi (il quadrato con una freccia verso l'alto). Se non lo vedi, tocca prima «•••».",
+"Fais défiler, puis choisis « Sur l'écran d'accueil ». S'il manque, ajoute-le tout en bas avec « Modifier les actions ».":"Scorri, poi scegli «Aggiungi alla schermata Home». Se manca, aggiungilo in fondo con «Modifica azioni».",
+"Si « Ouvrir comme app web » apparaît, laisse-le activé, puis touche « Ajouter ».":"Se appare «Apri come app web», lascialo attivo, poi tocca «Aggiungi».",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans Safari.":"Apri Florilège dalla nuova icona e importa i tuoi libri lì, non in Safari.",
+"Ouvre cette page dans Chrome.":"Apri questa pagina in Chrome.",
+"Touche le menu ⋮, puis « Installer et créer un raccourci » (ou « Ajouter à l'écran d'accueil »).":"Tocca il menu ⋮, poi «Installa e crea scorciatoia» (o «Aggiungi a schermata Home»).",
+"Confirme avec « Installer ».":"Conferma con «Installa».",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres.":"Apri Florilège dalla nuova icona e importa i tuoi libri.",
+"Dans Safari (macOS Sonoma ou plus récent) : menu Fichier, puis « Ajouter au Dock ».":"In Safari (macOS Sonoma o successivo): menu File, poi «Aggiungi al Dock».",
+"Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».":"In Chrome: menu ⋮, «Trasmetti, salva e condividi», poi «Installa questa pagina come app».",
+"Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans le navigateur.":"Apri Florilège dalla nuova icona e importa i tuoi libri lì, non nel browser.",
+"Ouvre cette page dans Edge ou Chrome.":"Apri questa pagina in Edge o Chrome.",
+"Clique sur l'icône d'installation, à droite dans la barre d'adresse.":"Fai clic sull'icona di installazione, a destra nella barra degli indirizzi.",
+"Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».":"Se non c'è, in Edge: menu «…», «Altri strumenti», «Applicazioni», poi «Installa questo sito come app».",
+"Un passage de tes livres, chaque jour":"Un brano dei tuoi libri, ogni giorno",
+"Importe tes fichiers EPUB ou DOCX. Leur texte reste sur cet appareil : rien n'est envoyé.":"Importa i tuoi file EPUB o DOCX. Il testo resta su questo dispositivo: non viene inviato nulla.",
+"Importer des livres":"Importa libri",
+"Quitter le thème":"Lascia il tema",
+"Un autre":"Un altro",
+"Garder":"Conserva",
+"Gardé ✓":"Salvato ✓",
+"Lire autour":"Contesto",
+"Copier":"Copia",
+"Copié ✓":"Copiato ✓",
+"Copie refusée":"Copia rifiutata",
+"Précédent":"Precedente",
+"Extrait du jour":"Brano del giorno",
+"Écarter ce chapitre":"Escludi questo capitolo",
+"Sauvegarder":"Fai un backup",
+"Plus tard":"Più tardi",
+"Chercher":"Cerca",
+"Un ou plusieurs mots":"Una o più parole",
+"Mots à chercher":"Parole da cercare",
+"Livre":"Libro",
+"Extrait au hasard":"Brano a caso",
+"Mots":"Parole",
+"Nom du thème":"Nome del tema",
+"Mots du thème":"Parole del tema",
+"paix, seren*, calme*":"pace, seren*, calm*",
+"Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.":"Separa le parole con virgole. L'asterisco accetta ogni finale: «seren*» trova sereno e serenità. Gli accenti non contano.",
+"Enregistrer":"Salva",
+"Annuler":"Annulla",
+"Afficher plus":"Mostra altri",
+"Favoris":"Preferiti",
+"Passages":"Brani",
+"Surlignages":"Evidenziazioni",
+"Filtrer":"Filtra",
+"Filtrer la liste":"Filtra l'elenco",
+"Ordre":"Ordine",
+"Récents":"Recenti",
+"Par livre":"Per libro",
+"Tout copier":"Copia tutto",
+"Livres":"Libri",
+"Sauvegarde complète":"Backup completo",
+"EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.":"EPUB senza DRM oppure DOCX. Il backup completo riunisce libri, preferiti, evidenziazioni e temi in un solo file: importalo qui per ritrovare tutto. Tienilo per te, perché contiene il testo dei libri.",
+"Couleurs":"Colori",
+"Auto":"Auto",
+"Clair":"Chiaro",
+"Nuit":"Notte",
+"Auto suit le mode sombre de l'appareil.":"Auto segue la modalità scura del dispositivo.",
+"Langue de l'app":"Lingua dell'app",
+"Taille du texte":"Dimensione del testo",
+"Réduire le texte":"Riduci il testo",
+"Agrandir le texte":"Ingrandisci il testo",
+"Sections":"Sezioni",
+"Extrait":"Brano",
+"Lecture":"Lettura",
+"Fermer":"Chiudi",
+"Chapitre":"Capitolo",
+"Enregistrement impossible ({0}) : livres et favoris seront perdus à la fermeture de la page.":"Salvataggio impossibile ({0}): libri e preferiti andranno persi alla chiusura della pagina.",
+"ce n'est pas un fichier EPUB ou DOCX valide":"non è un file EPUB o DOCX valido",
+"ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici":"questo libro è protetto (DRM), quindi il testo non è leggibile qui",
+"document Word illisible":"documento Word illeggibile",
+"ce n'est pas une sauvegarde de favoris":"non è un backup di Florilège",
+"format non pris en charge, choisis un EPUB ou un DOCX":"formato non supportato, scegli un EPUB o un DOCX",
+"il faut iOS 16.4 ou plus récent":"serve iOS 16.4 o successivo",
+"ce n'est ni un EPUB ni un DOCX":"non è né un EPUB né un DOCX",
+"aucun texte trouvé (peut-être un livre fait d'images)":"nessun testo trovato (forse il libro è fatto di immagini)",
+"fichier illisible":"file illeggibile",
+"Lecture de « {0} »…":"Lettura di «{0}»…",
+"{0} livre(s) rétabli(s).":"Libri ripristinati: {0}.",
+"{0} favori(s) et {1} surlignage(s) ajouté(s).":"Preferiti aggiunti: {0}. Evidenziazioni aggiunte: {1}.",
+"« {0} » est déjà là.":"«{0}» c'è già.",
+"« {0} » importé : {1} paragraphes, {2} chapitres.":"«{0}» importato: {1} paragrafi, {2} capitoli.",
+"« {0} » : {1}.":"«{0}»: {1}.",
+"Attention : l'enregistrement a échoué, tout sera perdu à la fermeture.":"Attenzione: il salvataggio non è riuscito, tutto andrà perso alla chiusura.",
+"Quitter le thème {0}":"Lascia il tema {0}",
+"Nouveau thème":"Nuovo tema",
+"Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.":"Scrivi una o più parole (tra virgolette: espressione esatta), oppure scegli un tema.",
+"Importe d'abord un livre dans « Livres ».":"Importa prima un libro in «Libri».",
+"{0} passage":"{0} brano",
+"{0} passages":"{0} brani",
+"{0}, les plus parlants d'abord":"{0}, prima i più pertinenti",
+"Aucun passage. Ajoute des mots à ce thème avec « Mots ».":"Nessun brano. Aggiungi parole a questo tema con «Parole».",
+"Aucun passage. Essaie un mot plus court, ou dans la langue du livre.":"Nessun brano. Prova una parola più corta, o nella lingua del libro.",
+"Mots d'origine":"Parole originali",
+"Supprimer":"Elimina",
+"Surlignage retiré.":"Evidenziazione rimossa.",
+"Surligner":"Evidenzia",
+"Retirer le surlignage":"Rimuovi evidenziazione",
+"Début":"Inizio",
+"Plus haut":"Prima",
+"Suite":"Continua",
+"Ouvert depuis l'icône.":"Aperta dall'icona.",
+"Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Aperta nel browser, i cui libri sono separati da quelli dell'icona.",
+"Protection contre l'effacement : accordée par l'appareil.":"Protezione dalla cancellazione: concessa dal dispositivo.",
+"Protection contre l'effacement : non accordée par l'appareil.":"Protezione dalla cancellazione: non concessa dal dispositivo.",
+"Thème : {0}":"Tema: {0}",
+"Au hasard":"A caso",
+"Aucun extrait disponible : active un livre dans « Livres », ou rétablis des chapitres écartés.":"Nessun brano disponibile: attiva un libro in «Libri», o ripristina i capitoli esclusi.",
+"Tous les livres":"Tutti i libri",
+"Titre du livre":"Titolo del libro",
+"Dans les extraits ✓":"Nei brani ✓",
+"Hors des extraits":"Fuori dai brani",
+"Lire":"Leggi",
+"Rétablir {0} chapitre(s)":"Ripristina capitoli ({0})",
+"Retirer":"Rimuovi",
+"Retirer ce livre ?":"Rimuovere questo libro?",
+"« {0} » sera effacé de l'app. Tes favoris et surlignages restent.":"«{0}» sarà cancellato dall'app. Preferiti ed evidenziazioni restano.",
+"« {0} » retiré. Tes favoris sont conservés.":"«{0}» rimosso. I tuoi preferiti sono conservati.",
+"{0} paragraphes":"{0} paragrafi",
+"{0} chapitres":"{0} capitoli",
+"{0} débuts d'extraits":"{0} brani possibili",
+"Passages ({0})":"Brani ({0})",
+"Surlignages ({0})":"Evidenziazioni ({0})",
+"Rien ne correspond à ce filtre.":"Nulla corrisponde a questo filtro.",
+"Les passages que tu gardes apparaissent ici, avec leur référence.":"I brani che conservi appaiono qui, con il loro riferimento.",
+"Sélectionne des mots dans un extrait ou dans la lecture, puis touche « Surligner ».":"Seleziona delle parole in un brano o durante la lettura, poi tocca «Evidenzia».",
+"Replier":"Riduci",
+"Retirer ce surlignage ?":"Rimuovere questa evidenziazione?",
+"Retirer ce favori ?":"Rimuovere questo preferito?",
+"« {0} »":"«{0}»",
+"Favori retiré.":"Preferito rimosso.",
+"Ce passage ne sera plus dans ta liste de favoris.":"Questo brano non sarà più tra i tuoi preferiti.",
+"1 livre":"1 libro",
+"{0} livres":"{0} libri",
+"1 changement":"1 modifica",
+"{0} changements":"{0} modifiche",
+"{0} et {1}":"{0} e {1}",
+"{0} non sauvegardés":"{0} senza backup",
+"{0} non sauvegardé":"{0} senza backup",
+"Dernière sauvegarde : {0}, avec des changements depuis.":"Ultimo backup: {0}, con modifiche successive.",
+"Dernière sauvegarde : {0}. Tout est à jour.":"Ultimo backup: {0}. Tutto è aggiornato.",
+"favoris":"preferiti",
+"complet":"completo",
+"Ce livre n'a pas de chapitres repérés à cet endroit.":"In questo punto del libro non è stato trovato alcun capitolo.",
+"Écarter ce chapitre ?":"Escludere questo capitolo?",
+"« {0} » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.":"«{0}» non sarà più proposto nei brani. Potrai ripristinarlo in Libri.",
+"Écarter":"Escludi",
+"« {0} » ne sera plus proposé.":"«{0}» non sarà più proposto.",
+"Aucun extrait assez long pour ce thème.":"Nessun brano abbastanza lungo per questo tema.",
+"Revenir aux mots d'origine ?":"Tornare alle parole originali?",
+"Supprimer ce thème ?":"Eliminare questo tema?",
+"« {0} » : tes changements seront perdus.":"«{0}»: le tue modifiche andranno perse.",
+"« {0} » disparaîtra de la liste.":"«{0}» scomparirà dall'elenco.",
+"Revenir":"Torna",
+"Mots d'origine rétablis.":"Parole originali ripristinate.",
+"Thème supprimé.":"Tema eliminato.",
+"Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Impossibile leggere la memoria ({0}). I tuoi libri potrebbero esserci ancora: chiudi completamente l'app e riaprila prima di importare di nuovo.",
+"L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"Il dispositivo ha cancellato i libri salvati qui ({0}). Importa il backup completo o i tuoi file.",
+"Amitié":"Amicizia",
+"Amour":"Amore",
+"Colère":"Collera",
+"Couple et mariage":"Coppia e matrimonio",
+"Courage et volonté":"Coraggio e volontà",
+"Désir et attachement":"Desiderio e attaccamento",
+"Ego et humilité":"Ego e umiltà",
+"Foi et confiance":"Fede e fiducia",
+"Gratitude":"Gratitudine",
+"Habitudes":"Abitudini",
+"Intuition et discernement":"Intuizione e discernimento",
+"Joie":"Gioia",
+"Karma":"Karma",
+"Mal et tentation":"Male e tentazione",
+"Maître et disciple":"Maestro e discepolo",
+"Méditation":"Meditazione",
+"Mort et au-delà":"Morte e aldilà",
+"Paix intérieure":"Pace interiore",
+"Pardon":"Perdono",
+"Peur et anxiété":"Paura e ansia",
+"Prière":"Preghiera",
+"Santé et guérison":"Salute e guarigione",
+"Service et don de soi":"Servizio e dono di sé",
+"Silence et solitude":"Silenzio e solitudine",
+"Souffle et énergie":"Respiro ed energia",
+"Souffrance et épreuves":"Sofferenza e prove",
+"Travail et réussite":"Lavoro e successo"};
 const langPref=()=>{try{return localStorage.getItem('florilege-langue')||'auto'}catch{return self.langNow||'auto'}};
-let en=false;
-const tr=(k,...v)=>{const x=en?EN[k]:k;if(x==null)console.error('traduction manquante : '+k);return(x??k).replace(/\{(\d)\}/g,(_,n)=>v[n])};
-const loc=()=>en?'en-GB':'fr-CH',num=n=>n.toLocaleString(loc());
+let lg='fr';const DICT={en:EN,it:IT};
+const tr=(k,...v)=>{const x=DICT[lg]?DICT[lg][k]:k;if(x==null)console.error('traduction manquante ('+lg+') : '+k);return(x??k).replace(/« /g,'«\u00a0').replace(/ (?=[»:;?!])/g,'\u00a0').replace(/\{(\d)\}/g,(_,n)=>v[n])};
+const loc=()=>({en:'en-GB',it:'it-IT'})[lg]||'fr-CH',num=n=>n.toLocaleString(loc());
 const themeName=k=>Object.hasOwn(THEMES,k)?tr(k):k;
 /* textes fixes de la page : l'original français est retenu, puis traduit à chaque changement de langue */
 const fixed=[];
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/\p{L}{2}/u.test(n.data)&&!n.parentElement.closest('script,style,#langs'))fixed.push([n,'data',n.data.trim()]);
 for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))fixed.push([e,a,e.getAttribute(a)])}
 function speak(){
-  const l=langPref();en=l==='en'||l==='auto'&&!/^fr/i.test(navigator.language||'fr');document.documentElement.lang=en?'en':'fr';
+  const l=langPref(),dev=(navigator.language||'fr').slice(0,2).toLowerCase();lg=l!=='auto'?l:dev==='fr'||dev==='it'?dev:'en';document.documentElement.lang=lg;
   for(const[n,a,k]of fixed)a==='data'?n.data=tr(k):n.setAttribute(a,tr(k));
 }
 speak();
@@ -340,7 +582,7 @@ async function load(files){
   if(!cur&&books.length)await today();
   render();
 }
-const bare=({_n,_h,_c,_o,_v,_e,...r})=>r;
+const bare=({_n,_h,_c,_o,_v,_e,_l,...r})=>r;
 const saveBook=b=>tx('books','readwrite',s=>s.put(bare(b))).catch(failed);
 const pairs=(a,t)=>Array.isArray(a)&&a.every(x=>Array.isArray(x)&&Number.isInteger(x[0])&&typeof x[1]===t);
 const sound=b=>b&&typeof b.id==='string'&&typeof b.title==='string'&&Array.isArray(b.p)&&b.p.length&&b.p.every(x=>typeof x==='string')&&Array.isArray(b.h)&&pairs(b.toc,'string')&&pairs(b.pg,'string')&&Array.isArray(b.off);
@@ -394,40 +636,46 @@ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/oe|œ/g,'(?:oe|œ)
 const L='[\\p{L}\\p{N}]',rx=(a,f='u')=>new RegExp('(?<!'+L+')(?:'+a.join('|')+')',f);
 /* Thèmes : mots français et anglais ; * = toutes les fins. Modifiables dans l'app (cfg.themes). */
 const THEMES={
-'Amitié':'ami, amis, amie, amies, amiti*, friend*, compagnon*',
-'Amour':'amour*, aimer, aimez, aime, aimant*, tendresse, compassion*, love, loving*, compassionate',
-'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emport*, anger, angry, wrath, hatred, resentment',
-'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*',
-'Courage et volonté':'courage*, volonte, volontes, determination*, persever*, bravoure, vaillan*, tenacite, willpower, will power, determined',
-'Désir et attachement':'desir*, attachement*, detachement*, convoit*, passion*, envie, envies, avidit*, desire*, attachment*, craving*, greed*',
-'Ego et humilité':'ego, ego*sme, ego*ste, egotis*, orgueil*, humilit*, humble*, vanite*, pride, humility, selfish*',
-'Foi et confiance':'foi, croyance*, confiance*, confian*, faith*, trust*, belief*',
-'Gratitude':'gratitude*, reconnaissan*, action de grace*, actions de grace*, rendre grace*, remerci*, grateful*, thankful*, thanksgiving',
-'Habitudes':'habitude*, habituel*, bad habit*, good habit*, autodiscipline*, self-discipline, self-control, maitrise de soi',
-'Intuition et discernement':'intuiti*, discern*, voix interieure, sagesse, discriminat*, wisdom, inner voice',
-'Joie':'joie*, joyeu*, bonheur, heureu*, beatitude*, felicit*, bliss*, joy, joys, joyful*, joyous*, happiness, happy',
-'Karma':'karma*, cause et effet, cause et de l\'effet, destin*, cause and effect, destiny',
-'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*',
-'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters',
-'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueill*, ecsta*',
-'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*',
-'Paix intérieure':'paix, calme*, seren*, tranquil*, quietude*, apais*, peace*, calm*',
-'Pardon':'pardon*, misericord*, clemen*, indulgen*, forgiv*, mercy, merciful*',
-'Peur et anxiété':'peur*, crainte*, craindre, craignez, craint*, angoiss*, anxi*, inquiet*, souci, soucis, effroi, terreur*, effray*, fear*, worr*, terror*',
-'Prière':'priere*, prier, priez, prie, prient, supplic*, invocation*, invoqu*, prayer*, pray, praying, prayed',
-'Santé et guérison':'sante, gueri*, maladi*, malade*, remede*, health*, heal*, disease*, sickness*',
-'Service et don de soi':'servir, service desinteress*, altrui*, charite*, desinteress*, generos*, genereu*, donner aux autres, service to others, serve, serving, unselfish*, generous*, charity',
-'Silence et solitude':'silence*, silencieu*, solitude*, solitaire*, seclusion, silent*, solitary',
-'Souffle et énergie':'souffle, souffles, respir*, pranayama*, prana*, energie vitale, force vitale, kundalini, colonne vertebrale, breath*, life force, life energy, spine, spinal',
-'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery',
-'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity'};
-const themes=()=>Object.fromEntries(Object.entries({...THEMES,...cfg.themes}).filter(x=>x[1]).sort((a,b)=>themeName(a[0]).localeCompare(themeName(b[0]),en?'en':'fr')));
-const words=t=>(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).trim().replace(/\s+/g,' ')).filter(x=>x.replace(/\*/g,'').length>1).map(x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')'));
+'Amitié':'ami, amis, amie, amies, amiti*, friend*, compagnon*, amico, amici, amica, amiche, amicizi*, compagno, compagni',
+'Amour':'amour*, aimer, aimez, aime, aimant*, tendresse, compassion*, love, loving*, compassionate, amore, amori, amare, amate, ama, amato, amata, amorevol*, tenerezza',
+'Colère':'colere*, fureur, irrit*, haine*, haineu*, ressentiment*, rancun*, emport*, anger, angry, wrath, hatred, resentment, collera, rabbia, ira, irat*, odio, odia*, risentiment*, rancor*, furia, furios*',
+'Couple et mariage':'mariage*, marier, marie, maries, mariee, epoux, epouse, epouses, conjug*, conjoint*, couple, couples, divorc*, marriage*, married, husband*, wife, wives, spouse*, matrimoni*, marito, mariti, moglie, mogli, spos*, coniug*, coppia, coppie, divorzi*',
+'Courage et volonté':'courage*, volonte, volontes, determination*, persever*, bravoure, vaillan*, tenacite, willpower, will power, determined, coraggi*, volonta, determinazion*, tenacia',
+'Désir et attachement':'desir*, attachement*, detachement*, convoit*, passion*, envie, envies, avidit*, desire*, attachment*, craving*, greed*, desider*, attaccament*, distacco, brama, brame, bramos*',
+'Ego et humilité':'ego, ego*sme, ego*ste, egotis*, orgueil*, humilit*, humble*, vanite*, pride, humility, selfish*, egois*, orgogli*, superbia, umil*, vanita',
+'Foi et confiance':'foi, croyance*, confiance*, confian*, faith*, trust*, belief*, fede, fiduci*, credenz*',
+'Gratitude':'gratitude*, reconnaissan*, action de grace*, actions de grace*, rendre grace*, remerci*, grateful*, thankful*, thanksgiving, gratitudin*, riconoscen*, ringrazi*, render* grazie',
+'Habitudes':'habitude*, habituel*, bad habit*, good habit*, autodiscipline*, self-discipline, self-control, maitrise de soi, abitudin*, abitual*, autodisciplina, autocontrollo, padronanza di se',
+'Intuition et discernement':'intuiti*, discern*, voix interieure, sagesse, discriminat*, wisdom, inner voice, intuizion*, saggezza, sapienza, voce interiore',
+'Joie':'joie*, joyeu*, bonheur, heureu*, beatitude*, felicit*, bliss*, joy, joys, joyful*, joyous*, happiness, happy, gioia, gioie, gioios*, beatitudin*, felice, felici, letizia',
+'Karma':'karma*, cause et effet, cause et de l\'effet, destin*, cause and effect, destiny, causa ed effetto, causa e effetto',
+'Mal et tentation':'tentation*, tenter, tente par, satan*, diable*, demon*, peche, peches, pecheur*, malefi*, temptation*, tempt*, devil*, evil*, sin, sins, sinner*, tentazion*, diavol*, peccat*, malvag*, male',
+'Maître et disciple':'guru*, gourou*, maitre, maitres, disciple*, master, masters, maestro, maestri, discepol*',
+'Méditation':'medit*, concentration*, samadhi*, extase*, kriya, recueill*, ecsta*, concentrazion*, estasi, raccogliment*',
+'Mort et au-delà':'mort, morts, mourir, meurt, meurent, mourant*, deces, defunt*, trepas, reincarn*, renaissance*, immort*, astral*, death*, dying, died, rebirth*, immortal*, morte, morti, morire, muore, muoiono, rinascit*, aldila',
+'Paix intérieure':'paix, calme*, seren*, tranquil*, quietude*, apais*, peace*, calm*, pace, quiete',
+'Pardon':'pardon*, misericord*, clemen*, indulgen*, forgiv*, mercy, merciful*, perdon*',
+'Peur et anxiété':'peur*, crainte*, craindre, craignez, craint*, angoiss*, anxi*, inquiet*, souci, soucis, effroi, terreur*, effray*, fear*, worr*, terror*, paur*, timor*, temere, ansia, ansie, ansios*, angosci*, preoccup*, terror*',
+'Prière':'priere*, prier, priez, prie, prient, supplic*, invocation*, invoqu*, prayer*, pray, praying, prayed, preghier*, pregare, pregate, prega, pregando, invocazion*',
+'Santé et guérison':'sante, gueri*, maladi*, malade*, remede*, health*, heal*, disease*, sickness*, salute, guarigion*, guarir*, guarisc*, malatti*, malat*, rimedi*',
+'Service et don de soi':'servir, service desinteress*, altrui*, charite*, desinteress*, generos*, genereu*, donner aux autres, service to others, serve, serving, unselfish*, generous*, charity, servire, servizio, altruis*, carita, disinteressat*',
+'Silence et solitude':'silence*, silencieu*, solitude*, solitaire*, seclusion, silent*, solitary, silenzi*, solitudin*, solitari*',
+'Souffle et énergie':'souffle, souffles, respir*, pranayama*, prana*, energie vitale, force vitale, kundalini, colonne vertebrale, breath*, life force, life energy, spine, spinal, soffio, energia vitale, forza vitale, spina dorsale, colonna vertebrale',
+'Souffrance et épreuves':'souffr*, epreuve*, douleur*, douloureu*, chagrin*, tristesse*, malheur*, afflic*, afflig*, suffer*, sorrow*, trials, grief, misery, soffr*, sofferen*, dolor*, avversita, tristezza, infelic*, miseria',
+'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity, lavor*, successo, successi, falliment*, insuccess*'};
+/* mots des thèmes qui veulent dire autre chose dans une autre langue : ignorés selon la langue du livre */
+const TRAP={it:['sin','serve','ami'],en:['pace','salute','male'],fr:['ira','male','ama','amate']};
+const LEX={fr:/\b(les|est|une|dans|qui|vous|pas)\b/g,en:/\b(the|of|and|is|that|you)\b/g,it:/\b(che|di|il|della|non|sono|gli)\b/g};
+function tongue(b){ // langue réelle, comptée dans le texte : les fichiers l'indiquent souvent mal
+  if(b._l)return b._l;const n=b.p.length,t=norm(Array.from({length:Math.min(n,200)},(_,k)=>b.p[Math.floor(k*n/Math.min(n,200))]).join(' '));
+  return b._l=Object.entries(LEX).map(([l,x])=>[l,(t.match(x)||[]).length]).sort((a,c)=>c[1]-a[1])[0][0]}
+const themes=()=>Object.fromEntries(Object.entries({...THEMES,...cfg.themes}).filter(x=>x[1]).sort((a,b)=>themeName(a[0]).localeCompare(themeName(b[0]),lg)));
+const words=(t,l)=>(themes()[t]||'').split(/[,\n]/).map(x=>norm(x).trim().replace(/\s+/g,' ')).filter(x=>x.replace(/\*/g,'').length>1&&!(l&&!cfg.themes?.[t]&&TRAP[l].includes(x))).map(x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+')'));
 /* Un paragraphe compte d'autant plus qu'il contient des mots différents du thème, souvent, et qu'il est court. */
 function themed(t){
   const w=words(t);if(!w.length)return[];
-  const all=rx(w,'gu'),out=[];
-  for(const b of books){b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
+  const out=[],by={};
+  for(const b of books){const l=tongue(b),all=by[l]??=rx(words(t,l),'gu');b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
     if(b._h.has(i)||s.length<15)return;const m=s.match(all);if(!m)return;
     const kinds=new Set(m.map(x=>x.slice(0,5))).size;
     out.push([b,i,(kinds*2+Math.min(m.length,8))/Math.sqrt(Math.max(s.length,300))])})}
@@ -457,7 +705,7 @@ function pickTheme(t){
   if(!by.size)return null;
   const b=other([...by.keys()],Math.random);let a=by.get(b);a=a.slice(0,Math.max(40,Math.ceil(a.length*.3)));
   const n=a.filter(h=>cur?.b!==b.id||h[1]<cur.i||h[1]>cur.j),i=(n.length?n:a)[Math.floor(Math.random()*(n.length||a.length))][1];
-  return build(b,i,Math.random,b._n[i].search(rx(words(t))));
+  return build(b,i,Math.random,b._n[i].search(rx(words(t,tongue(b)))));
 }
 let editing=null;
 function edit(t){
@@ -481,8 +729,9 @@ const verse=(b,i)=>{b._v??=b.p.reduce((n,t)=>n+VERSE.test(t),0)>Math.max(20,b.p.
 /* abréviations de la Bible de Jérusalem ; un nom inconnu reste entier */
 const ABBR=new Map(Object.entries({Gn:'genese',Ex:'exode',Lv:'levitique',Nb:'nombres',Dt:'deuteronome',Jos:'josue',Jg:'juges',Rt:'ruth',S:'samuel',R:'rois',Ch:'chroniques',Esd:'esdras',Ne:'nehemie',Tb:'tobie|tobit',Jdt:'judith',Est:'esther',M:'maccabees|macchabees|martyrs d\'israel',Jb:'job',Ps:'psaume|psaumes',Pr:'proverbes',Qo:'qohelet|ecclesiaste|qoheleth',Ct:'cantique|cantique des cantiques|le cantique des cantiques',Sg:'sagesse|sagesse de salomon',Si:'siracide|ecclesiastique|ben sira|ben sirac',Is:'isaie|esaie',Jr:'jeremie',Lm:'lamentations',Ba:'baruch',Ez:'ezechiel',Dn:'daniel',Os:'osee',Jl:'joel',Am:'amos',Ab:'abdias',Jon:'jonas',Mi:'michee',Na:'nahum|nahoum',Ha:'habacuc|habaquq',So:'sophonie',Ag:'aggee',Za:'zacharie',Ml:'malachie',Mt:'matthieu|mathieu|saint matthieu',Mc:'marc|saint marc',Lc:'luc|saint luc',Jn:'jean|saint jean',Ac:'actes|actes des apotres',Rm:'romains',Co:'corinthiens',Ga:'galates',Ep:'ephesiens',Ph:'philippiens',Col:'colossiens',Th:'thessaloniciens',Tm:'timothee',Tt:'tite',Phm:'philemon',He:'hebreux',Jc:'jacques',P:'pierre',Ap:'apocalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a])));
 const ABEN=new Map(Object.entries({Gn:'genesis',Ex:'exodus',Lv:'leviticus',Nm:'numbers',Dt:'deuteronomy',Jos:'joshua',Jgs:'judges',Ru:'ruth',Sm:'samuel',Kgs:'kings',Chr:'chronicles',Ezr:'ezra',Neh:'nehemiah',Tb:'tobit|tobias',Jdt:'judith',Est:'esther',Mc:'maccabees',Jb:'job',Ps:'psalm|psalms',Prv:'proverbs',Eccl:'ecclesiastes',Sg:'song of songs|song of solomon|the song of songs|canticle of canticles',Wis:'wisdom|wisdom of solomon',Sir:'sirach|ecclesiasticus',Is:'isaiah',Jer:'jeremiah',Lam:'lamentations',Bar:'baruch',Ez:'ezekiel',Dn:'daniel',Hos:'hosea',Jl:'joel',Am:'amos',Ob:'obadiah',Jon:'jonah',Mi:'micah',Na:'nahum',Hb:'habakkuk',Zep:'zephaniah',Hg:'haggai',Zec:'zechariah',Mal:'malachi',Mt:'matthew',Mk:'mark',Lk:'luke',Jn:'john',Acts:'acts|acts of the apostles',Rom:'romans',Cor:'corinthians',Gal:'galatians',Eph:'ephesians',Phil:'philippians',Col:'colossians',Thes:'thessalonians',Tm:'timothy',Ti:'titus',Phlm:'philemon',Heb:'hebrews',Jas:'james',Pt:'peter',Rv:'revelation|revelations|apocalypse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a])));
+const ABIT=new Map(Object.entries({Gen:'genesi',Es:'esodo',Lv:'levitico',Nm:'numeri',Dt:'deuteronomio',Gs:'giosue',Gdc:'giudici',Rt:'rut|ruth',Sam:'samuele',Re:'re',Cr:'cronache',Esd:'esdra',Ne:'neemia',Tb:'tobia',Gdt:'giuditta',Est:'ester',Mac:'maccabei',Gb:'giobbe',Sal:'salmo|salmi',Pr:'proverbi',Qo:'qoelet|ecclesiaste',Ct:'cantico|cantico dei cantici',Sap:'sapienza',Sir:'siracide|ecclesiastico',Is:'isaia',Ger:'geremia',Lam:'lamentazioni',Bar:'baruc',Ez:'ezechiele',Dn:'daniele',Os:'osea',Gl:'gioele',Am:'amos',Abd:'abdia',Gio:'giona',Mi:'michea',Na:'naum',Ab:'abacuc',Sof:'sofonia',Ag:'aggeo',Zc:'zaccaria',Ml:'malachia',Mt:'matteo',Mc:'marco',Lc:'luca',Gv:'giovanni',At:'atti|atti degli apostoli',Rm:'romani',Cor:'corinzi',Gal:'galati',Ef:'efesini',Fil:'filippesi',Col:'colossesi',Ts:'tessalonicesi',Tm:'timoteo',Tt:'tito',Fm:'filemone',Eb:'ebrei',Gc:'giacomo',Pt:'pietro',Gd:'giuda',Ap:'apocalisse'}).flatMap(([a,n])=>n.split('|').map(x=>[x,a]))); // abréviations de la CEI
 /* la langue de la Bible se voit aux noms de ses livres, pas à la langue de l'app */
-const abbrs=b=>b._e??=b.p.some(t=>/^(Genesis|Psalms?|Isaiah|Matthew|Luke|Mark|John|Romans)\s\d/.test(t))?ABEN:ABBR;
+const abbrs=b=>b._e??=b.p.some(t=>/^(Genesis|Psalms?|Isaiah|Matthew|Luke|Mark|John|Romans)\s\d/.test(t))?ABEN:b.p.some(t=>/^(Genesi|Salm[oi]|Isaia|Matteo|Luca|Marco|Giovanni|Romani)\s\d/.test(t))?ABIT:ABBR;
 /* [longueur du nom du livre, abréviation] en tête du paragraphe, ou null */
 const abbr=(b,i)=>{const v=verse(b,i);if(!v)return null;const m=b.p[i].slice(0,v).match(/^(?:([1-4])\s?|(I{1,3})\s)?(.+?)(?=\s\d)/u),a=m&&abbrs(b).get(norm(m[3]));return a?[m[0].length,(m[1]||m[2]?(m[1]||m[2].length)+' ':'')+a]:null};
 const brief=x=>{const b=bookOf(x);return b?x.text.split('\n').map((t,k)=>{const a=(k||!x.s)&&b.p[x.i+k]?abbr(b,x.i+k):null;return a&&t.startsWith(b.p[x.i+k].slice(0,a[0]))?a[1]+t.slice(a[0]):t}).join('\n'):x.text};
@@ -622,7 +871,7 @@ function renderFavs(){
     }
     return li}));
 }
-let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn(en?'Undo':'Annuler',async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
+let tt;const undo=(s,f)=>{bar();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);$('toast').hidden=false;$('toast').replaceChildren(s,btn(lg==='en'?'Undo':tr('Annuler'),async()=>{f();$('toast').hidden=true;if(!cur&&books.length)await today();render()},'txt'))};
 async function copy(s,b){const t=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent=tr('Copié ✓')}catch{b.textContent=tr('Copie refusée')}setTimeout(()=>b.textContent=t,1500)}
 function ask(title,detail,yes){
   return new Promise(ok=>{const d=$('ask');$('askt').textContent=title;$('askd').textContent=detail;$('askyes').textContent=yes;
@@ -679,6 +928,11 @@ const acts={
   backup:()=>backup(pending().books>0),
   later(){cfg.bk.snooze=Date.now()+5*DAY;put('cfg',cfg);remind();say('')},
   lang(b){self.langNow=b.value;try{localStorage.setItem('florilege-langue',b.value)}catch{}speak();say('');render();search()},
+  help(){
+    const u=navigator.userAgent,os=/iPhone|iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':'pc';
+    for(const d of document.querySelectorAll('#help details'))d.open=d.dataset.os===os;$('help').showModal();$('help').scrollTop=0},
+  helpx(){$('help').close()},
+  async share(b){const url=location.origin+location.pathname;if(navigator.share)try{await navigator.share({title:'Florilège',url});return}catch(e){if(e.name==='AbortError')return}copy(url,b)},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
   morehits:more,close,
   thoff(){theme=null;$('ted').hidden=true;search()},
@@ -722,6 +976,8 @@ p(-.98,128,33,.3,'l3',S,6,Y+4);p(1.02,132,33,-.34,'l3',S,6,Y+4);
 $('lotus').innerHTML=o;
 }
 
+$('instb').hidden=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+$('help').onclick=e=>{if(e.target===$('help'))$('help').close()};
 $('inst').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
 (async()=>{
   for(let n=0;!ready&&n<4;n++)try{
