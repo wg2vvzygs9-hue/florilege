@@ -261,7 +261,7 @@ async function load(files){
   if(!cur&&books.length)await today();
   render();
 }
-const bare=({_n,_h,...r})=>r;
+const bare=({_n,_h,_c,_o,...r})=>r;
 const saveBook=b=>tx('books','readwrite',s=>s.put(bare(b))).catch(failed);
 const pairs=(a,t)=>Array.isArray(a)&&a.every(x=>Array.isArray(x)&&Number.isInteger(x[0])&&typeof x[1]===t);
 const sound=b=>b&&typeof b.id==='string'&&typeof b.title==='string'&&Array.isArray(b.p)&&b.p.length&&b.p.every(x=>typeof x==='string')&&Array.isArray(b.h)&&pairs(b.toc,'string')&&pairs(b.pg,'string')&&Array.isArray(b.off);
@@ -283,16 +283,24 @@ function build(b,i,r,pos=-1){ // pos : caractère que l'extrait doit contenir
     while(a>0&&s.slice(a).join('').length<350)a--;
     let z=a;while(z<s.length&&(o.length<350||o.length+s[z].length<800))o+=s[z++];
     text=(a?'[…] ':'')+o.trim()+(z<s.length?' […]':'');
-  }else while(len<350&&j+1<b.p.length&&!b._h.has(j+1)&&chapAt(b,j+1)===chapAt(b,i)&&len+b.p[j+1].length<1000){j++;len+=b.p[j].length;text+='\n'+b.p[j]}
+  }else while((len<350||!END.test(b.p[j])&&len<800)&&j+1<b.p.length&&!b._h.has(j+1)&&chapAt(b,j+1)===chapAt(b,i)&&len+b.p[j+1].length<1000){j++;len+=b.p[j].length;text+='\n'+b.p[j]}
   return{k:b.id+':'+i+':'+j+':'+text.length+':'+text.slice(0,24),b:b.id,i,j,text};
 }
+/* débuts d'extraits possibles d'un livre ; critères assouplis si sa mise en page est inhabituelle (lignes coupées, titres partout) */
+const END=/[.!?…”"’»)]$/;
+function starts(b){
+  if(b._c&&b._o===b.off.length)return b._c;
+  const all=b.p.map((_,i)=>i),okc=i=>{const c=chapAt(b,i);return c<0||!b.off.includes(b.toc[c][1])&&!DULL.test(b.toc[c][1])};
+  let a=all.filter(i=>usable(b,i));
+  if(a.length<Math.min(20,b.p.length*.05))a=all.filter(i=>okc(i)&&!b._h.has(i)&&b.p[i].length>19&&/^[^\p{L}]*\p{Lu}/u.test(b.p[i])&&(!i||b._h.has(i-1)||END.test(b.p[i-1])));
+  if(!a.length)a=all.filter(i=>okc(i)&&b.p[i].length>79);
+  b._o=b.off.length;return b._c=a;
+}
+/* passe à un autre livre que celui affiché, s'il y en a un */
+const other=(a,r)=>{const o=a.filter(b=>b.id!==cur?.b),l=o.length?o:a;return l[Math.floor(r()*l.length)]};
 function pick(r=Math.random){
-  const src=books.filter(b=>b.on);if(!src.length)return null;
-  for(let n=0;n<400;n++){
-    const b=src[Math.floor(r()*src.length)],i=Math.floor(r()*b.p.length);if(!usable(b,i))continue;
-    return build(b,i,r);
-  }
-  return null;
+  const src=books.filter(b=>b.on&&starts(b).length);if(!src.length)return null;
+  const b=other(src,r),c=starts(b);return build(b,c[Math.floor(r()*c.length)],r);
 }
 const ymd=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 async function today(){
@@ -363,9 +371,12 @@ function search(){
 }
 /* extrait au hasard dans un thème, parmi les passages les plus parlants */
 function pickTheme(t){
-  let a=themed(t).filter(([b,i])=>b.on&&usable(b,i));if(!a.length)return null;
-  a=a.slice(0,Math.max(40,Math.ceil(a.length*.3)));
-  const n=a.filter(([b,i])=>!cur||cur.b!==b.id||i<cur.i||i>cur.j),[b,i]=(n.length?n:a)[Math.floor(Math.random()*(n.length||a.length))];
+  /* le mot peut se trouver après le début de l'extrait : on remonte au début possible le plus proche */
+  const by=new Map(),from=(b,i)=>{const c=starts(b);let a=0,z=c.length-1,k=-1;while(a<=z){const m=a+z>>1;c[m]<=i?(k=c[m],a=m+1):z=m-1}return k===i||k>=0&&i-k<9&&build(b,k,()=>0).j>=i?k:-1};
+  for(const[b,i,n]of themed(t)){if(!b.on)continue;const k=from(b,i);if(k<0)continue;if(!by.has(b))by.set(b,[]);by.get(b).push([b,k,n])}
+  if(!by.size)return null;
+  const b=other([...by.keys()],Math.random);let a=by.get(b);a=a.slice(0,Math.max(40,Math.ceil(a.length*.3)));
+  const n=a.filter(h=>cur?.b!==b.id||h[1]<cur.i||h[1]>cur.j),i=(n.length?n:a)[Math.floor(Math.random()*(n.length||a.length))][1];
   return build(b,i,Math.random,b._n[i].search(rx(words(t))));
 }
 let editing=null;
@@ -485,7 +496,7 @@ function render(){
     r.append(btn(b.on?'Dans les extraits ✓':'Hors des extraits',()=>{b.on=!b.on;saveBook(b);render()}),btn('Lire',()=>{read(b,0);$('rbody').querySelector('.on')?.classList.remove('on')}));
     if(b.off.length)r.append(btn('Rétablir '+b.off.length+' chapitre(s)',()=>{b.off=[];saveBook(b);render()},'txt'));
     r.append(btn('Retirer',()=>{const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo('« '+b.title+' » retiré. Tes favoris sont conservés.',()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
-    const i=el('p','note',[b.author,b.p.length.toLocaleString('fr-CH')+' paragraphes',b.toc.length+' chapitres'].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
+    const i=el('p','note',[b.author,b.p.length.toLocaleString('fr-CH')+' paragraphes',b.toc.length+' chapitres',starts(b).length.toLocaleString('fr-CH')+' débuts d\'extraits'].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     li.append(n,i,r);return li}));
 }
 /* liste compacte : deux lignes par passage, un toucher pour déplier */
