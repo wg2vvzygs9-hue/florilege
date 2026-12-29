@@ -53,7 +53,9 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px
 .tabs{display:flex;gap:4px;background:var(--sheet);border-radius:14px;padding:4px;margin-bottom:12px}
 .tabs button{flex:1;border:0;background:none;border-radius:10px;padding:0 6px;color:var(--soft)}
 .tabs button[aria-pressed=true]{background:var(--act);color:var(--onact)}
-#themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#thbar button{margin-left:-8px}
+#themes .chip{display:flex;max-width:100%;border:1px solid var(--key);border-radius:22px;background:var(--sheet);overflow:hidden}#themes .chip button{border:0;border-radius:0;background:none}#themes .chip button+button{flex:none;width:44px;padding:0;border-left:1px solid var(--line);color:var(--soft)}
 #themes button{background:var(--sheet);border-color:var(--line);color:var(--ink);padding:0 14px}
 #themes .new{background:none;border-style:dashed;border-color:var(--key);color:var(--key)}
 #ton{margin-top:14px}
@@ -132,6 +134,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <div id="ton" class="row" hidden><button class="go" data-a="thoff" id="thn"></button><button data-a="thrand">Extrait au hasard</button><button class="txt" data-a="thedit">Mots</button></div>
   <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, seren*, calme*"></textarea><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « seren* » trouve serein et sérénité. Les accents ne comptent pas.</p><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
   <p class="note" id="count" style="margin-top:12px" role="status"></p>
+  <p class="row" id="thbar" style="margin-top:4px"><button class="txt" data-a="thmode" id="thmode"></button></p>
   <div id="themes"></div>
   <ul class="list tight" id="hits"></ul>
   <button class="more" data-a="morehits" id="moreh" hidden>Afficher plus</button>
@@ -189,6 +192,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Modifier les thèmes":"Edit themes","Terminé":"Done","Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.":"Tap a theme to edit it, or ✕ to delete it. Shortcut: in the list, press and hold a theme.","Modifier le thème {0}":"Edit the theme {0}","Supprimer le thème {0}":"Delete the theme {0}","Rétablir les thèmes supprimés ({0})":"Restore deleted themes ({0})","Thèmes rétablis.":"Themes restored.",
 "Formats supportés : EPUB sans DRM, DOCX":"Supported formats: DRM-free EPUB, DOCX","Sauvegarde":"Backup","Restaurer":"Restore","Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"A single file holds books, favourites, highlights and themes. Restore it to get everything back, here or on another device. Keep it to yourself: it contains the text of the books.",
 "Réglages":"Settings","Les extraits s'affichent à cette taille.":"Passages are shown at this size.",
 "Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Install the app first, then open it from its icon to import your books: it has its own storage.",
@@ -243,6 +247,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Modifier les thèmes":"Modifica i temi","Terminé":"Fine","Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.":"Tocca un tema per modificarlo, o ✕ per eliminarlo. Scorciatoia: nell'elenco, tieni premuto un tema.","Modifier le thème {0}":"Modifica il tema {0}","Supprimer le thème {0}":"Elimina il tema {0}","Rétablir les thèmes supprimés ({0})":"Ripristina i temi eliminati ({0})","Thèmes rétablis.":"Temi ripristinati.",
 "Formats supportés : EPUB sans DRM, DOCX":"Formati supportati: EPUB senza DRM, DOCX","Sauvegarde":"Backup","Restaurer":"Ripristina","Un seul fichier réunit livres, favoris, surlignages et thèmes. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"Un solo file riunisce libri, preferiti, evidenziazioni e temi. Ripristinalo per ritrovare tutto, qui o su un altro dispositivo. Tienilo per te: contiene il testo dei libri.",
 "Réglages":"Impostazioni","Les extraits s'affichent à cette taille.":"I brani appaiono in questa dimensione.",
 "Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Installa prima l'app, poi aprila dalla sua icona per importare i tuoi libri: ha una memoria propria.",
@@ -444,6 +449,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Modifier les thèmes":"Themen bearbeiten","Terminé":"Fertig","Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.":"Tippe auf ein Thema, um es zu bearbeiten, oder auf ✕, um es zu löschen. Kurzbefehl: In der Liste ein Thema gedrückt halten.","Modifier le thème {0}":"Thema {0} bearbeiten","Supprimer le thème {0}":"Thema {0} löschen","Rétablir les thèmes supprimés ({0})":"Gelöschte Themen wiederherstellen ({0})","Thèmes rétablis.":"Themen wiederhergestellt.",
 "Formats supportés : EPUB sans DRM, DOCX":"Unterstützte Formate: EPUB ohne DRM, DOCX",
 "Sauvegarde":"Sicherung",
 "Restaurer":"Wiederherstellen",
@@ -900,10 +906,17 @@ function search(){
   const q=[...raw.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(m=>(m[1]||m[2]).trim()).filter(t=>t.length>1).map(t=>esc(t)+'\\p{L}*');
   hits=[];shown=0;$('hits').textContent='';$('moreh').hidden=true;
   $('ton').hidden=!theme;$('thn').textContent=themeName(theme||'')+' ✕';$('thn').setAttribute('aria-label',tr('Quitter le thème {0}',themeName(theme||'')));
-  $('themes').hidden=!!(theme||q.length||!$('ted').hidden);
-  if(!$('themes').hidden)$('themes').replaceChildren(...Object.keys(themes()).map(t=>btn(themeName(t),()=>{theme=t;search();scrollTo(0,0)})),btn(tr('Nouveau thème'),()=>edit(null),'new'));
+  $('themes').hidden=$('thbar').hidden=!!(theme||q.length||!$('ted').hidden);$('thmode').textContent=thEdit?tr('Terminé'):tr('Modifier les thèmes');
+  if(!$('themes').hidden){
+    const gone=thGone();
+    $('themes').replaceChildren(...Object.keys(themes()).map(t=>{
+      if(!thEdit){const c=btn(themeName(t),()=>{theme=t;search();scrollTo(0,0)});c._t=t;return c}
+      const c=el('span','chip'),e=btn(themeName(t),()=>edit(t)),x=btn('✕',()=>dropTheme(t,false));
+      e.setAttribute('aria-label',tr('Modifier le thème {0}',themeName(t)));x.setAttribute('aria-label',tr('Supprimer le thème {0}',themeName(t)));c.append(e,x);return c}),
+      ...(thEdit&&gone.length?[btn(tr('Rétablir les thèmes supprimés ({0})',gone.length),()=>{const old=cfg.themes,o={...old};for(const t of gone)delete o[t];setThemes(o);search();undo(tr('Thèmes rétablis.'),()=>{setThemes(old);search()})},'new')]:[]),
+      btn(tr('Nouveau thème'),()=>edit(null),'new'))}
   pats=[...q,...(theme?words(theme):[])];$('hits').hidden=!pats.length;
-  if(!pats.length){$('count').textContent=books.length?tr('Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.'):tr("Importe d'abord un livre dans « Livres ».");return}
+  if(!pats.length){$('count').textContent=thEdit&&!$('themes').hidden?tr('Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.'):books.length?tr('Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.'):tr("Importe d'abord un livre dans « Livres ».");return}
   const res=q.map(t=>rx([t])),ok=b=>!$('qb').value||$('qb').value===b.id;
   if(theme)hits=themed(theme).filter(([b,i])=>ok(b)&&res.every(x=>x.test(b._n[i])));
   else for(const b of books){if(!ok(b))continue;b._n??=b.p.map(norm);b._n.forEach((s,i)=>{if(res.every(x=>x.test(s)))hits.push([b,i])})}
@@ -921,16 +934,33 @@ function pickTheme(t){
   const n=a.filter(h=>cur?.b!==b.id||h[1]<cur.i||h[1]>cur.j),i=(n.length?n:a)[Math.floor(Math.random()*(n.length||a.length))][1];
   return build(b,i,Math.random,b._n[i].search(rx(words(t,tongue(b)))));
 }
-let editing=null;
+let editing=null,thEdit=false;
+const thGone=()=>Object.keys(THEMES).filter(t=>cfg.themes?.[t]==='');
+/* appui long (ou clic droit) sur un thème : le modifier */
+{let timer,held=false,x0,y0;const box=$('themes'),stop=()=>clearTimeout(timer);
+box.addEventListener('pointerdown',e=>{stop();const t=e.target._t;if(!t||e.button)return;x0=e.clientX;y0=e.clientY;timer=setTimeout(()=>{held=true;edit(t)},500)});
+box.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)stop()});
+for(const n of['pointerup','pointercancel','pointerleave'])box.addEventListener(n,stop);
+/* le doigt se relève sur le formulaire qui vient de s'ouvrir : ce toucher-là ne doit rien activer */
+document.addEventListener('pointerdown',()=>{held=false},true);
+document.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault()}},true);
+box.addEventListener('contextmenu',e=>{const t=e.target._t;if(!t)return;e.preventDefault();stop();if(!held&&$('ted').hidden){held=e.pointerType==='touch';edit(t)}})}
 function edit(t){
   editing=t;$('ted').hidden=false;$('tn').value=t?themeName(t):'';$('tw').value=t?themes()[t]:'';
   const base=t&&THEMES[t];$('thdel').hidden=!t;$('thdel').textContent=base&&cfg.themes?.[t]?tr("Mots d'origine"):tr('Supprimer');
   search();$('ted').scrollIntoView({block:'nearest'});if(!t)$('tn').focus();
 }
+/* back : revenir aux mots d'origine au lieu de supprimer */
+async function dropTheme(t,back){
+  if(!await ask(back?tr("Revenir aux mots d'origine ?"):tr('Supprimer ce thème ?'),tr(back?'« {0} » : tes changements seront perdus.':'« {0} » disparaîtra de la liste.',themeName(t)),back?tr('Revenir'):tr('Supprimer')))return;
+  const o={...cfg.themes},old=cfg.themes,was=theme,wasMode=mode;if(back||!THEMES[t])delete o[t];else o[t]='';
+  setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();
+  undo(back?tr("Mots d'origine rétablis."):tr('Thème supprimé.'),()=>{setThemes(old);theme=was;mode=wasMode;search()});
+}
 const setThemes=o=>{cfg.themes=o;put('cfg',cfg);remind()};
 $('ted').onsubmit=e=>{e.preventDefault();let n=$('tn').value.trim();const w=$('tw').value.trim();if(editing&&n===themeName(editing))n=editing;if(!n){$('tn').focus();return}if(!w){$('tw').focus();return}
   const o={...cfg.themes};if(editing&&editing!==n){if(THEMES[editing])o[editing]='';else delete o[editing]}
-  if(THEMES[n]===w)delete o[n];else o[n]=w;if(mode===editing&&editing)mode=n;setThemes(o);theme=n;$('ted').hidden=true;document.activeElement?.blur();search()};
+  if(THEMES[n]===w)delete o[n];else o[n]=w;if(mode===editing&&editing)mode=n;setThemes(o);theme=thEdit?null:n;$('ted').hidden=true;document.activeElement?.blur();search()};
 
 /* Surlignage : {b, i, s, j, e} = du caractère s du paragraphe i au caractère e du paragraphe j. */
 const before=(i,s,j,e)=>i<j||i===j&&s<e;
@@ -1095,7 +1125,7 @@ function ask(title,detail,yes){
 }
 const VIEWS=['extrait','recherche','favoris','livres'];
 let here=null;const pos={};
-function view(v){if(here)pos[here]=scrollY;const same=here===v;here=v;bar();for(const x of VIEWS){$('v-'+x).hidden=x!==v;document.querySelector('[data-v='+x+']').toggleAttribute('aria-current',x===v);if(x===v)document.querySelector('[data-v='+x+']').setAttribute('aria-current','page')}if(v==='recherche'&&(!hits.length||$('q').value!==lastq))search();scrollTo(0,same?0:pos[v]||0)}
+function view(v){if(v!=='recherche'&&thEdit){thEdit=false;$('ted').hidden=true;search()}if(here)pos[here]=scrollY;const same=here===v;here=v;bar();for(const x of VIEWS){$('v-'+x).hidden=x!==v;document.querySelector('[data-v='+x+']').toggleAttribute('aria-current',x===v);if(x===v)document.querySelector('[data-v='+x+']').setAttribute('aria-current','page')}if(v==='recherche'&&(!hits.length||$('q').value!==lastq))search();scrollTo(0,same?0:pos[v]||0)}
 const route=()=>view(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'extrait');
 /* ---------- rappel de sauvegarde ----------
    cfg.bk garde les identifiants présents dans la dernière sauvegarde ; on compare avec l'état actuel,
@@ -1155,7 +1185,8 @@ const acts={
   thrand(){const x=pickTheme(theme);if(!x){$('count').textContent=tr('Aucun extrait assez long pour ce thème.');return}mode=theme;if(cur)past.push(cur);cur=x;render();pos.extrait=0;location.hash='extrait'},
   thedit(){if($('ted').hidden)edit(theme);else{$('ted').hidden=true;search()}},
   thcancel(){$('ted').hidden=true;search()},
-  async thdel(){const o={...cfg.themes},old=cfg.themes,t=editing,back=THEMES[t]&&o[t];if(!await ask(back?tr("Revenir aux mots d'origine ?"):tr('Supprimer ce thème ?'),tr(back?'« {0} » : tes changements seront perdus.':'« {0} » disparaîtra de la liste.',themeName(t)),back?tr('Revenir'):tr('Supprimer')))return;if(back||!THEMES[t])delete o[t];else o[t]='';setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();undo(back?tr("Mots d'origine rétablis."):tr('Thème supprimé.'),()=>{setThemes(old);theme=t;search()})},
+  thdel(){const t=editing;return dropTheme(t,!!(THEMES[t]&&cfg.themes?.[t]))},
+  thmode(){thEdit=!thEdit;search();if(!thEdit)scrollTo(0,0)},
   leave(){mode=null;const x=pick();if(x){if(cur)past.push(cur);cur=x}render()},
   'fs-'(){cfg.fs=Math.max(13,cfg.fs-1);put('cfg',cfg);render()},'fs+'(){cfg.fs=Math.min(28,cfg.fs+1);put('cfg',cfg);render()}
 };
