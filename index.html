@@ -83,6 +83,8 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #card>.row button{font-size:14px;padding:0 10.5px}
 #card>.row button:not(.go){background:none}
 #card>.row button.txt{color:var(--soft);font-weight:400;padding:0 8px}
+#remind{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px;margin-top:4px;color:var(--soft);font-size:14px;text-align:center}
+#remind button{font-size:14px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
 #ask::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
@@ -111,6 +113,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
     <p class="ref" id="ref"></p></article>
     <div class="row"><button class="go" data-a="next">Un autre</button><button data-a="fav" id="favb">Garder</button><button data-a="around">Lire autour</button><button data-a="copy">Copier</button></div>
     <div class="row" style="margin-top:4px"><button class="txt" data-a="back" id="backb">Précédent</button><button class="txt" data-a="today" id="todayb">Extrait du jour</button><button class="txt" data-a="skip">Écarter ce chapitre</button></div>
+    <p id="remind" hidden><span id="remindt"></span><button class="txt" data-a="backup">Sauvegarder</button><button class="txt" data-a="later" style="color:var(--soft);font-weight:400">Plus tard</button></p>
   </div>
   <svg id="lotus" viewBox="0 34 560 267" aria-hidden="true"></svg>
 </section>
@@ -138,6 +141,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <ul class="list" id="books"></ul>
   <p class="row" id="allrow"><button data-a="saveall">Sauvegarde complète</button></p>
   <p class="note" style="margin-top:12px">EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.</p>
+  <p class="note" id="last" style="margin-top:12px" hidden></p>
   <p class="note" id="state" style="margin-top:12px"></p>
   <p style="margin:20px 0 8px" id="lookl">Couleurs</p>
   <div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
@@ -269,6 +273,7 @@ async function load(files){
         const hh=(Array.isArray(j.hls)?j.hls:[]).filter(x=>x&&typeof x.text==='string'&&[x.i,x.s,x.j,x.e].every(Number.isInteger)&&!hls.some(y=>touch(y,x))).map(x=>({b:String(x.b),i:x.i,s:x.s,j:x.j,e:x.e,text:x.text,ref:String(x.ref||'')}));
         hls.push(...hh);await put('hls',hls);
         if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[])if(sound(b)&&!books.some(x=>x.id===b.id)){await saveBook(b);books.push(prep(b));nb++}
+        if(ready){remind();const k=cfg.bk,add2=(a,l)=>[...new Set([...a,...l])],cl=nowSaved();k.f=add2(k.f,add.map(x=>x.k));k.h=add2(k.h,hh.map(hid));k.bo=add2(k.bo,(j.books||[]).filter(sound).map(b=>b.id));if(j.themes&&!add2([],Object.keys(cfg.themes||{})).some(t=>j.themes[t]!==cfg.themes[t]))k.th=cl.th;if(!pending().n&&!pending().books)k.since=0;put('cfg',cfg)}
         if(nb)log.push(nb+' livre(s) rétabli(s).');log.push(add.length+' favori(s) et '+hh.length+' surlignage(s) ajouté(s).');continue;
       }
       if(/\.(pdf|doc)$/i.test(f.name))throw Error('format non pris en charge, choisis un EPUB ou un DOCX');
@@ -411,7 +416,7 @@ function edit(t){
   const base=t&&THEMES[t];$('thdel').hidden=!t;$('thdel').textContent=base&&cfg.themes?.[t]?'Mots d\'origine':'Supprimer';
   search();$('ted').scrollIntoView({block:'nearest'});if(!t)$('tn').focus();
 }
-const setThemes=o=>{cfg.themes=o;put('cfg',cfg)};
+const setThemes=o=>{cfg.themes=o;put('cfg',cfg);remind()};
 $('ted').onsubmit=e=>{e.preventDefault();const n=$('tn').value.trim(),w=$('tw').value.trim();if(!n){$('tn').focus();return}if(!w){$('tw').focus();return}
   const o={...cfg.themes};if(editing&&editing!==n){if(THEMES[editing])o[editing]='';else delete o[editing]}
   if(THEMES[n]===w)delete o[n];else o[n]=w;if(mode===editing&&editing)mode=n;setThemes(o);theme=n;$('ted').hidden=true;document.activeElement?.blur();search()};
@@ -546,6 +551,7 @@ function preview(x){ // un favori surligné montre d'abord ce qui l'est
   const o=el('span');o.append(el('span','vs',t.slice(0,n)),t.slice(n));return o;
 }
 function renderFavs(){
+  remind();
   const all=ftab==='f'?favs:hls,list=items();
   $('tabf').textContent='Passages ('+favs.length+')';$('tabh').textContent='Surlignages ('+hls.length+')';$('tabf').setAttribute('aria-pressed',ftab==='f');$('tabh').setAttribute('aria-pressed',ftab==='h');
   $('favfind').hidden=all.length<2;$('favtools').hidden=!favs.length&&!hls.length;
@@ -574,10 +580,34 @@ const VIEWS=['extrait','recherche','favoris','livres'];
 let here=null;const pos={};
 function view(v){if(here)pos[here]=scrollY;const same=here===v;here=v;bar();for(const x of VIEWS){$('v-'+x).hidden=x!==v;document.querySelector('[data-v='+x+']').toggleAttribute('aria-current',x===v);if(x===v)document.querySelector('[data-v='+x+']').setAttribute('aria-current','page')}if(v==='recherche'&&(!hits.length||$('q').value!==lastq))search();scrollTo(0,same?0:pos[v]||0)}
 const route=()=>view(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'extrait');
+/* ---------- rappel de sauvegarde ----------
+   cfg.bk garde les identifiants présents dans la dernière sauvegarde ; on compare avec l'état actuel,
+   donc un ajout aussitôt annulé ne compte pas. */
+const DAY=864e5,hid=h=>[h.b,h.i,h.s,h.j,h.e].join(':'),themeKey=()=>JSON.stringify(Object.entries(cfg.themes||{}).sort());
+const nowSaved=()=>({f:favs.map(x=>x.k),h:hls.map(hid),th:themeKey(),bo:books.map(b=>b.id)});
+const diff=(a,b)=>{const A=new Set(a),B=new Set(b);return[...A].filter(x=>!B.has(x)).length+[...B].filter(x=>!A.has(x)).length};
+function pending(){const k=cfg.bk,c=nowSaved();return{n:diff(k.f,c.f)+diff(k.h,c.h)+(k.th!==c.th),books:c.bo.filter(x=>!k.bo.includes(x)).length}}
+function remind(){
+  if(!ready)return;
+  if(!cfg.bk){cfg.bk={...nowSaved(),t:0};put('cfg',cfg)} // première fois : l'état actuel sert de point de départ
+  const k=cfg.bk,p=pending(),any=p.n||p.books,now=Date.now();
+  if(any&&!k.since){k.since=now;put('cfg',cfg)}else if(!any&&k.since){k.since=0;put('cfg',cfg)}
+  const age=any?now-k.since:0,show=any&&now>(k.snooze||0)&&(p.n>=10||p.books&&age>DAY||age>14*DAY);
+  $('remind').hidden=!show;
+  $('remindt').textContent=[p.books&&(p.books>1?p.books+' livres':'1 livre'),p.n&&(p.n>1?p.n+' changements':'1 changement')].filter(Boolean).join(' et ')+(p.n+p.books>1?' non sauvegardés':' non sauvegardé');
+  $('last').hidden=!k.t;if(k.t)$('last').textContent='Dernière sauvegarde : '+new Date(k.t).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})+(any?', avec des changements depuis.':'. Tout est à jour.');
+}
+function backedUp(full){const c=nowSaved();cfg.bk={...c,bo:full?c.bo:cfg.bk.bo,t:Date.now()};put('cfg',cfg);remind()}
+const stamp=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+async function backup(full){
+  const o={app:'florilege',favs,hls,themes:cfg.themes};if(full)o.books=books.map(bare);
+  if(await exportFile('florilege-'+(full?'complet':'favoris')+'-'+stamp()+'.json',o))backedUp(full);
+}
+/* rend vrai si le fichier a été remis à l'appareil, faux si la personne a annulé */
 async function exportFile(name,o){
   const f=new File([JSON.stringify(o)],name,{type:'application/json'});
-  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}
+  const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return true;
 }
 const acts={
   pick:()=>$('file').click(),
@@ -590,8 +620,10 @@ const acts={
   async skip(){const b=bookOf(cur),c=chapName(b,cur.i);if(!c){say("Ce livre n'a pas de chapitres repérés à cet endroit.");return}if(!await ask('Écarter ce chapitre ?','« '+cut(c,90)+' » ne sera plus proposé dans les extraits. Tu pourras le rétablir dans Livres.','Écarter'))return;b.off.push(c);saveBook(b);const old=cur;cur=mode?pickTheme(mode):pick();render();undo('« '+cut(c,80)+' » ne sera plus proposé.',()=>{b.off=b.off.filter(x=>x!==c);saveBook(b);cur=old})},
   copyall:b=>copy(items().map(quote).join('\n\n'),b),
   tabf(){ftab='f';opened=null;renderFavs()},tabh(){ftab='h';opened=null;renderFavs()},
-  save:()=>exportFile('florilege-favoris.json',{app:'florilege',favs,hls,themes:cfg.themes}),
-  saveall:()=>exportFile('florilege-complet.json',{app:'florilege',favs,hls,themes:cfg.themes,books:books.map(bare)}),
+  save:()=>backup(false),
+  saveall:()=>backup(true),
+  backup:()=>backup(pending().books>0),
+  later(){cfg.bk.snooze=Date.now()+5*DAY;put('cfg',cfg);remind();say('')},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
   morehits:more,close,
   thoff(){theme=null;$('ted').hidden=true;search()},
