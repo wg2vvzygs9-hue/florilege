@@ -297,14 +297,14 @@ function starts(b){
   b._o=b.off.length;return b._c=a;
 }
 /* passe à un autre livre que celui affiché, s'il y en a un */
-const other=(a,r)=>{const o=a.filter(b=>b.id!==cur?.b),l=o.length?o:a;return l[Math.floor(r()*l.length)]};
-function pick(r=Math.random){
+const other=(a,r,not=cur?.b)=>{const o=a.filter(b=>b.id!==not),l=o.length?o:a;return l[Math.floor(r()*l.length)]};
+function pick(r=Math.random,not=cur?.b){
   const src=books.filter(b=>b.on&&starts(b).length);if(!src.length)return null;
-  const b=other(src,r),c=starts(b);return build(b,c[Math.floor(r()*c.length)],r);
+  const b=other(src,r,not),c=starts(b);return build(b,c[Math.floor(r()*c.length)],r);
 }
 const ymd=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 async function today(){
-  if(!daily||daily.d!==ymd()||!books.some(b=>b.id===daily.x.b)){const r=rng(ymd()*7+books.length);r();const x=pick(r);if(!x){cur=null;return}daily={d:ymd(),x};await put('daily',daily)}
+  if(!daily||daily.d!==ymd()||!books.some(b=>b.id===daily.x.b)){const r=rng(ymd()*7+books.length);r();const x=pick(r,daily?.x.b);if(!x){cur=null;return}daily={d:ymd(),x};await put('daily',daily)}
   cur=daily.x;
 }
 
