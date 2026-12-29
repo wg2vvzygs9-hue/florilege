@@ -74,6 +74,13 @@ nav button[aria-current=page]{background:var(--act);color:var(--onact)}
 main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 #v-extrait:not([hidden]){flex:1;display:flex;flex-direction:column}
 #lotus{display:block;width:100%;max-width:400px;margin:auto auto -1px;padding-top:28px;flex:none}
+#page{background:var(--sheet);border-radius:18px;padding:24px 20px 16px;margin:0 -6px 16px;box-shadow:0 1px 2px #5a3f1a1f,0 8px 26px #5a3f1a26}
+#page .ref{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.45}
+#card .day{font-size:14px;margin-bottom:10px}
+#card>.row{gap:6px;justify-content:center}
+#card>.row button{font-size:14px;padding:0 10.5px}
+#card>.row button:not(.go){background:none}
+#card>.row button.txt{color:var(--soft);font-weight:400;padding:0 8px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
 #ask::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
@@ -98,10 +105,10 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   </div>
   <div id="card" hidden>
     <p class="day row" style="gap:0 8px"><span id="day"></span><button class="txt" data-a="leave" id="leaveb" hidden>Quitter le thème</button></p>
-    <div class="read" id="text" lang=""></div>
-    <p class="ref" id="ref"></p>
+    <article id="page"><div class="read" id="text" lang=""></div>
+    <p class="ref" id="ref"></p></article>
     <div class="row"><button class="go" data-a="next">Un autre</button><button data-a="fav" id="favb">Garder</button><button data-a="around">Lire autour</button><button data-a="copy">Copier</button></div>
-    <div class="row" style="margin-top:8px"><button class="txt" data-a="back" id="backb">Précédent</button><button class="txt" data-a="today" id="todayb">Extrait du jour</button><button class="txt" data-a="skip">Écarter ce chapitre</button></div>
+    <div class="row" style="margin-top:4px"><button class="txt" data-a="back" id="backb">Précédent</button><button class="txt" data-a="today" id="todayb">Extrait du jour</button><button class="txt" data-a="skip">Écarter ce chapitre</button></div>
   </div>
   <svg id="lotus" viewBox="0 34 560 267" aria-hidden="true"></svg>
 </section>
