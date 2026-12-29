@@ -37,7 +37,7 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 .read p+p{margin-top:.8em}
 .ref{color:var(--soft);font-size:14px;margin:18px 0}
 .ref b{color:var(--ink);font-weight:500}
-.day{color:var(--soft);min-height:30px;padding:0 40px;margin-bottom:8px}
+.day{color:var(--soft);min-height:30px;margin-bottom:8px}
 .list{list-style:none;margin:16px 0 0;padding:0}
 .list li{background:var(--sheet);border-radius:14px;padding:16px;margin-bottom:12px}
 .list .read{font-size:calc(var(--fs,16px) - 1px);line-height:1.6}
@@ -46,7 +46,6 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px var(--heart);text-underline-offset:3px}
 .hl{background:var(--hl);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .vs{font:400 .72em/1 Figtree,system-ui,sans-serif;color:var(--soft);letter-spacing:.01em}
-#looks+.note{margin-bottom:16px}
 .ab::before{content:attr(data-ab)}.ab>i{display:none}
 .gap{user-select:none;-webkit-user-select:none}
 .tabs{display:flex;gap:4px;background:var(--sheet);border-radius:14px;padding:4px;margin-bottom:12px}
@@ -72,7 +71,9 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px
 .note{color:var(--soft);font-size:15px}
 #msg{background:var(--sheet);border-radius:12px;padding:12px 16px;margin-bottom:16px;white-space:pre-line}
 nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bar);display:flex;justify-content:center;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
-nav button{flex:1;max-width:170px;border:0;background:none;border-radius:12px;padding:0 4px;min-height:48px;font-size:15px;color:var(--leafink)}
+nav button{flex:1 1 auto;max-width:170px;border:0;background:none;border-radius:12px;padding:0 4px;min-height:48px;font-size:15px;color:var(--leafink)}
+nav .ico{flex:0 0 44px;display:grid;place-items:center;padding:0}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:430px){nav button{font-size:14px;padding:0 3px}nav .ico{flex-basis:40px}}
 nav button[aria-current=page]{background:var(--act);color:var(--onact)}
 main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 #v-extrait:not([hidden]){flex:1;display:flex;flex-direction:column}
@@ -87,15 +88,11 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #remind{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px;margin-top:4px;color:var(--soft);font-size:14px;text-align:center}
 #remind button{font-size:14px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
-main{position:relative}
-#helpb{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;padding:0;background:none;border:0}
-#helpb span{display:grid;place-items:center;width:30px;height:30px;margin:auto;border:1px solid var(--line);border-radius:50%;background:var(--sheet);font-weight:600}
-#msg{padding-right:48px}main h1{padding-right:40px}
-#help{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
-#help h2{margin-bottom:8px}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
+#help,#prefs{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
+#help h2,#prefs h2{margin-bottom:8px}#prefs h3{font:inherit;margin:14px 0 8px}#prefs .read{margin:12px 0 18px}#prefs .tabs{background:var(--bg)}#prefs [data-a^=fs]{background:var(--sheet);color:var(--key);font-weight:600}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
 #help summary{padding:11px 0;font-weight:600;color:var(--key);cursor:pointer}
-#help ol{margin:0 0 14px;padding-left:22px;font-size:15px}#help li{margin-bottom:6px}#help .note{margin-bottom:12px}#help .row{justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--sheet)}
-#ask::backdrop,#help::backdrop{background:#2a1e1a80}
+#help ol{margin:0 0 14px;padding-left:22px;font-size:15px}#help li{margin-bottom:6px}#help .note{margin-bottom:12px}.foot{justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--sheet)}
+#ask::backdrop,#help::backdrop,#prefs::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
 #ask .row{justify-content:flex-end}
 #reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
@@ -108,7 +105,6 @@ main{position:relative}
 .name{font-weight:600;margin-bottom:8px}
 </style></head><body>
 <main>
-<button id="helpb" data-a="help" aria-label="Aide et installation"><span aria-hidden="true">?</span></button>
 <p id="msg" role="status" hidden></p>
 <section id="v-extrait">
   <div id="empty" hidden>
@@ -153,16 +149,10 @@ main{position:relative}
   <p class="note" style="margin-top:12px">EPUB sans verrou ou DOCX. La sauvegarde complète réunit livres, favoris, surlignages et thèmes dans un seul fichier : importe-le ici pour tout retrouver. Garde-la pour toi, elle contient le texte des livres.</p>
   <p class="note" id="last" style="margin-top:12px" hidden></p>
   <p class="note" id="state" style="margin-top:12px"></p>
-  <p style="margin:20px 0 8px" id="lookl">Couleurs</p>
-  <div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
-  <p class="note">Auto suit le mode sombre de l'appareil.</p>
-  <p style="margin:0 0 8px" id="langl">Langue de l'app</p>
-  <div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="en" lang="en">English</button><button data-a="lang" value="it" lang="it">Italiano</button></div>
-  <p class="row" style="margin-top:10px"><span>Taille du texte</span><button data-a="fs-" aria-label="Réduire le texte">A−</button><button data-a="fs+" aria-label="Agrandir le texte">A+</button></p>
 </section>
 <input id="file" type="file" multiple hidden>
 </main>
-<nav aria-label="Sections"><button data-v="extrait">Extrait</button><button data-v="recherche">Chercher</button><button data-v="favoris">Favoris</button><button data-v="livres">Livres</button></nav>
+<nav aria-label="Sections"><button data-v="extrait">Extrait</button><button data-v="recherche">Chercher</button><button data-v="favoris">Favoris</button><button data-v="livres">Livres</button><button class="ico" data-a="prefs" id="prefsb" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.0 5.3L10.4 2.5L13.6 2.5L14.0 5.3L15.3 5.8L17.5 4.2L19.8 6.5L18.2 8.7L18.7 10.0L21.5 10.4L21.5 13.6L18.7 14.0L18.2 15.3L19.8 17.5L17.5 19.8L15.3 18.2L14.0 18.7L13.6 21.5L10.4 21.5L10.0 18.7L8.7 18.2L6.5 19.8L4.2 17.5L5.8 15.3L5.3 14.0L2.5 13.6L2.5 10.4L5.3 10.0L5.8 8.7L4.2 6.5L6.5 4.2L8.7 5.8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ico" data-a="help" id="helpb" aria-label="Aide et installation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9.6a2.75 2.75 0 1 1 4.2 2.3c-.9.6-1.5 1.1-1.5 2.1M12 17v.01"/></svg></button></nav>
 <div id="bar" hidden><button id="barb"></button></div><div id="toast" role="status" hidden></div>
 <dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd"></p><div class="row"><button id="askno">Annuler</button><button class="go" id="askyes"></button></div></dialog>
 <dialog id="help" aria-labelledby="helpt"><h2 id="helpt">Installer Florilège</h2>
@@ -172,7 +162,17 @@ main{position:relative}
 <details name="os" data-os="mac"><summary>Mac</summary><ol><li>Dans Safari (macOS Sonoma ou plus récent) : menu Fichier, puis « Ajouter au Dock ».</li><li>Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».</li><li>Ouvre Florilège depuis sa nouvelle icône et importe tes livres là, pas dans le navigateur.</li></ol></details>
 <details name="os" data-os="pc"><summary>PC Windows</summary><ol><li>Ouvre cette page dans Edge ou Chrome.</li><li>Clique sur l'icône d'installation, à droite dans la barre d'adresse.</li><li>Si elle n'y est pas, dans Edge : menu « … », « Autres outils », « Apps », puis « Installer ce site en tant qu'application ».</li><li>Dans Chrome : menu ⋮, « Caster, enregistrer et partager », puis « Installer la page en tant qu'appli ».</li><li>Ouvre Florilège depuis sa nouvelle icône et importe tes livres.</li></ol></details>
 <p class="note">Le nom des menus peut varier un peu selon la version. Chacun importe ses propres livres : ils restent sur son appareil.</p>
-<div class="row"><button data-a="share">Partager l'app</button><button class="go" data-a="helpx">Fermer</button></div></dialog>
+<div class="row foot"><button data-a="share">Partager l'app</button><button class="go" data-a="shut">Fermer</button></div></dialog>
+<dialog id="prefs" aria-labelledby="prefst"><h2 id="prefst">Réglages</h2>
+<h3 id="sizel">Taille du texte</h3>
+<div class="tabs" role="group" aria-labelledby="sizel"><button data-a="fs-" aria-label="Réduire le texte">A−</button><button data-a="fs+" aria-label="Agrandir le texte">A+</button></div>
+<p class="read">Les extraits s'affichent à cette taille.</p>
+<h3 id="lookl">Couleurs</h3>
+<div class="tabs" role="group" aria-labelledby="lookl" id="looks"><button data-a="look" value="auto">Auto</button><button data-a="look" value="clair">Clair</button><button data-a="look" value="nuit">Nuit</button></div>
+<p class="note">Auto suit le mode sombre de l'appareil.</p>
+<h3 id="langl">Langue de l'app</h3>
+<div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="en" lang="en">English</button><button data-a="lang" value="it" lang="it">Italiano</button></div>
+<div class="row foot"><button class="go" data-a="shut">Fermer</button></div></dialog>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Lecture" hidden><header><button data-a="close">Fermer</button><select id="toc" aria-label="Chapitre"></select></header><div id="rbody" class="read"></div></div>
 <script>
 {
@@ -182,6 +182,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien. {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Réglages":"Settings","Les extraits s'affichent à cette taille.":"Passages are shown at this size.",
 "Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Install the app first, then open it from its icon to import your books: it has its own storage.",
 "Aide et installation":"Help and installation",
 "Installer l'app":"Install the app",
@@ -235,6 +236,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Réglages":"Impostazioni","Les extraits s'affichent à cette taille.":"I brani appaiono in questa dimensione.",
 "Installe d'abord l'app, puis ouvre-la depuis son icône pour importer tes livres : elle a son propre stockage.":"Installa prima l'app, poi aprila dalla sua icona per importare i tuoi libri: ha una memoria propria.",
 "Aide et installation":"Aiuto e installazione",
 "Installer l'app":"Installa l'app",
@@ -931,7 +933,8 @@ const acts={
   help(){
     const u=navigator.userAgent,os=/iPhone|iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':'pc';
     for(const d of document.querySelectorAll('#help details'))d.open=d.dataset.os===os;$('help').showModal();$('help').scrollTop=0},
-  helpx(){$('help').close()},
+  prefs(){$('prefs').showModal();$('prefs').scrollTop=0},
+  shut(b){b.closest('dialog').close()},
   async share(b){const url=location.origin+location.pathname;if(navigator.share)try{await navigator.share({title:'Florilège',url});return}catch(e){if(e.name==='AbortError')return}copy(url,b)},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
   morehits:more,close,
@@ -977,7 +980,7 @@ $('lotus').innerHTML=o;
 }
 
 $('instb').hidden=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-$('help').onclick=e=>{if(e.target===$('help'))$('help').close()};
+for(const d of[$('help'),$('prefs')])d.onclick=e=>{if(e.target===d)d.close()};
 $('inst').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
 (async()=>{
   for(let n=0;!ready&&n<4;n++)try{
