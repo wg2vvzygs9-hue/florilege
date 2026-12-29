@@ -38,7 +38,8 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 .ref{color:var(--soft);font-size:14px;margin:18px 0}
 .ref b{color:var(--ink);font-weight:500}
 .day{color:var(--soft);min-height:30px;margin-bottom:8px}
-.ck{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--key)}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck input{flex:none;width:22px;height:22px;min-height:0;padding:0;margin:0;appearance:none;-webkit-appearance:none;border:1.5px solid var(--soft);border-radius:6px;background:transparent;display:grid;place-items:center}.ck input:checked{background:var(--act);border-color:var(--act)}.ck input:checked::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--onact);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#cet:focus{outline:none}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags button{color:var(--ink);padding:0 14px}.tags button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
 #cpick .note{margin-bottom:8px}#cpnew{margin:14px 0}#cew{margin-top:8px;color:var(--heart)}#cedit .foot,#cpick .foot{margin-top:14px}#cedel{margin-right:auto}
 .box .list{margin:0;background:none;border-top:1px solid var(--line);border-radius:0}.box .tight .hit{padding:11px 0}.box .list li{background:none}
@@ -196,7 +197,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <h3 id="langl">Langue de l'app</h3>
 <div class="tabs" role="group" aria-labelledby="langl" id="langs"><button data-a="lang" value="auto">Auto</button><button data-a="lang" value="fr" lang="fr">Français</button><button data-a="lang" value="de" lang="de">Deutsch</button><button data-a="lang" value="it" lang="it">Italiano</button><button data-a="lang" value="en" lang="en">English</button></div>
 <div class="row foot"><button class="go" data-a="shut">Fermer</button></div></dialog>
-<dialog id="cedit" aria-labelledby="cet"><form id="cef"><h2 id="cet"></h2>
+<dialog id="cedit" aria-labelledby="cet"><form id="cef"><h2 id="cet" tabindex="-1" autofocus></h2>
 <input id="cen" aria-label="Nom de la collection" placeholder="Nom de la collection" maxlength="60" autocomplete="off"><p class="note" id="cew" role="alert" hidden>Ce nom est déjà pris.</p>
 <h3 id="ceb">Livres</h3><div role="group" aria-labelledby="ceb" id="cebs"></div>
 <h3 id="cel">Thèmes</h3><p class="note">Un thème sans collection reste visible partout.</p><div class="tags" role="group" aria-labelledby="cel" id="cets"></div>
@@ -881,8 +882,17 @@ function editCol(c){ // c : null pour une nouvelle collection
   $('cedel').onclick=async()=>{if(!await ask(tr('Supprimer cette collection ?'),tr('« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.',c.n),tr('Supprimer')))return;
     const old=cloneCols(),src=cfg.src;setCols(cloneCols().filter(x=>x.id!==c.id));cfg.src=(src||[]).filter(i=>i!==c.id);put('cfg',cfg);d.close();await refresh();
     undo(tr('Collection supprimée.'),()=>{setCols(old);cfg.src=src;put('cfg',cfg);refresh()})};
-  d.showModal();d.scrollTop=0;if(!c)$('cen').focus();
+  d.showModal();d.scrollTop=0; // le clavier ne s'ouvre qu'au toucher du champ
 }
+/* clavier ouvert : la fenêtre se cale dans la partie visible de l'écran, sinon iOS la fait glisser hors de vue */
+function fit(e){
+  const v=visualViewport,kb=v.scale<1.05&&document.documentElement.clientHeight-v.height>120;
+  for(const d of[$('cedit'),$('cpick')]){
+    const on=kb&&d.open;Object.assign(d.style,on?{top:v.offsetTop+8+'px',bottom:'auto',marginTop:0,maxHeight:v.height-16+'px'}:{top:'',bottom:'',marginTop:'',maxHeight:''});
+    const f=document.activeElement;if(on&&e.type==='resize'&&d.contains(f)&&f.matches('input:not([type=checkbox])'))d.scrollTop+=f.getBoundingClientRect().top-d.getBoundingClientRect().top-70;
+  }
+}
+if(self.visualViewport)for(const n of['resize','scroll'])visualViewport.addEventListener(n,fit);
 /* après un changement de collections : l'extrait affiché doit venir d'un livre encore choisi */
 async function refresh(){if(books.length&&(!cur||!mode&&!pool().some(b=>b.id===cur.b)))await today();render();search()}
 
