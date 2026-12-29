@@ -39,7 +39,7 @@ input,select{width:100%;height:48px;font-size:16px;padding:0 14px;border:1px sol
 .ref b{color:var(--ink);font-weight:500}
 .day{color:var(--soft);min-height:30px;margin-bottom:8px}
 .ck{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck input{flex:none;width:22px;height:22px;min-height:0;padding:0;margin:0;appearance:none;-webkit-appearance:none;border:1.5px solid var(--soft);border-radius:6px;background:transparent;display:grid;place-items:center}.ck input:checked{background:var(--act);border-color:var(--act)}.ck input:checked::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--onact);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-#cet:focus{outline:none}
+#cet:focus,#tdt:focus{outline:none}#tdlg #ted{background:none;padding:0;margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags button{color:var(--ink);padding:0 14px}.tags button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
 #cpick .note{margin-bottom:8px}#cpnew{margin:14px 0}#cew{margin-top:8px;color:var(--heart)}#cedit .foot,#cpick .foot{margin-top:14px}#cedel{margin-right:auto}
 .box .list{margin:0;background:none;border-top:1px solid var(--line);border-radius:0}.box .tight .hit{padding:11px 0}.box .list li{background:none}
@@ -59,6 +59,7 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 2px
 .tabs{display:flex;gap:4px;background:var(--sheet);border-radius:14px;padding:4px;margin-bottom:12px}
 .tabs button{flex:1;border:0;background:none;border-radius:10px;padding:0 6px;color:var(--soft)}
 .tabs button[aria-pressed=true]{background:var(--act);color:var(--onact)}
+button,.ck{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #thbar button{margin-left:-8px}
 #themes .chip{display:flex;max-width:100%;border:1px solid var(--key);border-radius:22px;background:var(--sheet);overflow:hidden}#themes .chip button{border:0;border-radius:0;background:none}#themes .chip button+button{flex:none;width:44px;padding:0;border-left:1px solid var(--line);color:var(--soft)}
@@ -99,11 +100,11 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #remind{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px;margin-top:4px;color:var(--soft);font-size:14px;text-align:center}
 #remind button{font-size:14px}
 #ask{width:min(340px,calc(100% - 40px));border:0;border-radius:20px;padding:22px 20px 18px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005}
-#help,#prefs,#cedit,#cpick{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
-#help h2,#prefs h2,#cedit h2,#cpick h2{margin-bottom:8px}#prefs h3,#cedit h3{font:inherit;margin:14px 0 8px}#prefs .read{margin:12px 0 18px}#prefs .tabs{background:var(--bg)}#langs{display:grid;grid-template-columns:repeat(6,1fr)}#langs button{grid-column:span 2}#langs button:nth-child(n+4){grid-column:span 3}#prefs [data-a^=fs]{background:var(--sheet);color:var(--key);font-weight:600}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
+#help,#prefs,#cedit,#cpick,#tdlg{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:20px;padding:20px;background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px #0005;overflow-y:auto;overscroll-behavior:contain}
+#help h2,#prefs h2,#cedit h2,#cpick h2,#tdlg h2{margin-bottom:8px}#prefs h3,#cedit h3{font:inherit;margin:14px 0 8px}#prefs .read{margin:12px 0 18px}#prefs .tabs{background:var(--bg)}#langs{display:grid;grid-template-columns:repeat(6,1fr)}#langs button{grid-column:span 2}#langs button:nth-child(n+4){grid-column:span 3}#prefs [data-a^=fs]{background:var(--sheet);color:var(--key);font-weight:600}#help details{border-top:1px solid var(--line)}#help details:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
 #help summary{padding:11px 0;font-weight:600;color:var(--key);cursor:pointer}
 #help ol{margin:0 0 14px;padding-left:22px;font-size:15px}#help li{margin-bottom:6px}#help .note{margin-bottom:12px}.foot{justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--sheet)}
-#ask::backdrop,#help::backdrop,#prefs::backdrop,#cedit::backdrop,#cpick::backdrop{background:#2a1e1a80}
+#ask::backdrop,#help::backdrop,#prefs::backdrop,#cedit::backdrop,#cpick::backdrop,#tdlg::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
 #ask .row{justify-content:flex-end}
 #reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
@@ -200,8 +201,9 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 <dialog id="cedit" aria-labelledby="cet"><form id="cef"><h2 id="cet" tabindex="-1" autofocus></h2>
 <input id="cen" aria-label="Nom de la collection" placeholder="Nom de la collection" maxlength="60" autocomplete="off"><p class="note" id="cew" role="alert" hidden>Ce nom est déjà pris.</p>
 <h3 id="ceb">Livres</h3><div role="group" aria-labelledby="ceb" id="cebs"></div>
-<h3 id="cel">Thèmes</h3><p class="note">Un thème sans collection reste visible partout.</p><div class="tags" role="group" aria-labelledby="cel" id="cets"></div>
+<h3 id="cel">Thèmes</h3><p class="note">Un thème sans collection reste visible partout. Garde le doigt appuyé sur un thème pour le modifier.</p><div class="tags" role="group" aria-labelledby="cel" id="cets"></div>
 <div class="row foot"><button type="button" class="txt" id="cedel">Supprimer</button><button type="button" data-a="shut">Annuler</button><button class="go">Enregistrer</button></div></form></dialog>
+<dialog id="tdlg" aria-labelledby="tdt"><h2 id="tdt" tabindex="-1" autofocus>Modifier le thème</h2></dialog>
 <dialog id="cpick" aria-labelledby="cpt"><form id="cpf"><h2 id="cpt"></h2><p class="note" id="cpn"></p><div role="group" aria-labelledby="cpt" id="cpl"></div>
 <input id="cpnew" aria-label="Nouvelle collection" placeholder="Nouvelle collection" maxlength="60" autocomplete="off">
 <div class="row foot"><button type="button" data-a="shut">Annuler</button><button class="go">Enregistrer</button></div></form></dialog>
@@ -214,7 +216,8 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
-"Collections":"Collections","Collection":"Collection","Thèmes":"Themes","Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.":"A collection brings together books, themes and passages: for example one per tradition, or one to prepare a talk.","Nouvelle collection":"New collection","Modifier la collection":"Edit collection","Nom de la collection":"Collection name","Ce nom est déjà pris.":"This name is already taken.","Un thème sans collection reste visible partout.":"A theme with no collection stays visible everywhere.","Supprimer cette collection ?":"Delete this collection?","« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.":"“{0}” will disappear, but its books, themes and passages stay.","Collection supprimée.":"Collection deleted.","Toutes les collections":"All collections","1 thème":"1 theme","{0} thèmes":"{0} themes","Vide":"Empty","Collections : {0}":"Collections: {0}","Ajouter à une collection":"Add to a collection","Ce passage est déjà dans {0} grâce à son livre.":"This passage is already in {0} through its book.","Choisis où ranger ce passage.":"Choose where to put this passage.","Passage gardé.":"Passage kept.","D'où viennent les extraits ?":"Where do passages come from?","Si rien n'est coché, ils viennent de tous les livres.":"If nothing is ticked, they come from all books.","Collections ajoutées : {0}.":"Collections added: {0}.",
+"Modifier le thème":"Edit theme",
+"Collections":"Collections","Collection":"Collection","Thèmes":"Themes","Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.":"A collection brings together books, themes and passages: for example one per tradition, or one to prepare a talk.","Nouvelle collection":"New collection","Modifier la collection":"Edit collection","Nom de la collection":"Collection name","Ce nom est déjà pris.":"This name is already taken.","Un thème sans collection reste visible partout. Garde le doigt appuyé sur un thème pour le modifier.":"A theme with no collection stays visible everywhere. Press and hold a theme to edit it.","Supprimer cette collection ?":"Delete this collection?","« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.":"“{0}” will disappear, but its books, themes and passages stay.","Collection supprimée.":"Collection deleted.","Toutes les collections":"All collections","1 thème":"1 theme","{0} thèmes":"{0} themes","Vide":"Empty","Collections : {0}":"Collections: {0}","Ajouter à une collection":"Add to a collection","Ce passage est déjà dans {0} grâce à son livre.":"This passage is already in {0} through its book.","Choisis où ranger ce passage.":"Choose where to put this passage.","Passage gardé.":"Passage kept.","D'où viennent les extraits ?":"Where do passages come from?","Si rien n'est coché, ils viennent de tous les livres.":"If nothing is ticked, they come from all books.","Collections ajoutées : {0}.":"Collections added: {0}.",
 "Modifier les thèmes":"Edit themes","Terminé":"Done","Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.":"Tap a theme to edit it, or ✕ to delete it. Shortcut: in the list, press and hold a theme.","Modifier le thème {0}":"Edit the theme {0}","Supprimer le thème {0}":"Delete the theme {0}","Rétablir les thèmes supprimés ({0})":"Restore deleted themes ({0})","Thèmes rétablis.":"Themes restored.",
 "Formats supportés : EPUB sans DRM, DOCX":"Supported formats: DRM-free EPUB, DOCX","Sauvegarde":"Backup","Restaurer":"Restore","Un seul fichier réunit livres, favoris, surlignages, thèmes et collections. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"A single file holds books, favourites, highlights, themes and collections. Restore it to get everything back, here or on another device. Keep it to yourself: it contains the text of the books.",
 "Réglages":"Settings","Les extraits s'affichent à cette taille.":"Passages are shown at this size.",
@@ -270,7 +273,8 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
-"Collections":"Raccolte","Collection":"Raccolta","Thèmes":"Temi","Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.":"Una raccolta riunisce libri, temi e brani: per esempio una per ogni tradizione, o una per preparare una conferenza.","Nouvelle collection":"Nuova raccolta","Modifier la collection":"Modifica raccolta","Nom de la collection":"Nome della raccolta","Ce nom est déjà pris.":"Questo nome è già in uso.","Un thème sans collection reste visible partout.":"Un tema senza raccolta resta visibile ovunque.","Supprimer cette collection ?":"Eliminare questa raccolta?","« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.":"«{0}» scomparirà, ma i suoi libri, temi e brani restano.","Collection supprimée.":"Raccolta eliminata.","Toutes les collections":"Tutte le raccolte","1 thème":"1 tema","{0} thèmes":"{0} temi","Vide":"Vuota","Collections : {0}":"Raccolte: {0}","Ajouter à une collection":"Aggiungi a una raccolta","Ce passage est déjà dans {0} grâce à son livre.":"Questo brano è già in {0} grazie al suo libro.","Choisis où ranger ce passage.":"Scegli dove mettere questo brano.","Passage gardé.":"Brano conservato.","D'où viennent les extraits ?":"Da dove vengono i brani?","Si rien n'est coché, ils viennent de tous les livres.":"Se nulla è selezionato, vengono da tutti i libri.","Collections ajoutées : {0}.":"Raccolte aggiunte: {0}.",
+"Modifier le thème":"Modifica tema",
+"Collections":"Raccolte","Collection":"Raccolta","Thèmes":"Temi","Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.":"Una raccolta riunisce libri, temi e brani: per esempio una per ogni tradizione, o una per preparare una conferenza.","Nouvelle collection":"Nuova raccolta","Modifier la collection":"Modifica raccolta","Nom de la collection":"Nome della raccolta","Ce nom est déjà pris.":"Questo nome è già in uso.","Un thème sans collection reste visible partout. Garde le doigt appuyé sur un thème pour le modifier.":"Un tema senza raccolta resta visibile ovunque. Tieni premuto un tema per modificarlo.","Supprimer cette collection ?":"Eliminare questa raccolta?","« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.":"«{0}» scomparirà, ma i suoi libri, temi e brani restano.","Collection supprimée.":"Raccolta eliminata.","Toutes les collections":"Tutte le raccolte","1 thème":"1 tema","{0} thèmes":"{0} temi","Vide":"Vuota","Collections : {0}":"Raccolte: {0}","Ajouter à une collection":"Aggiungi a una raccolta","Ce passage est déjà dans {0} grâce à son livre.":"Questo brano è già in {0} grazie al suo libro.","Choisis où ranger ce passage.":"Scegli dove mettere questo brano.","Passage gardé.":"Brano conservato.","D'où viennent les extraits ?":"Da dove vengono i brani?","Si rien n'est coché, ils viennent de tous les livres.":"Se nulla è selezionato, vengono da tutti i libri.","Collections ajoutées : {0}.":"Raccolte aggiunte: {0}.",
 "Modifier les thèmes":"Modifica i temi","Terminé":"Fine","Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.":"Tocca un tema per modificarlo, o ✕ per eliminarlo. Scorciatoia: nell'elenco, tieni premuto un tema.","Modifier le thème {0}":"Modifica il tema {0}","Supprimer le thème {0}":"Elimina il tema {0}","Rétablir les thèmes supprimés ({0})":"Ripristina i temi eliminati ({0})","Thèmes rétablis.":"Temi ripristinati.",
 "Formats supportés : EPUB sans DRM, DOCX":"Formati supportati: EPUB senza DRM, DOCX","Sauvegarde":"Backup","Restaurer":"Ripristina","Un seul fichier réunit livres, favoris, surlignages, thèmes et collections. Restaure-le pour tout retrouver, ici ou sur un autre appareil. Garde-le pour toi : il contient le texte des livres.":"Un solo file riunisce libri, preferiti, evidenziazioni, temi e raccolte. Ripristinalo per ritrovare tutto, qui o su un altro dispositivo. Tienilo per te: contiene il testo dei libri.",
 "Réglages":"Impostazioni","Les extraits s'affichent à cette taille.":"I brani appaiono in questa dimensione.",
@@ -473,7 +477,8 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
-"Collections":"Sammlungen","Collection":"Sammlung","Thèmes":"Themen","Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.":"Eine Sammlung vereint Bücher, Themen und Stellen: zum Beispiel eine pro Tradition oder eine für einen Vortrag.","Nouvelle collection":"Neue Sammlung","Modifier la collection":"Sammlung bearbeiten","Nom de la collection":"Name der Sammlung","Ce nom est déjà pris.":"Dieser Name ist schon vergeben.","Un thème sans collection reste visible partout.":"Ein Thema ohne Sammlung bleibt überall sichtbar.","Supprimer cette collection ?":"Diese Sammlung löschen?","« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.":"«{0}» verschwindet, aber ihre Bücher, Themen und Stellen bleiben.","Collection supprimée.":"Sammlung gelöscht.","Toutes les collections":"Alle Sammlungen","1 thème":"1 Thema","{0} thèmes":"{0} Themen","Vide":"Leer","Collections : {0}":"Sammlungen: {0}","Ajouter à une collection":"Zu einer Sammlung hinzufügen","Ce passage est déjà dans {0} grâce à son livre.":"Diese Stelle ist durch ihr Buch schon in {0}.","Choisis où ranger ce passage.":"Wähle, wohin diese Stelle gehört.","Passage gardé.":"Stelle behalten.","D'où viennent les extraits ?":"Woher kommen die Auszüge?","Si rien n'est coché, ils viennent de tous les livres.":"Ist nichts angekreuzt, kommen sie aus allen Büchern.","Collections ajoutées : {0}.":"Hinzugefügte Sammlungen: {0}.",
+"Modifier le thème":"Thema bearbeiten",
+"Collections":"Sammlungen","Collection":"Sammlung","Thèmes":"Themen","Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.":"Eine Sammlung vereint Bücher, Themen und Stellen: zum Beispiel eine pro Tradition oder eine für einen Vortrag.","Nouvelle collection":"Neue Sammlung","Modifier la collection":"Sammlung bearbeiten","Nom de la collection":"Name der Sammlung","Ce nom est déjà pris.":"Dieser Name ist schon vergeben.","Un thème sans collection reste visible partout. Garde le doigt appuyé sur un thème pour le modifier.":"Ein Thema ohne Sammlung bleibt überall sichtbar. Halte ein Thema gedrückt, um es zu bearbeiten.","Supprimer cette collection ?":"Diese Sammlung löschen?","« {0} » disparaîtra, mais ses livres, ses thèmes et ses passages restent.":"«{0}» verschwindet, aber ihre Bücher, Themen und Stellen bleiben.","Collection supprimée.":"Sammlung gelöscht.","Toutes les collections":"Alle Sammlungen","1 thème":"1 Thema","{0} thèmes":"{0} Themen","Vide":"Leer","Collections : {0}":"Sammlungen: {0}","Ajouter à une collection":"Zu einer Sammlung hinzufügen","Ce passage est déjà dans {0} grâce à son livre.":"Diese Stelle ist durch ihr Buch schon in {0}.","Choisis où ranger ce passage.":"Wähle, wohin diese Stelle gehört.","Passage gardé.":"Stelle behalten.","D'où viennent les extraits ?":"Woher kommen die Auszüge?","Si rien n'est coché, ils viennent de tous les livres.":"Ist nichts angekreuzt, kommen sie aus allen Büchern.","Collections ajoutées : {0}.":"Hinzugefügte Sammlungen: {0}.",
 "Modifier les thèmes":"Themen bearbeiten","Terminé":"Fertig","Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.":"Tippe auf ein Thema, um es zu bearbeiten, oder auf ✕, um es zu löschen. Kurzbefehl: In der Liste ein Thema gedrückt halten.","Modifier le thème {0}":"Thema {0} bearbeiten","Supprimer le thème {0}":"Thema {0} löschen","Rétablir les thèmes supprimés ({0})":"Gelöschte Themen wiederherstellen ({0})","Thèmes rétablis.":"Themen wiederhergestellt.",
 "Formats supportés : EPUB sans DRM, DOCX":"Unterstützte Formate: EPUB ohne DRM, DOCX",
 "Sauvegarde":"Sicherung",
@@ -872,7 +877,7 @@ async function sortInto(kind,id,title,note){
 function editCol(c){ // c : null pour une nouvelle collection
   const d=$('cedit');$('cet').textContent=c?tr('Modifier la collection'):tr('Nouvelle collection');$('cen').value=c?c.n:'';$('cew').hidden=true;$('cedel').hidden=!c;
   $('ceb').hidden=!books.length;$('cebs').replaceChildren(...books.map(b=>check(b.title,b.id,!!c?.b.includes(b.id))));
-  $('cets').replaceChildren(...Object.keys(themes()).map(t=>tag(themeName(t),t,!!c?.t.includes(t))));
+  drawTags(c?c.t:[]);
   $('cef').onsubmit=e=>{e.preventDefault();const n=$('cen').value.trim();if(!n){$('cen').focus();return}
     if(cols().some(x=>x.id!==c?.id&&same(x.n,n))){$('cew').hidden=false;$('cen').focus();return}
     const a=cloneCols();let x=a.find(x=>x.id===c?.id);if(!x)a.push(x=freshCol(n));x.n=n;
@@ -887,9 +892,9 @@ function editCol(c){ // c : null pour une nouvelle collection
 /* clavier ouvert : la fenêtre se cale dans la partie visible de l'écran, sinon iOS la fait glisser hors de vue */
 function fit(e){
   const v=visualViewport,kb=v.scale<1.05&&document.documentElement.clientHeight-v.height>120;
-  for(const d of[$('cedit'),$('cpick')]){
+  for(const d of[$('cedit'),$('cpick'),$('tdlg')]){
     const on=kb&&d.open;Object.assign(d.style,on?{top:v.offsetTop+8+'px',bottom:'auto',marginTop:0,maxHeight:v.height-16+'px'}:{top:'',bottom:'',marginTop:'',maxHeight:''});
-    const f=document.activeElement;if(on&&e.type==='resize'&&d.contains(f)&&f.matches('input:not([type=checkbox])'))d.scrollTop+=f.getBoundingClientRect().top-d.getBoundingClientRect().top-70;
+    const f=document.activeElement;if(on&&e.type==='resize'&&d.contains(f)&&f.matches('textarea,input:not([type=checkbox])'))d.scrollTop+=f.getBoundingClientRect().top-d.getBoundingClientRect().top-70;
   }
 }
 if(self.visualViewport)for(const n of['resize','scroll'])visualViewport.addEventListener(n,fit);
@@ -1024,16 +1029,27 @@ function pickTheme(t){
   return build(b,i,Math.random,b._n[i].search(rx(words(t,tongue(b)))));
 }
 let editing=null,thEdit=false;
+const shutTed=()=>{$('ted').hidden=true;if($('tdlg').open)$('tdlg').close()};
+/* modifier un thème depuis la fenêtre d'une collection : le même formulaire, dans une fenêtre posée par-dessus */
+function editOver(t){
+  const d=$('tdlg'),was=theme;let on=pressed($('cets'));d.append($('ted'));edit(t);$('tcb').hidden=true;renamed=null;
+  d.onclose=()=>{shutTed();$('count').before($('ted'));theme=was&&!themes()[was]?renamed?.[1]||null:was;
+    if(renamed)on=on.map(x=>x===renamed[0]?renamed[1]:x);drawTags(on);render();search()}; // les choix en cours restent
+  d.showModal();d.scrollTop=0;
+}
+let renamed=null;
+const drawTags=on=>$('cets').replaceChildren(...Object.keys(themes()).map(t=>{const b=tag(themeName(t),t,on.includes(t));b._t=t;return b}));
 const thGone=()=>Object.keys(THEMES).filter(t=>cfg.themes?.[t]==='');
 /* appui long (ou clic droit) sur un thème : le modifier */
-{let timer,held=false,x0,y0;const box=$('themes'),stop=()=>clearTimeout(timer);
-box.addEventListener('pointerdown',e=>{stop();const t=e.target._t;if(!t||e.button)return;x0=e.clientX;y0=e.clientY;timer=setTimeout(()=>{held=true;edit(t)},500)});
+{let timer,held=false,x0,y0;const stop=()=>clearTimeout(timer);
+for(const[box,open]of[[$('themes'),t=>edit(t)],[$('cets'),t=>editOver(t)]]){
+box.addEventListener('pointerdown',e=>{stop();const t=e.target._t;if(!t||e.button)return;x0=e.clientX;y0=e.clientY;timer=setTimeout(()=>{held=true;open(t)},500)});
 box.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)stop()});
 for(const n of['pointerup','pointercancel','pointerleave'])box.addEventListener(n,stop);
 /* le doigt se relève sur le formulaire qui vient de s'ouvrir : ce toucher-là ne doit rien activer */
 document.addEventListener('pointerdown',()=>{held=false},true);
 document.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault()}},true);
-box.addEventListener('contextmenu',e=>{const t=e.target._t;if(!t)return;e.preventDefault();stop();if(!held&&$('ted').hidden){held=e.pointerType==='touch';edit(t)}})}
+box.addEventListener('contextmenu',e=>{const t=e.target._t;if(!t)return;e.preventDefault();stop();if(!held&&$('ted').hidden){held=e.pointerType==='touch';open(t)}})}}
 function edit(t){
   editing=t;$('ted').hidden=false;$('tn').value=t?themeName(t):'';$('tw').value=t?themes()[t]:'';
   const base=t&&THEMES[t];$('thdel').hidden=!t;$('thdel').textContent=base&&cfg.themes?.[t]?tr("Mots d'origine"):tr('Supprimer');
@@ -1044,13 +1060,13 @@ function edit(t){
 async function dropTheme(t,back){
   if(!await ask(back?tr("Revenir aux mots d'origine ?"):tr('Supprimer ce thème ?'),tr(back?'« {0} » : tes changements seront perdus.':'« {0} » disparaîtra de la liste.',themeName(t)),back?tr('Revenir'):tr('Supprimer')))return;
   const o={...cfg.themes},old=cfg.themes,was=theme,wasMode=mode;if(back||!THEMES[t])delete o[t];else o[t]='';
-  setThemes(o);$('ted').hidden=true;if(!back){theme=null;if(mode===t)mode=null}search();render();
+  setThemes(o);shutTed();if(!back){theme=null;if(mode===t)mode=null}search();render();
   undo(back?tr("Mots d'origine rétablis."):tr('Thème supprimé.'),()=>{setThemes(old);theme=was;mode=wasMode;search()});
 }
 const setThemes=o=>{cfg.themes=o;put('cfg',cfg);remind()};
 $('ted').onsubmit=e=>{e.preventDefault();let n=$('tn').value.trim();const w=$('tw').value.trim();if(editing&&n===themeName(editing))n=editing;if(!n){$('tn').focus();return}if(!w){$('tw').focus();return}
   const o={...cfg.themes};if(editing&&editing!==n){if(THEMES[editing])o[editing]='';else delete o[editing]}
-  if(THEMES[n]===w)delete o[n];else o[n]=w;if(mode===editing&&editing)mode=n;setThemes(o);if(cols().length){const ids=pressed($('tc'));if(editing&&editing!==n)member('t',editing,[]);member('t',n,ids)}theme=thEdit?null:n;$('ted').hidden=true;document.activeElement?.blur();search()};
+  if(THEMES[n]===w)delete o[n];else o[n]=w;if(mode===editing&&editing)mode=n;setThemes(o);if(editing&&editing!==n)renamed=[editing,n];if(cols().length){const ids=pressed($('tc'));if(editing&&editing!==n)member('t',editing,[]);member('t',n,ids)}theme=thEdit?null:n;shutTed();document.activeElement?.blur();search()};
 
 /* Surlignage : {b, i, s, j, e} = du caractère s du paragraphe i au caractère e du paragraphe j. */
 const before=(i,s,j,e)=>i<j||i===j&&s<e;
@@ -1239,7 +1255,7 @@ function ask(title,detail,yes){
 }
 const VIEWS=['extrait','recherche','favoris','livres'];
 let here=null;const pos={};
-function view(v){if(v!=='recherche'&&thEdit){thEdit=false;$('ted').hidden=true;search()}if(here)pos[here]=scrollY;const same=here===v;here=v;bar();for(const x of VIEWS){$('v-'+x).hidden=x!==v;document.querySelector('[data-v='+x+']').toggleAttribute('aria-current',x===v);if(x===v)document.querySelector('[data-v='+x+']').setAttribute('aria-current','page')}if(v==='recherche'&&(!hits.length||$('q').value!==lastq))search();scrollTo(0,same?0:pos[v]||0)}
+function view(v){if(v!=='recherche'&&thEdit){thEdit=false;shutTed();search()}if(here)pos[here]=scrollY;const same=here===v;here=v;bar();for(const x of VIEWS){$('v-'+x).hidden=x!==v;document.querySelector('[data-v='+x+']').toggleAttribute('aria-current',x===v);if(x===v)document.querySelector('[data-v='+x+']').setAttribute('aria-current','page')}if(v==='recherche'&&(!hits.length||$('q').value!==lastq))search();scrollTo(0,same?0:pos[v]||0)}
 const route=()=>view(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'extrait');
 /* ---------- rappel de sauvegarde ----------
    cfg.bk garde les identifiants présents dans la dernière sauvegarde ; on compare avec l'état actuel,
@@ -1297,10 +1313,10 @@ const acts={
   async share(b){const url=location.origin+location.pathname;if(navigator.share)try{await navigator.share({title:'Florilège',url});return}catch(e){if(e.name==='AbortError')return}copy(url,b)},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
   morehits:more,close,
-  thoff(){theme=null;$('ted').hidden=true;search()},
+  thoff(){theme=null;shutTed();search()},
   thrand(){const was=scope;scope=$('qb').value;const x=pickTheme(theme);if(!x){$('count').textContent=tr('Aucun extrait assez long pour ce thème.');scope=was;return}mode=theme;if(cur)past.push(cur);cur=x;render();pos.extrait=0;location.hash='extrait'},
-  thedit(){if($('ted').hidden)edit(theme);else{$('ted').hidden=true;search()}},
-  thcancel(){$('ted').hidden=true;search()},
+  thedit(){if($('ted').hidden)edit(theme);else{shutTed();search()}},
+  thcancel(){shutTed();search()},
   thdel(){const t=editing;return dropTheme(t,!!(THEMES[t]&&cfg.themes?.[t]))},
   thmode(){thEdit=!thEdit;search();if(!thEdit)scrollTo(0,0)},
   leave(){mode=null;const x=pick();if(x){if(cur)past.push(cur);cur=x}render()},
@@ -1340,7 +1356,7 @@ $('lotus').innerHTML=o;
 }
 
 $('instb').hidden=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-for(const d of[$('help'),$('prefs'),$('cedit'),$('cpick')])d.onclick=e=>{if(e.target===d)d.close()};
+for(const d of[$('help'),$('prefs'),$('cedit'),$('cpick'),$('tdlg')])d.onclick=e=>{if(e.target===d)d.close()};
 $('inst').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
 (async()=>{
   for(let n=0;!ready&&n<4;n++)try{
