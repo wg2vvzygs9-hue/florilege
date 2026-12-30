@@ -121,7 +121,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
-#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}#books .full .row .txt{padding-left:0}#books .hit .clamp{font-weight:600;line-height:1.4}
+#dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}#books .full .row .txt{padding-left:0}#books .hit .clamp{font-weight:600;line-height:1.4}
 .name{font-weight:600;margin-bottom:8px}
 </style></head><body>
 <main>
@@ -170,7 +170,11 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <h1>Livres</h1>
   <p class="row"><button class="go" data-a="pick">Importer des livres</button></p>
   <p class="note fmt">Formats supportés : EPUB sans DRM, DOCX</p>
-  <ul class="list tight" id="books"></ul>
+  <section class="box" id="dir" aria-labelledby="dirt" hidden>
+    <h2><button id="dirb" data-a="dir" aria-controls="dirc"><span id="dirt"></span></button></h2>
+    <div id="dirc"><input id="bq" type="search" autocorrect="off" placeholder="Filtrer" aria-label="Filtrer les livres" hidden>
+    <ul class="list tight" id="books"></ul><p class="note" id="bnone" role="status"></p></div>
+  </section>
   <section class="box" id="cols" aria-labelledby="colst" hidden>
     <h2 id="colst">Collections</h2>
     <p class="note">Une collection réunit des livres, des thèmes et des passages : par exemple une par tradition, ou une pour préparer une causerie.</p>
@@ -234,6 +238,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Répertoire des livres ({0})":"Book directory ({0})","Filtrer les livres":"Filter books","Aucun livre ne correspond à ce filtre.":"No book matches this filter.",
 "Tu m'aides à étudier des textes spirituels. Voici un passage, puis des extraits de mes autres livres sur ce thème : {0}.\n\nCompare-les :\n1. Explique ce que chaque texte entend par les mots importants, dans sa tradition et son époque. Signale quand un même mot a des sens différents, et quand des mots différents parlent de la même chose.\n2. Montre les vrais points d'accord, puis les vraies différences, sans les gommer.\n3. Termine par une synthèse courte et une question à méditer.\n\nRègles :\n- Appuie chaque affirmation sur un texte, avec son numéro entre crochets.\n- Sépare clairement ce que disent les textes, ce que dit la recherche (histoire, langues) et ton interprétation.\n- N'invente ni citation ni référence. Si les extraits ne suffisent pas, dis-le.\n- Ces extraits ont été trouvés par mots-clés : écarte ceux qui sont hors sujet.\n- Réponds en français.":"You are helping me study spiritual texts. Here is a passage, then excerpts from my other books on this theme: {0}.\n\nCompare them:\n1. Explain what each text means by the important words, within its tradition and period. Point out when the same word has different meanings, and when different words speak of the same thing.\n2. Show the real points of agreement, then the real differences, without smoothing them over.\n3. End with a short synthesis and a question to reflect on.\n\nRules:\n- Support each statement with a text, giving its number in square brackets.\n- Clearly separate what the texts say, what scholarship says (history, languages) and your own interpretation.\n- Do not invent any quotation or reference. If the excerpts are not enough, say so.\n- These excerpts were found by keyword: set aside any that are off topic.\n- Answer in English.","AUTRES LIVRES":"OTHER BOOKS","PASSAGE DE DÉPART":"STARTING PASSAGE","Préparer pour une IA":"Prepare for an AI","Copie ton passage, les extraits ci-dessus et une consigne, à coller dans l'IA de ton choix. L'app n'envoie rien elle-même.":"Copies your passage, the excerpts above and instructions, to paste into the AI of your choice. The app itself sends nothing.",
 "Tout cocher":"Tick all","Tout décocher":"Untick all","Choisis au moins un thème.":"Choose at least one theme.","Coche au moins un mot.":"Tick at least one word.","Autres thèmes…":"Other themes…","Mots recherchés":"Words searched",
 "Aller à…":"Go to…","Page {0}":"Page {0}","Titre du chapitre":"Chapter title","Titre du chapitre ou page":"Chapter title or page","Chapitre ou verset, p. ex. {0}":"Chapter or verse, e.g. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nothing found in the table of contents. To look for a word in the text, use “Search”.",
@@ -297,6 +302,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Répertoire des livres ({0})":"Elenco dei libri ({0})","Filtrer les livres":"Filtra i libri","Aucun livre ne correspond à ce filtre.":"Nessun libro corrisponde a questo filtro.",
 "Tu m'aides à étudier des textes spirituels. Voici un passage, puis des extraits de mes autres livres sur ce thème : {0}.\n\nCompare-les :\n1. Explique ce que chaque texte entend par les mots importants, dans sa tradition et son époque. Signale quand un même mot a des sens différents, et quand des mots différents parlent de la même chose.\n2. Montre les vrais points d'accord, puis les vraies différences, sans les gommer.\n3. Termine par une synthèse courte et une question à méditer.\n\nRègles :\n- Appuie chaque affirmation sur un texte, avec son numéro entre crochets.\n- Sépare clairement ce que disent les textes, ce que dit la recherche (histoire, langues) et ton interprétation.\n- N'invente ni citation ni référence. Si les extraits ne suffisent pas, dis-le.\n- Ces extraits ont été trouvés par mots-clés : écarte ceux qui sont hors sujet.\n- Réponds en français.":"Mi aiuti a studiare testi spirituali. Ecco un brano, poi alcuni estratti dai miei altri libri su questo tema: {0}.\n\nConfrontali:\n1. Spiega che cosa intende ogni testo con le parole importanti, nella sua tradizione e nella sua epoca. Segnala quando la stessa parola ha sensi diversi e quando parole diverse parlano della stessa cosa.\n2. Mostra i veri punti d'accordo, poi le vere differenze, senza attenuarle.\n3. Concludi con una breve sintesi e una domanda su cui meditare.\n\nRegole:\n- Appoggia ogni affermazione su un testo, con il suo numero tra parentesi quadre.\n- Separa chiaramente ciò che dicono i testi, ciò che dice la ricerca (storia, lingue) e la tua interpretazione.\n- Non inventare citazioni né riferimenti. Se gli estratti non bastano, dillo.\n- Questi estratti sono stati trovati per parole chiave: scarta quelli fuori tema.\n- Rispondi in italiano.","AUTRES LIVRES":"ALTRI LIBRI","PASSAGE DE DÉPART":"BRANO DI PARTENZA","Préparer pour une IA":"Prepara per un'IA","Copie ton passage, les extraits ci-dessus et une consigne, à coller dans l'IA de ton choix. L'app n'envoie rien elle-même.":"Copia il tuo brano, gli estratti qui sopra e le istruzioni, da incollare nell'IA che preferisci. L'app non invia nulla da sola.",
 "Tout cocher":"Seleziona tutto","Tout décocher":"Deseleziona tutto","Choisis au moins un thème.":"Scegli almeno un tema.","Coche au moins un mot.":"Seleziona almeno una parola.","Autres thèmes…":"Altri temi…","Mots recherchés":"Parole cercate",
 "Aller à…":"Vai a…","Page {0}":"Pagina {0}","Titre du chapitre":"Titolo del capitolo","Titre du chapitre ou page":"Titolo del capitolo o pagina","Chapitre ou verset, p. ex. {0}":"Capitolo o versetto, es. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nulla trovato nell'indice. Per cercare una parola nel testo, vai in «Cerca».",
@@ -507,6 +513,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Répertoire des livres ({0})":"Bücherverzeichnis ({0})","Filtrer les livres":"Bücher filtern","Aucun livre ne correspond à ce filtre.":"Kein Buch entspricht diesem Filter.",
 "Tu m'aides à étudier des textes spirituels. Voici un passage, puis des extraits de mes autres livres sur ce thème : {0}.\n\nCompare-les :\n1. Explique ce que chaque texte entend par les mots importants, dans sa tradition et son époque. Signale quand un même mot a des sens différents, et quand des mots différents parlent de la même chose.\n2. Montre les vrais points d'accord, puis les vraies différences, sans les gommer.\n3. Termine par une synthèse courte et une question à méditer.\n\nRègles :\n- Appuie chaque affirmation sur un texte, avec son numéro entre crochets.\n- Sépare clairement ce que disent les textes, ce que dit la recherche (histoire, langues) et ton interprétation.\n- N'invente ni citation ni référence. Si les extraits ne suffisent pas, dis-le.\n- Ces extraits ont été trouvés par mots-clés : écarte ceux qui sont hors sujet.\n- Réponds en français.":"Du hilfst mir, spirituelle Texte zu studieren. Hier ist eine Stelle, danach folgen Auszüge aus meinen anderen Büchern zu diesem Thema: {0}.\n\nVergleiche sie:\n1. Erkläre, was jeder Text mit den wichtigen Wörtern meint, in seiner Tradition und seiner Zeit. Weise darauf hin, wenn dasselbe Wort Verschiedenes bedeutet und wenn verschiedene Wörter dasselbe meinen.\n2. Zeige die echten Gemeinsamkeiten, dann die echten Unterschiede, ohne sie zu glätten.\n3. Schliesse mit einer kurzen Zusammenfassung und einer Frage zum Nachdenken.\n\nRegeln:\n- Stütze jede Aussage auf einen Text und gib seine Nummer in eckigen Klammern an.\n- Trenne klar, was die Texte sagen, was die Forschung sagt (Geschichte, Sprachen) und was deine Deutung ist.\n- Erfinde keine Zitate oder Quellenangaben. Wenn die Auszüge nicht reichen, sag es.\n- Diese Auszüge wurden über Stichwörter gefunden: Lass weg, was nicht zum Thema gehört.\n- Antworte auf Deutsch.","AUTRES LIVRES":"ANDERE BÜCHER","PASSAGE DE DÉPART":"AUSGANGSSTELLE","Préparer pour une IA":"Für eine KI vorbereiten","Copie ton passage, les extraits ci-dessus et une consigne, à coller dans l'IA de ton choix. L'app n'envoie rien elle-même.":"Kopiert deine Stelle, die Auszüge oben und eine Anleitung, zum Einfügen in eine KI deiner Wahl. Die App selbst sendet nichts.",
 "Tout cocher":"Alle ankreuzen","Tout décocher":"Alle abwählen","Choisis au moins un thème.":"Wähle mindestens ein Thema.","Coche au moins un mot.":"Kreuze mindestens ein Wort an.","Autres thèmes…":"Weitere Themen…","Mots recherchés":"Gesuchte Wörter",
 "Aller à…":"Gehe zu…","Page {0}":"Seite {0}","Titre du chapitre":"Kapiteltitel","Titre du chapitre ou page":"Kapiteltitel oder Seite","Chapitre ou verset, p. ex. {0}":"Kapitel oder Vers, z. B. {0}","Rien trouvé dans la table des matières. Pour chercher un mot dans le texte, va dans « Chercher ».":"Nichts im Inhaltsverzeichnis gefunden. Um ein Wort im Text zu suchen, gehe zu «Suchen».",
@@ -1348,6 +1355,7 @@ function renderCols(){
     h.append(el('span','',c.n),el('span','one',[nb&&(nb>1?tr('{0} livres',nb):tr('1 livre')),nt&&(nt>1?tr('{0} thèmes',nt):tr('1 thème')),np&&tr(np>1?'{0} passages':'{0} passage',np)].filter(Boolean).join(', ')||tr('Vide')));li.append(h);return li}));
 }
 function render(){
+  books.sort((x,y)=>x.title.localeCompare(y.title,lg,{numeric:true})); // ordre alphabétique dans toutes les listes
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.value===langPref());
   for(const b of $('looks').children)b.setAttribute('aria-pressed',b.value===look());
   if(ready&&books.length)seen({n:books.length});state();$('allb').hidden=!books.length;
@@ -1366,7 +1374,7 @@ function render(){
   const v=$('qb').value;$('qb').replaceChildren(new Option(tr('Tous les livres'),''),...(withBooks().length?[group(tr('Collections'),withBooks().map(c=>new Option(c.n,'c:'+c.id))),group(tr('Livres'),books.map(b=>new Option(b.title,b.id)))]:books.map(b=>new Option(b.title,b.id))));$('qb').value=books.some(b=>b.id===v)||withBooks().some(c=>'c:'+c.id===v)?v:'';
   renderCols();
   renderFavs();
-  $('books').hidden=!books.length;$('books').replaceChildren(...books.map(b=>{const li=el('li'),open=bopen===b.id,h=btn('',()=>{bopen=open?null:b.id;render();$('books').querySelectorAll('.hit')[books.indexOf(b)]?.focus({preventScroll:true})},'hit');h.setAttribute('aria-expanded',open);li.append(h);
+  renderDir();$('books').replaceChildren(...books.filter(inDir).map(b=>{const li=el('li'),open=bopen===b.id,h=btn('',()=>{bopen=open?null:b.id;render();$('books').querySelectorAll('.hit')[books.filter(inDir).indexOf(b)]?.focus({preventScroll:true})},'hit');h.setAttribute('aria-expanded',open);li.append(h);
     if(!open){h.append(el('span','clamp',b.title),el('span','one',[b.on?'':tr('Hors des extraits'),joinNames(cols().filter(c=>c.b.includes(b.id))),b.author].filter(Boolean).join(' · ')));return li}
     h.append(el('span','one',tr('Replier')));
     const n=el('input','name');n.id='n-'+b.id;n.value=b.title;n.setAttribute('aria-label',tr('Titre du livre'));n.onchange=()=>{b.title=n.value.trim()||b.title;saveBook(b);setTimeout(render,300)}; // plus tard : redessiner tout de suite ferait perdre le toucher en cours sur un bouton
@@ -1377,6 +1385,13 @@ function render(){
     const del=el('p','row bdel');del.append(btn(tr('Supprimer ce livre'),async()=>{if(!await ask(tr('Supprimer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Supprimer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » supprimé. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
     const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     const f=el('div','full');f.append(n,i,r,del);li.append(f);return li}));
+}
+/* répertoire : déplié d'office jusqu'à 5 livres, ensuite selon le dernier choix (cfg.dir) ; filtre dès 8 livres */
+const dirOpen=()=>cfg.dir??books.length<6;
+const inDir=b=>{const w=books.length<8?[]:norm($('bq').value).split(/\s+/).filter(Boolean),n=norm([b.title,b.author,joinNames(cols().filter(c=>c.b.includes(b.id)))].join(' '));return w.every(t=>n.includes(t))};
+function renderDir(){
+  const n=books.filter(inDir).length;$('dir').hidden=!books.length;$('dirt').textContent=tr('Répertoire des livres ({0})',books.length);
+  $('dirb').setAttribute('aria-expanded',dirOpen());$('dirc').hidden=!dirOpen();$('bq').hidden=books.length<8;$('books').hidden=!n;$('bnone').textContent=n?'':tr('Aucun livre ne correspond à ce filtre.');
 }
 let bopen=null; // livre déplié dans la liste
 /* liste compacte : deux lignes par passage, un toucher pour déplier */
@@ -1479,6 +1494,7 @@ const acts={
     for(const d of document.querySelectorAll('#help details'))d.open=d.dataset.os===os;$('help').showModal();$('help').scrollTop=0},
   prefs(){$('prefs').showModal();$('prefs').scrollTop=0},
   goto,
+  dir(){cfg.dir=!dirOpen();put('cfg',cfg);if(!cfg.dir){bopen=null;$('bq').value=''}render()},
   shut(b){b.closest('dialog').close()},
   async share(b){const url=location.origin+location.pathname;if(navigator.share)try{await navigator.share({title:'Florilège',url});return}catch(e){if(e.name==='AbortError')return}copy(url,b)},
   look(b){self.lookNow=b.value;try{localStorage.setItem('florilege-mode',b.value);localStorage.removeItem('florilege-nuit')}catch{}dress();render()},
@@ -1497,7 +1513,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reader').hidden
 addEventListener('hashchange',route);
 $('file').onchange=e=>load([...e.target.files]);
 $('sf').onsubmit=e=>{e.preventDefault();$('q').blur();search()};
-let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(search,350)};$('qb').onchange=search;$('fq').oninput=$('fs').onchange=$('fc').onchange=()=>{opened=null;renderFavs()};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(search,350)};$('qb').onchange=search;$('bq').oninput=()=>{bopen=null;render()};$('fq').oninput=$('fs').onchange=$('fc').onchange=()=>{opened=null;renderFavs()};
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&daily&&daily.d!==ymd()&&books.length){await today();render()}});
 
 /* ---------- lotus au trait ---------- */
