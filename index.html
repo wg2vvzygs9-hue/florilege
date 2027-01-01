@@ -113,7 +113,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #ask::backdrop,#help::backdrop,#prefs::backdrop,#cedit::backdrop,#cpick::backdrop,#tdlg::backdrop,#ndlg::backdrop,#bdlg::backdrop,#cross::backdrop,#gdlg::backdrop{background:#2a1e1a80}
 #ask p{color:var(--soft);font-size:15px;margin:8px 0 18px}
 #ask .row{justify-content:flex-end}
-#reader{position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
+#reader{overflow-anchor:none;position:fixed;inset:0;z-index:3;background:var(--sheet);overflow-y:auto;overscroll-behavior:contain}
 #reader header{position:sticky;top:0;background:var(--sheet);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;gap:10px;align-items:center}
 #toc{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:0 14px;color:var(--ink);font-weight:400;text-align:start}#toc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toc::after{content:"▾";color:var(--soft)}
 #gdlg{padding-top:0}#gdlg,#cross{margin-top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px))}#gdlg .top{position:sticky;top:0;z-index:1;background:var(--sheet);padding:16px 0 10px}#gdlg .top .row{justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap}#gdlg h2{margin:0}#gdt:focus{outline:none}#gdlg .top .txt{padding-right:0}#gq{width:100%}#gn{margin:0 0 8px}#gl{background:none;margin:0;border-radius:0;border-top:1px solid var(--line)}#gl .hit{padding:11px 0}#gl [aria-current]{font-weight:600;color:var(--key)}
@@ -313,8 +313,7 @@ const EN={
 "Attention : l'enregistrement a échoué, tout sera perdu à la fermeture.":"Warning: saving failed, everything will be lost on closing.",
 "Quitter le thème {0}":"Leave the theme {0}","Nouveau thème":"New theme","Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.":"Type one or more words (in quotes for an exact phrase), or choose a theme.","Importe d'abord un livre dans « Livres ».":"First import a book in “Books”.",
 "{0} passage":"{0} passage","{0} passages":"{0} passages","{0}, les plus parlants d'abord":"{0}, most relevant first","Aucun passage. Ajoute des mots à ce thème avec « Mots ».":"No passages. Add words to this theme with “Words”.","Aucun passage. Essaie un mot plus court, ou dans la langue du livre.":"No passages. Try a shorter word, or one in the book's language.",
-"Mots d'origine":"Original words","Supprimer":"Delete","Surlignage retiré.":"Highlight removed.","Surligner":"Highlight","Retirer le surlignage":"Remove highlight","Début":"Start","Plus haut":"Earlier","Suite":"Continue",
-"Ouvert depuis l'icône.":"Opened from the icon.","Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Opened in the browser, whose books are separate from the icon's.","Protection contre l'effacement : accordée par l'appareil.":"Protection against erasure: granted by the device.","Protection contre l'effacement : non accordée par l'appareil.":"Protection against erasure: not granted by the device.",
+"Mots d'origine":"Original words","Supprimer":"Delete","Surlignage retiré.":"Highlight removed.","Surligner":"Highlight","Retirer le surlignage":"Remove highlight","Début":"Start","Ouvert depuis l'icône.":"Opened from the icon.","Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Opened in the browser, whose books are separate from the icon's.","Protection contre l'effacement : accordée par l'appareil.":"Protection against erasure: granted by the device.","Protection contre l'effacement : non accordée par l'appareil.":"Protection against erasure: not granted by the device.",
 "Thème : {0}":"Theme: {0}","Au hasard":"Random","Aucun extrait disponible : active un livre dans « Livres », ou rétablis des chapitres écartés.":"No passage available: turn on a book in “Books”, or restore skipped chapters.","Tous les livres":"All books","Titre du livre":"Book title","Hors des extraits":"Not in passages","Lire":"Read","Rétablir {0} chapitre(s)":"Restore {0} chapter(s)","Retirer":"Remove",
 "« {0} » sera effacé de l'app. Tes favoris et surlignages restent.":"“{0}” will be deleted from the app. Your favourites and highlights stay.","{0} paragraphes":"{0} paragraphs","{0} chapitres":"{0} chapters","{0} débuts d'extraits":"{0} possible passages",
 "Passages ({0})":"Passages ({0})","Surlignages ({0})":"Highlights ({0})","Rien ne correspond à ce filtre.":"Nothing matches this filter.","Les passages que tu gardes apparaissent ici, avec leur référence.":"The passages you keep appear here, with their reference.","Sélectionne des mots dans un extrait ou dans la lecture, puis touche « Surligner ».":"Select some words in a passage or while reading, then tap “Highlight”.","Replier":"Collapse",
@@ -456,8 +455,6 @@ const IT={
 "Surligner":"Evidenzia",
 "Retirer le surlignage":"Rimuovi evidenziazione",
 "Début":"Inizio",
-"Plus haut":"Prima",
-"Suite":"Continua",
 "Ouvert depuis l'icône.":"Aperta dall'icona.",
 "Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Aperta nel browser, i cui libri sono separati da quelli dell'icona.",
 "Protection contre l'effacement : accordée par l'appareil.":"Protezione dalla cancellazione: concessa dal dispositivo.",
@@ -678,8 +675,6 @@ const DE={
 "Surligner":"Markieren",
 "Retirer le surlignage":"Markierung entfernen",
 "Début":"Anfang",
-"Plus haut":"Davor",
-"Suite":"Weiter",
 "Ouvert depuis l'icône.":"Über das Symbol geöffnet.",
 "Ouvert depuis le navigateur, dont les livres sont séparés de ceux de l'icône.":"Im Browser geöffnet, dessen Bücher von denen des Symbols getrennt sind.",
 "Protection contre l'effacement : accordée par l'appareil.":"Schutz vor dem Löschen: vom Gerät gewährt.",
@@ -1340,16 +1335,22 @@ addEventListener('pagehide',()=>{if(keepT)savePlaces()});document.addEventListen
 function read(b,i,j=i,s=false){
   trail=null;if(!stay)ribbon=placeOf(b)||-1;
   if($('reader').hidden)ret=document.activeElement;
-  rd={b,i,j,s,a:Math.max(0,i-15),z:Math.min(b.p.length,j+40)};
+  rd={b,i,j,s,a:Math.max(0,i-40),z:Math.min(b.p.length,j+60)};
   place(b,i);
-  const up=btn(tr('Plus haut'),()=>{const a=Math.max(0,rd.a-40),R=$('reader'),h=R.scrollHeight,t=R.scrollTop;for(let k=rd.a-1;k>=a;k--)up.after(para(k));rd.a=a;up.hidden=!a;R.scrollTop=t+R.scrollHeight-h},'more');
-  const dn=btn(tr('Suite'),()=>{const z=Math.min(b.p.length,rd.z+40);for(let k=rd.z;k<z;k++)dn.before(para(k));rd.z=z;dn.hidden=z>=b.p.length},'more');
-  up.hidden=!rd.a;dn.hidden=rd.z>=b.p.length;
-  $('rbody').replaceChildren(up,...Array.from({length:rd.z-rd.a},(_,k)=>para(rd.a+k)),dn);
+  $('rbody').replaceChildren(...Array.from({length:rd.z-rd.a},(_,k)=>para(rd.a+k)));
   $('rbody').lang=b.lang||'';
   $('reader').hidden=false;document.body.style.overflow='hidden';
   const t=$('rbody').querySelector('[data-i="'+i+'"]');$('reader').scrollTop=0;$('reader').scrollTop=t.getBoundingClientRect().top-110;
 }
+new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting)return;more();o.unobserve($('moreh'));o.observe($('moreh'))},{rootMargin:'0px 0px 1200px 0px'}).observe($('moreh'));
+/* le texte se charge tout seul, bien avant les bords. Vers le bas, pendant le défilement ; vers le haut, seulement à l'arrêt :
+   ajouter du texte au-dessus oblige à corriger la position, ce qui couperait l'élan du doigt sur iPhone. */
+const parts=(a,z)=>{const f=document.createDocumentFragment();for(let k=a;k<z;k++)f.append(para(k));return f};
+function loadDown(){const R=$('reader'),n=rd.b.p.length;while(rd.z<n&&R.scrollHeight-R.scrollTop-R.clientHeight<3000){const z=Math.min(n,rd.z+60);$('rbody').append(parts(rd.z,z));rd.z=z}}
+function loadUp(){const R=$('reader');if(!rd.a||R.scrollTop>3000||touching)return;const a=Math.max(0,rd.a-60),first=$('rbody').firstElementChild,y=first.getBoundingClientRect().top;$('rbody').prepend(parts(a,rd.a));rd.a=a;R.scrollTop+=first.getBoundingClientRect().top-y}
+let touching=false,idle;const still=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!$('reader').hidden){loadUp();loadDown()}},140)};
+$('reader').addEventListener('scroll',()=>{if(!$('reader').hidden){loadDown();still()}},{passive:true});
+for(const t of['touchstart','touchend','touchcancel'])$('reader').addEventListener(t,e=>{touching=e.touches.length>0;still()},{passive:true});
 const close=()=>{bar();$('reader').hidden=true;document.body.style.overflow='';ret?.focus?.({preventScroll:true});const f=goBack;goBack=null;f?.();if(trail){trail=null;if(keepT)savePlaces();if(here==='livres'){render();$('books').querySelector('.full .go')?.focus({preventScroll:true})}}};
 /* titre du chapitre en cours, en haut de la lecture ; il suit le défilement */
 const place=(b,i)=>{$('toc').firstChild.textContent=chapName(b,i)||tr('Début');rd.at=i;keepPlace(b,i)};
