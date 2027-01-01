@@ -122,6 +122,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px;margin:0 -3px}#rbody p:has(>.go~.go){line-height:2.1}#rbody p:has(>.go~.go)>.go{display:inline-block;max-width:100%;line-height:1.35}
 #rbody .bk{position:relative}#rbody .bk::before,.cvw::after{content:'';position:absolute;background:var(--heart);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}#rbody .bk::before{left:-15px;top:.35em;width:8px;height:22px}.cvw{position:relative;flex:none;display:block}.cvw::after{right:5px;top:-2px;width:8px;height:18px;filter:drop-shadow(0 1px 1px #0006)}#books .bkh .cvw::after{right:9px;width:11px;height:26px}
 .cvb{flex:none;height:auto;min-height:0;padding:0;border:0;border-radius:4px;background:none}.nmb{display:block;width:100%;height:auto;min-height:0;padding:0;border:0;border-radius:4px;background:none;font:inherit;color:inherit;text-align:start;overflow-wrap:anywhere}.nmb:active{opacity:.6}.cvb:active{transform:scale(.96)}
+[data-i] strong{font-weight:650}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
 #dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 10px}#books .full .row .txt{padding-left:0}#dbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}#dview{flex:1;min-width:0;padding:3px;margin:0}#dsort{flex:none;gap:4px;padding:0 13px 0 9px;font-size:14px}#books .hit .one.ic{display:inline-flex;gap:5px;padding:0}.one.ic svg{width:18px;height:18px}#dview button{min-height:36px;height:36px;font-size:14px}
@@ -255,6 +256,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Gras et italique ajoutés à « {0} ».":"Bold and italics added to “{0}”.",
 "« {0} » importé : {1}, {2}.":"“{0}” imported: {1}, {2}.","1 paragraphe":"1 paragraph","1 chapitre":"1 chapter","1 début d'extrait":"1 possible passage",
 "Ouvrir « {0} »":"Open “{0}”",
 "Marque-page remis au début.":"Bookmark reset to the start.",
@@ -328,6 +330,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Gras et italique ajoutés à « {0} ».":"Grassetto e corsivo aggiunti a «{0}».",
 "« {0} » importé : {1}, {2}.":"«{0}» importato: {1}, {2}.","1 paragraphe":"1 paragrafo","1 chapitre":"1 capitolo","1 début d'extrait":"1 brano possibile",
 "Ouvrir « {0} »":"Apri «{0}»",
 "Marque-page remis au début.":"Segnalibro riportato all'inizio.",
@@ -546,6 +549,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Gras et italique ajoutés à « {0} ».":"Fett und Kursiv zu «{0}» hinzugefügt.",
 "« {0} » importé : {1}, {2}.":"«{0}» importiert: {1}, {2}.","1 paragraphe":"1 Absatz","1 chapitre":"1 Kapitel","1 début d'extrait":"1 möglicher Auszug",
 "Ouvrir « {0} »":"«{0}» öffnen",
 "Marque-page remis au début.":"Lesezeichen auf den Anfang gesetzt.",
@@ -849,6 +853,30 @@ async function epubCover(z,o,base,man){
   for(const f of tries)try{const c=await f();if(c)return c}catch(e){console.warn(e)}
   return null;
 }
+/* ---------- gras et italique ----------
+   b.f = {paragraphe: [[début, fin, 1 gras | 2 italique | 3 les deux]]}. Le texte lui-même ne change pas : surlignages et favoris restent justes. */
+function shape(raw,runs,t){
+  if(!runs.some(x=>x[1]))return null;
+  const o=[];let out='',sp=false,k=0,f=0;
+  for(let i=0;i<raw.length;i++){while(k<runs.length&&runs[k][0]<=i)f=runs[k++][1];const c=raw[i];if(c==='\u00ad')continue;if(/\s/.test(c)){sp=true;continue}if(sp&&out){out+=' ';o.push(o.at(-1)&f)}sp=false;out+=c;o.push(f)}
+  if(o.length&&o.every(x=>x===o[0]))return o[0]?[[0,t.length,o[0]]]:null;
+  if(out!==t)return null;
+  const r=[];for(let i=0;i<o.length;i++){if(!o[i])continue;const a=i;while(i+1<o.length&&o[i+1]===o[a])i++;r.push([a,i+1,o[a]])}return r.length?r:null;
+}
+/* titres : déjà mis en valeur. Un livre presque tout en gras ou en italique : ce n'est plus une mise en valeur. */
+function dress2(b,f){
+  for(const i of b.h)delete f[i];const all=b.p.reduce((n,t)=>n+t.length,0);
+  for(const k of[1,2]){let n=0;for(const a of Object.values(f))for(const x of a)if(x[2]&k)n+=x[1]-x[0];if(n>all*.5)for(const i in f){f[i]=f[i].map(x=>[x[0],x[1],x[2]&~k]).filter(x=>x[2]);if(!f[i].length)delete f[i]}}
+  if(Object.keys(f).length)b.f=f;
+}
+const goodF=b=>b.f&&typeof b.f==='object'&&!Array.isArray(b.f)&&Object.entries(b.f).every(([i,a])=>b.p[i]!=null&&Array.isArray(a)&&a.every(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isInteger)&&x[0]>=0&&x[1]<=b.p[i].length&&x[0]<x[1]));
+/* règles simples d'une feuille de style : « .verset », « p.verset », « em » */
+const BOLD=/font-weight\s*:\s*(bold|[6-9]00)/i,ITAL=/font-style\s*:\s*(italic|oblique)/i;
+function cssRules(css,m=new Map()){
+  for(const[,sel,d]of css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)){const f=(BOLD.test(d)?1:0)|(ITAL.test(d)?2:0);if(f)for(const x of sel.split(',')){const k=x.trim();if(/^[a-z][a-z0-9]*$|^[a-z0-9]*\.[\w-]+$/i.test(k)&&!/^(body|html)$/i.test(k))m.set(k,(m.get(k)||0)|f)}}
+  return m;
+}
+const styleOf=(n,t,css)=>{let f=/^(b|strong)$/.test(t)?1:/^(i|em|cite)$/.test(t)?2:0;const s=n.getAttribute('style');if(s)f|=(BOLD.test(s)?1:0)|(ITAL.test(s)?2:0);if(css.size){f|=css.get(t)||0;for(const c of(n.getAttribute('class')||'').split(/\s+/))if(c)f|=(css.get('.'+c)||0)|(css.get(t+'.'+c)||0)}return f};
 async function epub(z){
   const enc=await z.text('META-INF/encryption.xml');
   if(enc&&tags(xml(enc),'EncryptedData').some(d=>!/embedding|pdf\/enc#RC/.test(tags(d,'EncryptionMethod')[0]?.getAttribute('Algorithm')||'')))throw mine(tr("ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici"));
@@ -861,7 +889,8 @@ async function epub(z){
   let navp='';
   if(nav){navp=path(base,nav.getAttribute('href'));const d=xml(await z.text(navp)||'<x/>'),n=tags(d,'nav').find(x=>/\btoc\b/.test(x.getAttribute('epub:type')||''))||tags(d,'nav')[0];if(n)for(const a of tags(n,'a'))mark(dir(navp),a.getAttribute('href'),clean(a.textContent))}
   if(!marks.size&&ncx){const np=path(base,ncx.getAttribute('href'));for(const q of tags(xml(await z.text(np)||'<x/>'),'navPoint'))mark(dir(np),tags(q,'content')[0]?.getAttribute('src'),clean(tags(q,'text')[0]?.textContent||''))}
-  const hasToc=marks.size>0;
+  const hasToc=marks.size>0,css=new Map(),form={};
+  for(const i of man.values())if(/css/.test(i.getAttribute('media-type')||''))try{cssRules(await z.text(path(base,i.getAttribute('href')))||'',css)}catch{}
   for(const r of tags(o,'itemref')){
     const it=man.get(r.getAttribute('idref'));if(!it)continue;
     const k=path(base,it.getAttribute('href'));if(k===navp||!/html|xml/.test(it.getAttribute('media-type')||'html'))continue;
@@ -870,8 +899,10 @@ async function epub(z){
     const body=d.querySelector('body');if(!body)continue;
     const m=marks.get(k)||new Map(),chap=t=>b.toc.push([b.p.length,t]);
     if(m.has(''))chap(m.get(''));
-    let acc='',head=false;
-    const flush=()=>{const t=clean(acc);acc='';if(t){if(head)b.h.push(b.p.length);b.p.push(t)}};
+    const own=new Map(css);for(const x of d.querySelectorAll('style'))cssRules(x.textContent,own);
+    let acc='',head=false,fl=0,runs=[[0,0]];
+    const turn=f=>{if(f!==fl){fl=f;runs.push([acc.length,f])}};
+    const flush=()=>{const t=clean(acc);if(t){const a=head?null:shape(acc,runs,t);if(a)form[b.p.length]=a;if(head)b.h.push(b.p.length);b.p.push(t)}acc='';runs=[[0,fl]]};
     const walk=n=>{
       if(n.nodeType===3||n.nodeType===4){acc+=n.data;return}
       if(n.nodeType!==1)return;
@@ -884,11 +915,12 @@ async function epub(z){
       if(t==='br'||t==='hr'){acc+=' ';return}
       const was=head;
       if(/^h[1-6]$/.test(t)){head=true;if(!hasToc&&/^h[1-3]$/.test(t)){const s=clean(n.textContent);if(s)chap(s)}}
-      n.childNodes.forEach(walk);
-      if(blk)flush();head=was;
+      const f0=fl;turn(fl|styleOf(n,t,own));n.childNodes.forEach(walk);
+      if(blk)flush();turn(f0);head=was;
     };
     walk(body);flush();
   }
+  dress2(b,form);
   return b;
 }
 async function docx(z){
@@ -899,14 +931,16 @@ async function docx(z){
   const doc=xml(await z.text('word/document.xml'));
   const body=tags(doc,'body')[0];if(!body)throw mine(tr('document Word illisible'));
   const paras=[];
-  const out=(n,a)=>{for(const c of n.children){const t=c.localName;
+  const form={},yes=n=>!!n&&!/^(0|false|off)$/.test(at(n,'val')||''),out=(n,a)=>{for(const c of n.children){const t=c.localName;
+    if(t==='r'){const p=kid(c,'rPr'),f=(yes(kid(p,'b'))?1:0)|(yes(kid(p,'i'))?2:0);if(f!==a.f){a.f=f;a.r.push([a.s.length,f])}}
     if(t==='t')a.s+=c.textContent;else if(t==='tab'||t==='br'||t==='cr')a.s+=' ';else if(t==='noBreakHyphen')a.s+='-';
     else if(/^(del|moveFrom|instrText|Fallback|pPr|rPr|pict|drawing)$/.test(t))continue;else out(c,a)}};
-  const go=n=>{for(const c of n.children){if(c.localName==='p'){const a={s:''};out(c,a);const s=clean(a.s);if(s){const own=at(kid(c,'pPr','outlineLvl'),'val');const l=own!=null?+own:level(at(kid(c,'pPr','pStyle'),'val'));paras.push([s,l!=null&&l<9?l:null])}}else if(!/^(del|moveFrom|sectPr)$/.test(c.localName))go(c)}};
+  const go=n=>{for(const c of n.children){if(c.localName==='p'){const a={s:'',f:0,r:[[0,0]]};out(c,a);const s=clean(a.s);if(s){const sh=shape(a.s,a.r,s);if(sh)form[paras.length]=sh;const own=at(kid(c,'pPr','outlineLvl'),'val');const l=own!=null?+own:level(at(kid(c,'pPr','pStyle'),'val'));paras.push([s,l!=null&&l<9?l:null])}}else if(!/^(del|moveFrom|sectPr)$/.test(c.localName))go(c)}};
   go(body);
   const styled=paras.filter(x=>x[1]!=null).length>1;
   const guess=/^(lesson|leçon|lezione|chapter|chapitre|capitolo|discourse|discours|part|partie|step)\s+([\divxlc]+[a-z]?|one|two|three|four|five|six|seven|eight|nine|ten)\b/i;
   for(const[s,l]of paras){const h=styled?l!=null:s.length<120&&guess.test(s);if(h){b.h.push(b.p.length);if(!styled||l<3)b.toc.push([b.p.length,s])}b.p.push(s)}
+  dress2(b,form);
   return b;
 }
 async function hash(s){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(16)+s.length}}
@@ -926,7 +960,7 @@ async function load(files){
         favs.push(...add);await put('favs',favs);
         const hh=(Array.isArray(j.hls)?j.hls:[]).filter(x=>x&&typeof x.text==='string'&&[x.i,x.s,x.j,x.e].every(Number.isInteger)&&!hls.some(y=>touch(y,x))).map(x=>({b:String(x.b),i:x.i,s:x.s,j:x.j,e:x.e,text:x.text,ref:String(x.ref||''),...memo(x)}));
         hls.push(...hh);await put('hls',hls);
-        if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[]){if(!sound(b))continue;if(typeof b.cv!=='string'||!COVER.test(b.cv))delete b.cv;const x=books.find(x=>x.id===b.id);if(x&&!x.cv&&b.cv){x.cv=b.cv;await saveBook(x)}}
+        if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[]){if(!sound(b))continue;if(typeof b.cv!=='string'||!COVER.test(b.cv))delete b.cv;if(!goodF(b))delete b.f;const x=books.find(x=>x.id===b.id),c=x&&!x.cv&&b.cv,f=x&&!x.f&&b.f;if(c)x.cv=b.cv;if(f)x.f=b.f;if(c||f)await saveBook(x)}
         for(const b of Array.isArray(j.books)?j.books:[])if(sound(b)&&!books.some(x=>x.id===b.id)){await saveBook(b);books.push(prep(b));nb++}
         if(j.places&&typeof j.places==='object'){let n=0;for(const b of books){const i=j.places[b.id];if(!places[b.id]&&Number.isInteger(i)&&i>0&&i<b.p.length){places[b.id]=i;n++}}if(n)savePlaces()}
         const strs=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[],cc=(Array.isArray(j.cols)?j.cols:[]).filter(c=>c&&typeof c.id==='string'&&typeof c.n==='string'&&c.n.trim()).map(c=>({id:c.id,n:c.n.trim().slice(0,60),b:strs(c.b),t:strs(c.t),p:strs(c.p)}));let nc=0;
@@ -940,7 +974,7 @@ async function load(files){
       if(!b)throw mine(tr("ce n'est ni un EPUB ni un DOCX"));
       if(b.p.join('').length<200)throw mine(tr("aucun texte trouvé (peut-être un livre fait d'images)"));
       b.title=b.title||f.name.replace(/\.\w+$/,'').replace(/_/g,' ');b.id=await hash(b.p.join('\n'));b.off=[];b.on=true;
-      {const x=books.find(x=>x.id===b.id);if(x&&!x.cv&&b.cv){x.cv=b.cv;await saveBook(x);log.push(tr('Couverture ajoutée à « {0} ».',x.title));continue}}
+      {const x=books.find(x=>x.id===b.id),c=x&&!x.cv&&b.cv,f=x&&b.f&&JSON.stringify(b.f)!==JSON.stringify(x.f);if(c)x.cv=b.cv;if(f)x.f=b.f;if(c||f){await saveBook(x);if(c)log.push(tr('Couverture ajoutée à « {0} ».',x.title));if(f)log.push(tr('Gras et italique ajoutés à « {0} ».',x.title));continue}}
       if(books.some(x=>x.id===b.id)){log.push(tr('« {0} » est déjà là.',b.title));continue}
       try{await tx('books','readwrite',s=>s.put(b));navigator.storage?.persist?.().catch(()=>{})}catch(e){failed(e)}
       books.push(prep(b));log.push(tr('« {0} » importé : {1}, {2}.',b.title,...sizes(b)));
@@ -1226,9 +1260,10 @@ const found=()=>pats.length?rx(pats,'gu'):null;
 function paint(box,b,i,s,e,q){
   const t=b.p[i],hs=spans(b,i),ms=[],x=q===true?found():q,n=x&&norm(t);
   if(x&&n.length===t.length)for(const m of n.matchAll(x))ms.push([m.index,m.index+m[0].length]);
-  const v=verse(b,i),ab=s?null:abbr(b,i),nn=ab?ab[0]:0,lk=box._k||[],cutp=[...new Set([s,e,v,nn,...lk.flatMap(k=>[k[0],k[1]]),...hs.flatMap(h=>[h[0],h[1]]),...ms.flat()])].filter(k=>k>=s&&k<=e&&(k<=0||k>=nn)).sort((a,z)=>a-z);
+  const v=verse(b,i),ab=s?null:abbr(b,i),nn=ab?ab[0]:0,lk=box._k||[],fm=b.f?.[i]||[],cutp=[...new Set([s,e,v,nn,...fm.flatMap(k=>[k[0],k[1]]),...lk.flatMap(k=>[k[0],k[1]]),...hs.flatMap(h=>[h[0],h[1]]),...ms.flat()])].filter(k=>k>=s&&k<=e&&(k<=0||k>=nn)).sort((a,z)=>a-z);
   box.textContent='';
-  for(let k=0;k+1<cutp.length;k++){const[a,z]=[cutp[k],cutp[k+1]],h=hs.find(h=>h[0]<=a&&z<=h[1]),m=ms.some(m=>m[0]<=a&&z<=m[1]);let c=t.slice(a,z);
+  for(let k=0;k+1<cutp.length;k++){const[a,z]=[cutp[k],cutp[k+1]],h=hs.find(h=>h[0]<=a&&z<=h[1]),m=ms.some(m=>m[0]<=a&&z<=m[1]);const fx=fm.find(k=>k[0]<=a&&z<=k[1]);let c=t.slice(a,z);
+    if(fx&&z>nn&&z>v){if(fx[2]&1){const w=el('strong');w.append(c);c=w}if(fx[2]&2){const w=el('em');w.append(c);c=w}}
     if(z<=nn){const w=el('span','ab');w.dataset.ab=ab[1];w.append(el('i','',c));c=w} // texte complet gardé : les positions des surlignages en dépendent
     if(m){const w=el('mark');w.append(c);c=w}if(h){const w=el('span','hl');w.append(c);w._h=h[2];c=w}if(z<=v){const w=el('span','vs');w.append(c);c=w}const g=lk.find(k=>k[0]<=a&&z<=k[1]);if(g){const w=link(el('span'),g[2]);w.append(c);c=w}box.append(c)}
 }
