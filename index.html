@@ -120,6 +120,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody{max-width:680px;margin:auto;padding:24px 20px calc(40px + env(safe-area-inset-bottom,0px))}
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
 #rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px;margin:0 -3px}#rbody p:has(>.go~.go){line-height:2.1}#rbody p:has(>.go~.go)>.go{display:inline-block;max-width:100%;line-height:1.35}
+#rbody .bk{position:relative}#rbody .bk::before,.cvw::after{content:'';position:absolute;background:var(--heart);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}#rbody .bk::before{left:-15px;top:.35em;width:8px;height:22px}.cvw{position:relative;flex:none;display:block}.cvw::after{right:5px;top:-2px;width:8px;height:18px;filter:drop-shadow(0 1px 1px #0006)}#books .bkh .cvw::after{right:9px;width:11px;height:26px}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
 #dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 10px}#books .full .row .txt{padding-left:0}#dbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}#dview{flex:1;min-width:0;padding:3px;margin:0}#dsort{flex:none;gap:4px;padding:0 13px 0 9px;font-size:14px}#books .hit .one.ic{display:inline-flex;gap:5px;padding:0}.one.ic svg{width:18px;height:18px}#dview button{min-height:36px;height:36px;font-size:14px}
@@ -1326,10 +1327,10 @@ function follow(e){
 }
 $('rbody').addEventListener('click',follow);$('rbody').addEventListener('keydown',e=>{if(e.key==='Enter')follow(e)});
 const link=(x,to)=>{x.classList.add('go');x.dataset.go=to;x.tabIndex=0;x.setAttribute('role','link');return x};
-function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':''));const t=tocLinks(rd.b).get(i);if(Array.isArray(t))p._k=t;else if(t!=null)link(p,t);else p._k=pageLinks(rd.b,i);return zone(p,rd.b,i,0,rd.b.p[i].length,rd.s)}
+function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':'')+(i===ribbon?' bk':''));const t=tocLinks(rd.b).get(i);if(Array.isArray(t))p._k=t;else if(t!=null)link(p,t);else p._k=pageLinks(rd.b,i);return zone(p,rd.b,i,0,rd.b.p[i].length,rd.s)}
 /* marque-page : places = {id du livre: paragraphe}. Seule la lecture suivie (Lire, Reprendre) le déplace ;
    ouvrir un extrait ou un résultat de recherche n'y touche pas. trail = {from, min} pendant une lecture suivie. */
-let places={},trail=null,keepT;
+let places={},trail=null,keepT,ribbon=-1,stay=false; // ribbon : paragraphe où la lecture s'était arrêtée, marqué d'un ruban tant que le livre reste ouvert
 const placeOf=b=>{const i=places[b.id];return Number.isInteger(i)&&i>0?Math.min(i,b.p.length-1):0};
 const progress=(b,i)=>Math.min(100,Math.max(1,Math.round(i/Math.max(1,b.p.length-1)*100)));
 const savePlaces=()=>{clearTimeout(keepT);keepT=0;put('places',places)};
@@ -1337,7 +1338,7 @@ function keepPlace(b,i){if(!trail||Math.abs(i-trail.from)<trail.min&&!trail.move
 function readOn(b,i){read(b,i);trail={from:i,min:i?2:4};rd.i=rd.j=-1;$('rbody').querySelector('.on')?.classList.remove('on')}
 addEventListener('pagehide',()=>{if(keepT)savePlaces()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&keepT)savePlaces()});
 function read(b,i,j=i,s=false){
-  trail=null;
+  trail=null;if(!stay)ribbon=placeOf(b)||-1;
   if($('reader').hidden)ret=document.activeElement;
   rd={b,i,j,s,a:Math.max(0,i-15),z:Math.min(b.p.length,j+40)};
   place(b,i);
@@ -1381,7 +1382,7 @@ function targets(b,raw){
     if(n>8&&rxs.every(x=>x.test(s)))n=5;if(n<9)hit.push([n,i,t])});
   return[...out,...hit.sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(([,i,t])=>({i,t}))];
 }
-function jump(o){$('gdlg').close();const b=rd.b,t=trail,i=Math.min(o.i,b.p.length-1);read(b,i);trail=t;keepPlace(b,i);if(!o.on){rd.i=rd.j=-1;$('rbody').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}}
+function jump(o){$('gdlg').close();const b=rd.b,t=trail,i=Math.min(o.i,b.p.length-1);stay=true;read(b,i);stay=false;trail=t;keepPlace(b,i);if(!o.on){rd.i=rd.j=-1;$('rbody').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}}
 function goto(){
   const b=rd.b,d=$('gdlg'),here=b.toc[chapAt(b,rd.at)]?.[0];let list=[];
   const draw=()=>{const q=$('gq').value.trim();list=targets(b,q);
@@ -1507,7 +1508,7 @@ function render(){
   renderFavs();
   renderDir();$('books').replaceChildren(...shelf().map(b=>{const li=el('li'),open=bopen===b.id,h=btn('',()=>{bopen=open?null:b.id;render();$('books').querySelectorAll('.hit')[shelf().indexOf(b)]?.focus({preventScroll:true})},'hit');h.setAttribute('aria-expanded',open);li.append(h);
     if(open)li.className='open';
-    if(!open){const tx=el('span','tx');h.append(cover(b,cfg.grid),tx);tx.append(el('span','clamp',b.title),el('span','one',[b.on?'':tr('Hors des extraits'),b.nx?tr('Hors de la lecture croisée'):'',joinNames(cols().filter(c=>c.b.includes(b.id))),b.author].filter(Boolean).join(' · ')));return li}
+    if(!open){const tx=el('span','tx');h.append(marked(b,cover(b,cfg.grid)),tx);tx.append(el('span','clamp',b.title),el('span','one',[b.on?'':tr('Hors des extraits'),b.nx?tr('Hors de la lecture croisée'):'',joinNames(cols().filter(c=>c.b.includes(b.id))),b.author].filter(Boolean).join(' · ')));return li}
     h.append(iconed('up',el('span','one',tr('Replier'))));
     const n=el('p','name',b.title);
     const r=el('div','row');
@@ -1520,7 +1521,7 @@ function render(){
     if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()}));
     const del=el('p','row bdel');del.append(iconed('bin',btn(tr('Supprimer ce livre'),async()=>{if(!await ask(tr('Supprimer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Supprimer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » supprimé. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})})));
     const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
-    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));top.append(cover(b),side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
+    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));top.append(marked(b,cover(b)),side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
 }
 const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
 function iconed(k,b){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path'),t=el('span','',b.textContent);v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[k]);v.append(p);b.classList.add('ic');b.replaceChildren(v,t);return b}
@@ -1529,6 +1530,7 @@ function cover(b,full){
   if(b.cv){const i=el('img','cov');i.src=b.cv;i.alt='';i.decoding='async';return i}
   const t=b.title.replace(/^(?:l['’]|(?:la|le|les|the|il|lo|gli|der|die|das)\s)/i,'').trim()||b.title,c=el('span','cov gen g'+[...b.id].reduce((n,x)=>n+x.charCodeAt(0),0)%5,full?cut(b.title,48):[...t][0]?.toUpperCase()||'');c.setAttribute('aria-hidden','true');return c;
 }
+const marked=(b,c)=>{if(!placeOf(b))return c;const w=el('span','cvw');w.append(c);return w};
 let cvFor=null;
 $('cvf').onchange=async e=>{const b=cvFor,f=e.target.files[0];if(!b||!f)return;const c=await thumb(f);if(!c){say(tr("Cette image n'est pas lisible."));return}const old=b.cv;b.cv=c;saveBook(b);render();undo(tr('Couverture changée.'),()=>{if(old)b.cv=old;else delete b.cv;saveBook(b)})};
 /* répertoire : déplié d'office jusqu'à 5 livres, ensuite selon le dernier choix (cfg.dir) ; filtre dès 8 livres */
