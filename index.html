@@ -119,7 +119,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #gdlg{padding-top:0}#gdlg,#cross{margin-top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px))}#gdlg .top{position:sticky;top:0;z-index:1;background:var(--sheet);padding:16px 0 10px}#gdlg .top .row{justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap}#gdlg h2{margin:0}#gdt:focus{outline:none}#gdlg .top .txt{padding-right:0}#gq{width:100%}#gn{margin:0 0 8px}#gl{background:none;margin:0;border-radius:0;border-top:1px solid var(--line)}#gl .hit{padding:11px 0}#gl [aria-current]{font-weight:600;color:var(--key)}
 #rbody{max-width:680px;margin:auto;padding:24px 20px calc(40px + env(safe-area-inset-bottom,0px))}
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
-#rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px}
+#rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px;margin:0 -3px}#rbody p:has(>.go~.go){line-height:2.1}#rbody p:has(>.go~.go)>.go{display:inline-block;max-width:100%;line-height:1.35}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
 #dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}#books .full .row .txt{padding-left:0}#dview{padding:3px;margin-bottom:8px}#dview button{min-height:36px;height:36px;font-size:14px}
@@ -1268,25 +1268,34 @@ let rd=null,ret=null,goBack=null; // goBack : où revenir en fermant la lecture
 /* ---------- sommaire et index imprimés dans le livre ----------
    Une ligne mène à un chapitre si elle en reprend le titre, avec au moins deux autres lignes du même genre tout près : un titre isolé dans le texte n'est pas un sommaire. */
 const PART=/^\s*(?:(?:chapitre|chapter|capitolo|kapitel|le[cç]on|lesson|lezione|lektion|partie|part|parte|teil)\s+(?:\d+|[IVXLC]+)(?:\s*[.:)–—-]\s*|\s+)|(?:\d+|[IVXLC]+)\s*[.:)–—-]\s*|\d+\s+)(?=\S)/iu;
+const ART=/^\s*(?:(?:le\s+)?livre\s+(?:de\s+la|de\s+l['’]|des?|du)\s*|(?:les?|la|the|il|lo|gli|der|die|das)\s+|l['’]\s*)(?=\S)/iu,TOCT=/^\s*(table des mati[eè]res|sommaire|(?:table of )?contents|indice|sommario|inhalt(sverzeichnis)?)[\s\d.]*$/iu,
+  TOCB=/^\P{L}*(?:retour|revenir|back|return|torna|ritorno|zur[uü]ck)\P{L}.{0,20}?(?:table|sommaire|contents|indice|sommario|inhalt)/iu;
+/* paragraphe -> paragraphe visé, liste de [début, fin, paragraphe visé] si plusieurs titres se suivent, ou « liste » pour ouvrir « Aller à… » */
 function tocLinks(b){
   if(b._t)return b._t;
-  const K=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),bare0=s=>s.replace(PART,''),nopg=s=>s.replace(/(?:[\s.·…_]*\d{1,4}|[\s.·…_]+[ivxlc]+)\s*$/iu,''),full=new Map(),loose=new Map(),
+  const K=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),bare0=s=>s.replace(PART,'').replace(ART,''),nopg=s=>s.replace(/(?:[\s.·…_]*\d{1,4}|[\s.·…_]+[ivxlc]+)\s*$/iu,''),full=new Map(),loose=new Map(),
     add=(m,k,i)=>{if(k.length<2)return;if(!m.has(k))m.set(k,[]);if(!m.get(k).includes(i))m.get(k).push(i)};
   for(const[i,t]of[...b.toc,...b.h.map(i=>[i,b.p[i]])]){if(i>=b.p.length)continue;for(const x of /\p{L}\d+$/u.test(t)?[t,nopg(t)]:[t]){add(full,K(x),i);add(loose,K(bare0(x)),i)}}
   const out=new Map();let g=[];
   const end=()=>{const a=g[0]?.[0],z=g.at(-1)?.[0],l=[];let last=-1;for(const[i,c]of g){const o=c.filter(x=>x<a||x>z).sort((x,y)=>x-y),t=o.find(x=>x>last)??o[0];if(t!=null){l.push([i,t]);last=t}}if(new Set(l.map(x=>x[1])).size>2)for(const[i,t]of l)out.set(i,t);g=[]};
   if(full.size>2)b.p.forEach((t,i)=>{if(t.length>180||b._v&&verse(b,i))return;const c=full.get(K(t))||full.get(K(nopg(t)))||loose.get(K(bare0(t)))||loose.get(K(bare0(nopg(t))));if(!c||!c.some(x=>Math.abs(x-i)>1))return;if(g.length&&i-g.at(-1)[0]>4)end();g.push([i,c])});
-  end();return b._t=out;
+  end();
+  // plusieurs titres dans un même paragraphe : « Nombres 1 - Nombres 2 - … »
+  if(full.size>2)b.p.forEach((t,i)=>{if(out.has(i)||b._v&&verse(b,i)||!/\s[-–—]\s|[|•·]/.test(t))return;const g=[...t.matchAll(/(?:(?!\s[-–—](?:\s|$)|[|•·]).)+/gu)].map(m=>{const x=m[0],p=x.match(/^(?:\s|[-–—]\s)*/)[0].length,y=x.slice(p).trimEnd();return[m.index+p,m.index+p+y.length,y]}).filter(x=>x[2]);
+    if(g.length<3)return;let last=-1;const l=[];for(const[a,z,y]of g){const c=(y.length<120&&(full.get(K(y))||loose.get(K(bare0(y))))||[]).filter(x=>x!==i).sort((x,y)=>x-y),d=c.find(x=>x>Math.max(last,i))??c.find(x=>x>last)??c[0];if(d!=null){l.push([a,z,d]);last=d}}
+    if(l.length>=3&&l.length>=g.length*.6)out.set(i,l)});
+  let home;b.p.forEach((t,i)=>{if(t.length<80&&TOCB.test(t)&&!out.has(i)){home??=(x=>x?x[0]:(k=>k<0?'liste':k)(b.p.findIndex(t=>t.length<60&&TOCT.test(t))))(b.toc.find(x=>x[0]<b.p.length&&TOCT.test(x[1])));out.set(i,home)}});
+  return b._t=out;
 }
 /* numéros de page d'un index : [début, fin, paragraphe visé], seulement si le livre a des repères de page */
 const pageLinks=(b,i)=>{if(!b.pg.length||!/^(index|register|sachregister|indice analitico)/i.test(chapName(b,i)))return[];return[...b.p[i].matchAll(/(?<![\p{L}\d])\d{1,4}(?![\p{L}\d])/gu)].flatMap(m=>{const p=b.pg.find(x=>x[1]===m[0]);return p?[[m.index,m.index+m[0].length,p[0]]]:[]})};
 function follow(e){
   const a=e.target.closest?.('#rbody .go');if(!a||!getSelection().isCollapsed||e.target.closest('.hl'))return;
-  const b=rd.b,from=+a.closest('[data-i]').dataset.i,to=+a.dataset.go;e.preventDefault();e.stopPropagation();jump({i:to});undo(cut(chapName(b,to)||b.p[to],44),()=>jump({i:from}),tr('Retour'));
+  const b=rd.b,from=+a.closest('[data-i]').dataset.i,to=+a.dataset.go;e.preventDefault();e.stopPropagation();if(a.dataset.go==='liste'){goto();return}jump({i:to});undo(cut(chapName(b,to)||b.p[to],44),()=>jump({i:from}),tr('Retour'));
 }
 $('rbody').addEventListener('click',follow);$('rbody').addEventListener('keydown',e=>{if(e.key==='Enter')follow(e)});
 const link=(x,to)=>{x.classList.add('go');x.dataset.go=to;x.tabIndex=0;x.setAttribute('role','link');return x};
-function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':''));const t=tocLinks(rd.b).get(i);if(t!=null)link(p,t);else p._k=pageLinks(rd.b,i);return zone(p,rd.b,i,0,rd.b.p[i].length,rd.s)}
+function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':''));const t=tocLinks(rd.b).get(i);if(Array.isArray(t))p._k=t;else if(t!=null)link(p,t);else p._k=pageLinks(rd.b,i);return zone(p,rd.b,i,0,rd.b.p[i].length,rd.s)}
 function read(b,i,j=i,s=false){
   if($('reader').hidden)ret=document.activeElement;
   rd={b,i,j,s,a:Math.max(0,i-15),z:Math.min(b.p.length,j+40)};
