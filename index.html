@@ -256,6 +256,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.":"This is another version of “{0}”. On its page, “Replace the older version” carries over your highlights and settings.","« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.":"“{0}” keeps its title, collections, settings and bookmark. The older version will be deleted.","Favoris et surlignages repris : {0}.":"Favourites and highlights carried over: {0}.","Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.":"Passages not found in the new text: {0}. They will stay in Favourites, without a link to the book.","Remplacer l'ancienne version ?":"Replace the older version?","Remplacer l'ancienne version":"Replace the older version","Remplacer":"Replace","Ancienne version remplacée.":"Older version replaced.",
 "Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.":"Another book already has this title. The list shows which one is newest.","Importé le {0}":"Imported {0}","Version la plus récente":"Newest version","Version plus ancienne":"Older version",
 "Gras et italique ajoutés à « {0} ».":"Bold and italics added to “{0}”.",
 "« {0} » importé : {1}, {2}.":"“{0}” imported: {1}, {2}.","1 paragraphe":"1 paragraph","1 chapitre":"1 chapter","1 début d'extrait":"1 possible passage",
@@ -331,6 +332,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.":"È un'altra versione di «{0}». Nella sua scheda, «Sostituisci la versione precedente» riprende le tue evidenziazioni e impostazioni.","« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.":"«{0}» mantiene titolo, raccolte, impostazioni e segnalibro. La versione precedente sarà eliminata.","Favoris et surlignages repris : {0}.":"Preferiti ed evidenziazioni ripresi: {0}.","Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.":"Brani non trovati nel nuovo testo: {0}. Resteranno nei Preferiti, senza collegamento al libro.","Remplacer l'ancienne version ?":"Sostituire la versione precedente?","Remplacer l'ancienne version":"Sostituisci la versione precedente","Remplacer":"Sostituisci","Ancienne version remplacée.":"Versione precedente sostituita.",
 "Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.":"Un altro libro ha già questo titolo. L'elenco indica quale è il più recente.","Importé le {0}":"Importato il {0}","Version la plus récente":"Versione più recente","Version plus ancienne":"Versione precedente",
 "Gras et italique ajoutés à « {0} ».":"Grassetto e corsivo aggiunti a «{0}».",
 "« {0} » importé : {1}, {2}.":"«{0}» importato: {1}, {2}.","1 paragraphe":"1 paragrafo","1 chapitre":"1 capitolo","1 début d'extrait":"1 brano possibile",
@@ -551,6 +553,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.":"Das ist eine andere Version von «{0}». Auf der Buchseite übernimmt «Ältere Version ersetzen» deine Markierungen und Einstellungen.","« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.":"«{0}» behält Titel, Sammlungen, Einstellungen und Lesezeichen. Die ältere Version wird gelöscht.","Favoris et surlignages repris : {0}.":"Übernommene Favoriten und Markierungen: {0}.","Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.":"Im neuen Text nicht gefundene Stellen: {0}. Sie bleiben in den Favoriten, ohne Verbindung zum Buch.","Remplacer l'ancienne version ?":"Ältere Version ersetzen?","Remplacer l'ancienne version":"Ältere Version ersetzen","Remplacer":"Ersetzen","Ancienne version remplacée.":"Ältere Version ersetzt.",
 "Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.":"Ein anderes Buch hat bereits diesen Titel. Die Liste zeigt, welches das neuste ist.","Importé le {0}":"Importiert am {0}","Version la plus récente":"Neuste Version","Version plus ancienne":"Ältere Version",
 "Gras et italique ajoutés à « {0} ».":"Fett und Kursiv zu «{0}» hinzugefügt.",
 "« {0} » importé : {1}, {2}.":"«{0}» importiert: {1}, {2}.","1 paragraphe":"1 Absatz","1 chapitre":"1 Kapitel","1 début d'extrait":"1 möglicher Auszug",
@@ -980,7 +983,7 @@ async function load(files){
       {const x=books.find(x=>x.id===b.id),c=x&&!x.cv&&b.cv,f=x&&b.f&&JSON.stringify(b.f)!==JSON.stringify(x.f);if(c)x.cv=b.cv;if(f)x.f=b.f;if(c||f){await saveBook(x);if(c)log.push(tr('Couverture ajoutée à « {0} ».',x.title));if(f)log.push(tr('Gras et italique ajoutés à « {0} ».',x.title));continue}}
       if(books.some(x=>x.id===b.id)){log.push(tr('« {0} » est déjà là.',b.title));continue}
       try{await tx('books','readwrite',s=>s.put(b));navigator.storage?.persist?.().catch(()=>{})}catch(e){failed(e)}
-      books.push(prep(b));log.push(tr('« {0} » importé : {1}, {2}.',b.title,...sizes(b)));if(twin(b))log.push(tr('Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.'));
+      log.push(tr('« {0} » importé : {1}, {2}.',b.title,...sizes(b)));{const k=books.map(x=>[alike(b,x),x]).filter(x=>x[0]>=.5).sort((x,y)=>y[0]-x[0])[0];books.push(prep(b));if(k){b.r=k[1].id;await saveBook(b);log.push(tr("C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.",k[1].title))}else if(twin(b))log.push(tr('Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.'))};
     }catch(e){console.warn(e);log.push(tr('« {0} » : {1}.',f.name,e.mine?e.message:tr('fichier illisible')))}
   }
   if(!lasting)log.push(tr("Attention : l'enregistrement a échoué, tout sera perdu à la fermeture."));
@@ -991,7 +994,11 @@ async function load(files){
 /* b.d : date d'importation (absente pour les livres importés avant que l'app la retienne, donc plus anciens) */
 const added=b=>Number.isFinite(b.d)?new Date(b.d).toLocaleString(lg==='fr'?'fr-CH':lg==='de'?'de-CH':lg==='it'?'it-CH':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 /* deux livres du même titre : « recent » ou « old » */
-function twin(b){const o=books.filter(x=>x!==b&&same(x.title,b.title)).map(x=>x.d||0);if(!o.length)return'';const m=Math.max(...o),d=b.d||0;return d>m?'recent':d<m?'old':''}
+const related=b=>books.filter(x=>x!==b&&(same(x.title,b.title)||x.r===b.id||b.r===x.id));
+/* part du texte de b retrouvée telle quelle dans o, sur un échantillon ; b.r = livre dont b est une nouvelle version, même renommé */
+function alike(b,o){const l=b.p.filter(t=>t.length>40),n=Math.min(300,l.length);if(n<5)return 0;const has=new Set(o.p);let k=0;for(let i=0;i<n;i++)k+=has.has(l[Math.floor(i*l.length/n)]);return k/n}
+const older=b=>related(b).filter(x=>(x.d||0)<(b.d||0)).sort((x,y)=>(y.d||0)-(x.d||0))[0];
+function twin(b){const o=related(b).map(x=>x.d||0);if(!o.length)return'';const m=Math.max(...o),d=b.d||0;return d>m?'recent':d<m?'old':''}
 /* « 1 chapitre », « 2 chapitres » ; en français, zéro est au singulier */
 const count=(n,one,many)=>n===1?tr(one):n===0&&lg==='fr'?one.replace('1','0'):tr(many,num(n));
 const sizes=b=>[count(b.p.length,'1 paragraphe','{0} paragraphes'),count(b.toc.length,'1 chapitre','{0} chapitres')];
@@ -1576,13 +1583,14 @@ function render(){
     use.append(el('legend','',tr('Utiliser ce livre pour :')),opt('Les extraits proposés',b.on,v=>{b.on=v}),...(books.length>1?[opt('La lecture croisée',!b.nx,v=>{if(v)delete b.nx;else b.nx=true})]:[]));
     const at=placeOf(b);r.prepend(iconed('book',btn(at?tr('Reprendre'):tr('Lire'),()=>readOn(b,at),'go')),...(at?[btn(tr('Depuis le début'),()=>restart(b))]:[]));
     if(cols().length){const c=cols().filter(c=>c.b.includes(b.id));r.append(btn(c.length?tr('Collections : {0}',cut(joinNames(c),40)):tr('Ajouter à une collection'),()=>sortInto('b',b.id,tr('Collections'),b.title)));iconed('cols',r.lastChild)}
+    if(twin(b)==='recent'){const o=older(b);if(o&&(b.r===o.id||alike(b,o)>=.3))r.append(iconed('swap',btn(tr("Remplacer l'ancienne version"),()=>replaceOld(b,o))))}
     r.append(iconed('pen',btn(tr('Modifier le titre'),()=>editBook(b))));
     if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()}));
     const del=el('p','row bdel');del.append(iconed('bin',btn(tr('Supprimer ce livre'),async()=>{if(!await ask(tr('Supprimer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Supprimer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » supprimé. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})})));
     const i=el('p','note',[b.author,...sizes(b),count(starts(b).length,"1 début d'extrait","{0} débuts d'extraits")].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(b.d)side.append(el('p','note bdt',tr('Importé le {0}',added(b))));if(twin(b))side.append(el('p','note bkm',twinName(b)));if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));const cb=btn('',()=>readOn(b,placeOf(b)),'cvb');cb.tabIndex=-1;cb.setAttribute('aria-hidden','true');cb.append(marked(b,cover(b)));top.append(cb,side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
 }
-const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
+const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',swap:'M4 9H19M15 5L19 9L15 13M20 15H5M9 11L5 15L9 19',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
 function iconed(k,b){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path'),t=el('span','',b.textContent);v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[k]);v.append(p);b.classList.add('ic');b.replaceChildren(v,t);return b}
 /* couverture du livre, ou à défaut une couverture dessinée : titre en damier, initiale en liste */
 function cover(b,full){
@@ -1591,6 +1599,51 @@ function cover(b,full){
 }
 const marked=(b,c)=>{if(!placeOf(b))return c;const w=el('span','cvw');w.append(c);return w};
 const twinName=b=>({recent:tr('Version la plus récente'),old:tr('Version plus ancienne')})[twin(b)]||'';
+/* ---------- remplacer une ancienne version ----------
+   align : pour chaque paragraphe de l'ancien texte, sa place dans le nouveau (ou null). */
+function align(o,b){
+  const at=new Map(),m=[];b.p.forEach((t,i)=>{at.has(t)?at.get(t).push(i):at.set(t,[i])});let d=0;
+  o.p.forEach((t,i)=>{const c=at.get(t);if(!c){m.push(null);return}let k=c[0];for(const x of c)if(Math.abs(x-i-d)<Math.abs(k-i-d))k=x;m.push(k);if(t.length>30)d=k-i});
+  const words=t=>new Set(norm(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean)),near=(x,y)=>{const a=words(x),c=words(y);let n=0;for(const w of a)n+=c.has(w);return a.size+c.size?2*n/(a.size+c.size):0};
+  const exact=m.slice();let prev=-1;
+  for(let i=0;i<m.length;i++){if(exact[i]!=null){prev=i;continue}let nx=i+1;while(nx<m.length&&exact[nx]==null&&nx-i<400)nx++;
+    const c=[prev>=0?exact[prev]+i-prev:i,nx<m.length&&exact[nx]!=null?exact[nx]-(nx-i):null].flatMap(x=>x==null?[]:[x,x-1,x+1]).filter(x=>x>=0&&x<b.p.length);let best=.5;for(const x of new Set(c)){const v=near(o.p[i],b.p[x]);if(v>best){best=v;m[i]=x}}}
+  return m;
+}
+/* position s d'un ancien paragraphe dans le nouveau : avant ou après la partie modifiée */
+function shift(x,y,s,end){if(x===y)return s;let a=0,z=0;const n=Math.min(x.length,y.length);while(a<n&&x[a]===y[a])a++;while(z<n-a&&x[x.length-1-z]===y[y.length-1-z])z++;return s<=a?s:s>=x.length-z?s+y.length-x.length:end?y.length-z:a}
+function spanTo(o,b,m,i,s,j,e){
+  const ni=m[i],nj=m[j];if(ni==null||nj==null||nj<ni||nj-ni>j-i+3)return null;const x=o.p[i],y=b.p[ni];
+  if(i===j&&x!==y){const w=x.slice(s,e),k=y.indexOf(w);if(k>=0&&y.indexOf(w,k+1)<0)return{i:ni,s:k,j:nj,e:k+w.length}}
+  const r={i:ni,s:shift(x,y,s,false),j:nj,e:shift(o.p[j],b.p[nj],e,true)};return before(r.i,r.s,r.j,r.e)?r:null;
+}
+const favKey=x=>x.b+':'+x.i+':'+x.j+':'+x.text.length+':'+x.text.slice(0,24);
+function moveAll(o,b){
+  const m=align(o,b),swap=new Map();let lost=0;
+  const nf=favs.map(x=>{if(x.b!==o.id)return x;const pre=x.text.startsWith('[…] ')?'[…] ':'',post=x.text.endsWith(' […]')?' […]':'',core=x.text.slice(pre.length,post?-4:undefined);let r=null,text='';
+    if(x.i===x.j){const k=o.p[x.i]?.indexOf(core)??-1;r=k<0?null:spanTo(o,b,m,x.i,k,x.i,k+core.length);if(r)text=pre+b.p[r.i].slice(r.s,r.e)+post}
+    else if(o.p.slice(x.i,x.j+1).join('\n')===x.text){r=spanTo(o,b,m,x.i,0,x.j,o.p[x.j].length);if(r)text=b.p.slice(r.i,r.j+1).join('\n')}
+    if(!r){lost++;return x}const y={...x,b:b.id,i:r.i,j:r.j,text};y.k=favKey(y);swap.set(pkey(x),pkey(y));return y});
+  const seenK=new Map(),f2=[];for(const x of nf){const y=seenK.get(x.k);if(y){if(!y.n&&x.n)y.n=x.n}else{seenK.set(x.k,x);f2.push(x)}}
+  const taken=hls.filter(h=>h.b===b.id),h2=hls.map(h=>{if(h.b!==o.id)return h;const r=spanTo(o,b,m,h.i,h.s,h.j,h.e),y=r&&{...h,...r,b:b.id};if(!y||taken.some(t=>touch(t,y))){lost++;return h}y.text=textOf(b,y);taken.push(y);swap.set(pkey(h),pkey(y));return y});
+  let at=0;if(placeOf(o))for(let i=placeOf(o);i>=0&&!at;i--)at=m[i]??0;
+  return{favs:f2,hls:h2,swap,lost,moved:swap.size,at};
+}
+async function replaceOld(b,o){
+  const r=moveAll(o,b);
+  const d=[tr("« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.",cut(o.title,70))];
+  if(r.moved)d.push(tr('Favoris et surlignages repris : {0}.',r.moved));if(r.lost)d.push(tr('Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.',r.lost));
+  if(!await ask(tr("Remplacer l'ancienne version ?"),d.join(' '),tr('Remplacer')))return;
+  const old={favs,hls,cols:cloneCols(),places:{...places},b:{title:b.title,author:b.author,on:b.on,nx:b.nx,off:b.off,cv:b.cv,r:b.r}},names=new Set(b.toc.map(x=>x[1]));
+  const keep=()=>{savePlaces();put('favs',favs);saveH();saveBook(b)};
+  favs=r.favs;hls=r.hls;
+  for(const x of[...favs,...hls])if(x.b===b.id&&[...r.swap.values()].includes(pkey(x)))x.ref=refOf(x);
+  Object.assign(b,{title:o.title,author:o.author||b.author,on:o.on,off:[...new Set([...b.off,...o.off.filter(x=>names.has(x))])]});if(o.nx)b.nx=true;else delete b.nx;if(!b.cv&&o.cv)b.cv=o.cv;delete b.r;
+  setCols(cloneCols().map(c=>{if(c.b.includes(o.id))c.b=[...new Set(c.b.map(x=>x===o.id?b.id:x))];c.p=[...new Set(c.p.map(k=>r.swap.get(k)||k))];return c}));
+  if(!places[b.id]&&r.at)places[b.id]=r.at;delete places[o.id];
+  const k=books.indexOf(o);books.splice(k,1);tx('books','readwrite',s=>s.delete(o.id)).catch(failed);keep();past=past.filter(x=>x.b!==o.id);if(cur?.b===o.id)cur=pick();render();
+  undo(tr('Ancienne version remplacée.'),()=>{favs=old.favs;hls=old.hls;places=old.places;Object.assign(b,old.b);for(const f of['nx','cv','r'])if(b[f]===undefined)delete b[f];books.push(o);saveBook(o);setCols(old.cols);keep()});
+}
 let cvFor=null;
 $('cvf').onchange=async e=>{const b=cvFor,f=e.target.files[0];if(!b||!f)return;const c=await thumb(f);if(!c){say(tr("Cette image n'est pas lisible."));return}const old=b.cv;b.cv=c;saveBook(b);render();undo(tr('Couverture changée.'),()=>{if(old)b.cv=old;else delete b.cv;saveBook(b)})};
 /* répertoire : déplié d'office jusqu'à 5 livres, ensuite selon le dernier choix (cfg.dir) ; filtre dès 8 livres */
