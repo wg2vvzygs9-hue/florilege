@@ -121,6 +121,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
 #rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px;margin:0 -3px}#rbody p:has(>.go~.go){line-height:2.1}#rbody p:has(>.go~.go)>.go{display:inline-block;max-width:100%;line-height:1.35}
 #rbody .bk{position:relative}#rbody .bk::before,.cvw::after{content:'';position:absolute;background:var(--heart);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}#rbody .bk::before{left:-15px;top:.35em;width:8px;height:22px}.cvw{position:relative;flex:none;display:block}.cvw::after{right:5px;top:-2px;width:8px;height:18px;filter:drop-shadow(0 1px 1px #0006)}#books .bkh .cvw::after{right:9px;width:11px;height:26px}
+.cvb{flex:none;height:auto;min-height:0;padding:0;border:0;border-radius:4px;background:none}.cvb:active{transform:scale(.96)}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
 #dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 10px}#books .full .row .txt{padding-left:0}#dbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}#dview{flex:1;min-width:0;padding:3px;margin:0}#dsort{flex:none;gap:4px;padding:0 13px 0 9px;font-size:14px}#books .hit .one.ic{display:inline-flex;gap:5px;padding:0}.one.ic svg{width:18px;height:18px}#dview button{min-height:36px;height:36px;font-size:14px}
@@ -254,6 +255,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Ouvrir « {0} »":"Open “{0}”",
 "Marque-page remis au début.":"Bookmark reset to the start.",
 "Reprendre":"Resume","Depuis le début":"From the start","Tu en es à {0} %":"You're at {0}%",
 "Titre et auteur":"Title and author","Auteur":"Author","Modifier le titre":"Edit title","Livre modifié.":"Book updated.",
@@ -325,6 +327,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Ouvrir « {0} »":"Apri «{0}»",
 "Marque-page remis au début.":"Segnalibro riportato all'inizio.",
 "Reprendre":"Riprendi","Depuis le début":"Dall'inizio","Tu en es à {0} %":"Sei al {0}%",
 "Titre et auteur":"Titolo e autore","Auteur":"Autore","Modifier le titre":"Modifica titolo","Livre modifié.":"Libro modificato.",
@@ -542,6 +545,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Ouvrir « {0} »":"«{0}» öffnen",
 "Marque-page remis au début.":"Lesezeichen auf den Anfang gesetzt.",
 "Reprendre":"Weiterlesen","Depuis le début":"Von vorn","Tu en es à {0} %":"Du bist bei {0} %",
 "Titre et auteur":"Titel und Autor","Auteur":"Autor","Modifier le titre":"Titel ändern","Livre modifié.":"Buch geändert.",
@@ -1530,7 +1534,7 @@ function render(){
     if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()}));
     const del=el('p','row bdel');del.append(iconed('bin',btn(tr('Supprimer ce livre'),async()=>{if(!await ask(tr('Supprimer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Supprimer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » supprimé. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})})));
     const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
-    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));top.append(marked(b,cover(b)),side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
+    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));const cb=btn('',()=>readOn(b,placeOf(b)),'cvb');cb.setAttribute('aria-label',tr('Ouvrir « {0} »',b.title));cb.append(marked(b,cover(b)));top.append(cb,side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
 }
 const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
 function iconed(k,b){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path'),t=el('span','',b.textContent);v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[k]);v.append(p);b.classList.add('ic');b.replaceChildren(v,t);return b}
