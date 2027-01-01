@@ -122,7 +122,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px;margin:0 -3px}#rbody p:has(>.go~.go){line-height:2.1}#rbody p:has(>.go~.go)>.go{display:inline-block;max-width:100%;line-height:1.35}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
-#dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 10px}#books .full .row .txt{padding-left:0}#dview{padding:3px;margin-bottom:8px}#dview button{min-height:36px;height:36px;font-size:14px}
+#dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 10px}#books .full .row .txt{padding-left:0}#dbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}#dview{flex:1;min-width:0;padding:3px;margin:0}#dsort{flex:none;gap:4px;padding:0 13px 0 9px;font-size:14px}#books .hit .one.ic{display:inline-flex;gap:5px;padding:0}.one.ic svg{width:18px;height:18px}#dview button{min-height:36px;height:36px;font-size:14px}
 .cov{flex:none;display:block;width:40px;height:58px;object-fit:cover;border-radius:4px;box-shadow:0 1px 4px #0004;background:var(--line)}
 .cov.gen{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff8ec;font:600 20px/1.25 Literata,Georgia,serif;text-shadow:0 1px 2px #0005}
 .cov.g0{background:linear-gradient(160deg,#a8625c,#7d4440)}.cov.g1{background:linear-gradient(160deg,#7f8f5d,#55653c)}.cov.g2{background:linear-gradient(160deg,#b58345,#835a28)}.cov.g3{background:linear-gradient(160deg,#6b7f8c,#465762)}.cov.g4{background:linear-gradient(160deg,#8b6a86,#5e445b)}
@@ -183,7 +183,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <section class="box" id="dir" aria-labelledby="dirt" hidden>
     <h2><button id="dirb" data-a="dir" aria-controls="dirc"><span id="dirt"></span></button></h2>
     <div id="dirc"><input id="bq" type="search" autocorrect="off" placeholder="Filtrer" aria-label="Filtrer les livres" hidden>
-    <div class="tabs" role="group" aria-label="Présentation" id="dview"><button data-a="dview" value="">Liste</button><button data-a="dview" value="1">Damier</button></div>
+    <div id="dbar"><div class="tabs" role="group" aria-label="Présentation" id="dview"><button data-a="dview" value="">Liste</button><button data-a="dview" value="1">Damier</button></div><button data-a="dsort" id="dsort"></button></div>
     <ul class="list tight" id="books"></ul><p class="note" id="bnone" role="status"></p></div>
   </section>
   <section class="box" id="cols" aria-labelledby="colst" hidden>
@@ -249,6 +249,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Tri : de A à Z":"Sorted A to Z","Tri : de Z à A":"Sorted Z to A",
 "Utiliser ce livre pour :":"Use this book for:","Les extraits proposés":"Suggested passages","La lecture croisée":"Cross-reading",
 "Retour":"Back",
 "Présentation":"Layout","Liste":"List","Damier":"Grid","Changer la couverture":"Change cover","Choisir une couverture":"Choose a cover","Couverture changée.":"Cover changed.","Couverture ajoutée à « {0} ».":"Cover added to “{0}”.","Cette image n'est pas lisible.":"This image can't be read.",
@@ -317,6 +318,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Tri : de A à Z":"Ordine: dalla A alla Z","Tri : de Z à A":"Ordine: dalla Z alla A",
 "Utiliser ce livre pour :":"Usa questo libro per:","Les extraits proposés":"I brani proposti","La lecture croisée":"La lettura incrociata",
 "Retour":"Indietro",
 "Présentation":"Visualizzazione","Liste":"Elenco","Damier":"Griglia","Changer la couverture":"Cambia copertina","Choisir une couverture":"Scegli una copertina","Couverture changée.":"Copertina cambiata.","Couverture ajoutée à « {0} ».":"Copertina aggiunta a «{0}».","Cette image n'est pas lisible.":"Questa immagine non è leggibile.",
@@ -532,6 +534,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Tri : de A à Z":"Sortierung: A bis Z","Tri : de Z à A":"Sortierung: Z bis A",
 "Utiliser ce livre pour :":"Dieses Buch verwenden für:","Les extraits proposés":"Vorgeschlagene Auszüge","La lecture croisée":"Das Querlesen",
 "Retour":"Zurück",
 "Présentation":"Ansicht","Liste":"Liste","Damier":"Kacheln","Changer la couverture":"Cover ändern","Choisir une couverture":"Cover wählen","Couverture changée.":"Cover geändert.","Couverture ajoutée à « {0} ».":"Cover zu «{0}» hinzugefügt.","Cette image n'est pas lisible.":"Dieses Bild ist nicht lesbar.",
@@ -1468,10 +1471,10 @@ function render(){
   const v=$('qb').value;$('qb').replaceChildren(new Option(tr('Tous les livres'),''),...(withBooks().length?[group(tr('Collections'),withBooks().map(c=>new Option(c.n,'c:'+c.id))),group(tr('Livres'),books.map(b=>new Option(b.title,b.id)))]:books.map(b=>new Option(b.title,b.id))));$('qb').value=books.some(b=>b.id===v)||withBooks().some(c=>'c:'+c.id===v)?v:'';
   renderCols();
   renderFavs();
-  renderDir();$('books').replaceChildren(...books.filter(inDir).map(b=>{const li=el('li'),open=bopen===b.id,h=btn('',()=>{bopen=open?null:b.id;render();$('books').querySelectorAll('.hit')[books.filter(inDir).indexOf(b)]?.focus({preventScroll:true})},'hit');h.setAttribute('aria-expanded',open);li.append(h);
+  renderDir();$('books').replaceChildren(...shelf().map(b=>{const li=el('li'),open=bopen===b.id,h=btn('',()=>{bopen=open?null:b.id;render();$('books').querySelectorAll('.hit')[shelf().indexOf(b)]?.focus({preventScroll:true})},'hit');h.setAttribute('aria-expanded',open);li.append(h);
     if(open)li.className='open';
     if(!open){const tx=el('span','tx');h.append(cover(b,cfg.grid),tx);tx.append(el('span','clamp',b.title),el('span','one',[b.on?'':tr('Hors des extraits'),b.nx?tr('Hors de la lecture croisée'):'',joinNames(cols().filter(c=>c.b.includes(b.id))),b.author].filter(Boolean).join(' · ')));return li}
-    h.append(el('span','one',tr('Replier')));
+    h.append(iconed('up',el('span','one',tr('Replier'))));
     const n=el('input','name');n.id='n-'+b.id;n.value=b.title;n.setAttribute('aria-label',tr('Titre du livre'));n.onchange=()=>{b.title=n.value.trim()||b.title;saveBook(b);setTimeout(render,300)}; // plus tard : redessiner tout de suite ferait perdre le toucher en cours sur un bouton
     const r=el('div','row');
     // réglages en cases à cocher, à part des boutons : « Lire » + « Dans les extraits » se lisait comme une seule phrase
@@ -1484,7 +1487,7 @@ function render(){
     const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);top.append(cover(b),side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
 }
-const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
+const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
 function iconed(k,b){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path'),t=el('span','',b.textContent);v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[k]);v.append(p);b.classList.add('ic');b.replaceChildren(v,t);return b}
 /* couverture du livre, ou à défaut une couverture dessinée : titre en damier, initiale en liste */
 function cover(b,full){
@@ -1495,10 +1498,12 @@ let cvFor=null;
 $('cvf').onchange=async e=>{const b=cvFor,f=e.target.files[0];if(!b||!f)return;const c=await thumb(f);if(!c){say(tr("Cette image n'est pas lisible."));return}const old=b.cv;b.cv=c;saveBook(b);render();undo(tr('Couverture changée.'),()=>{if(old)b.cv=old;else delete b.cv;saveBook(b)})};
 /* répertoire : déplié d'office jusqu'à 5 livres, ensuite selon le dernier choix (cfg.dir) ; filtre dès 8 livres */
 const dirOpen=()=>cfg.dir??books.length<6;
+/* livres affichés dans le répertoire ; seul l'affichage est inversé, l'ordre ailleurs reste de A à Z */
+const shelf=()=>{const l=books.filter(inDir);return cfg.desc?l.reverse():l};
 const inDir=b=>{const w=books.length<8?[]:norm($('bq').value).split(/\s+/).filter(Boolean),n=norm([b.title,b.author,joinNames(cols().filter(c=>c.b.includes(b.id)))].join(' '));return w.every(t=>n.includes(t))};
 function renderDir(){
   const n=books.filter(inDir).length;$('dir').hidden=!books.length;$('dirt').textContent=tr('Répertoire des livres ({0})',books.length);
-  $('dirb').setAttribute('aria-expanded',dirOpen());$('dirc').hidden=!dirOpen();$('bq').hidden=books.length<8;$('books').classList.toggle('grid',!!cfg.grid);for(const x of $('dview').children)x.setAttribute('aria-pressed',!!x.value===!!cfg.grid);$('books').hidden=!n;$('bnone').textContent=n?'':tr('Aucun livre ne correspond à ce filtre.');
+  $('dirb').setAttribute('aria-expanded',dirOpen());$('dirc').hidden=!dirOpen();$('bq').hidden=books.length<8;$('books').classList.toggle('grid',!!cfg.grid);{const d=$('dsort');d.textContent=cfg.desc?'Z–A':'A–Z';iconed(cfg.desc?'desc':'asc',d);d.setAttribute('aria-label',cfg.desc?tr('Tri : de Z à A'):tr('Tri : de A à Z'));d.hidden=books.length<2}for(const x of $('dview').children)x.setAttribute('aria-pressed',!!x.value===!!cfg.grid);$('books').hidden=!n;$('bnone').textContent=n?'':tr('Aucun livre ne correspond à ce filtre.');
 }
 let bopen=null; // livre déplié dans la liste
 /* liste compacte : deux lignes par passage, un toucher pour déplier */
@@ -1601,6 +1606,7 @@ const acts={
     for(const d of document.querySelectorAll('#help details'))d.open=d.dataset.os===os;$('help').showModal();$('help').scrollTop=0},
   prefs(){$('prefs').showModal();$('prefs').scrollTop=0},
   goto,
+  dsort(){cfg.desc=!cfg.desc;put('cfg',cfg);render()},
   dview(b){cfg.grid=!!b.value;bopen=null;put('cfg',cfg);render()},
   dir(){cfg.dir=!dirOpen();put('cfg',cfg);if(!cfg.dir){bopen=null;$('bq').value=''}render()},
   shut(b){b.closest('dialog').close()},
