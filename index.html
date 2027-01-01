@@ -255,7 +255,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
-"« {0} » importé : {1}, {2}.":"“{0}” imported: {1}, {2}.","1 paragraphe":"1 paragraph","1 chapitre":"1 chapter","1 début d'extrait":"1 passage start",
+"« {0} » importé : {1}, {2}.":"“{0}” imported: {1}, {2}.","1 paragraphe":"1 paragraph","1 chapitre":"1 chapter","1 début d'extrait":"1 possible passage",
 "Ouvrir « {0} »":"Open “{0}”",
 "Marque-page remis au début.":"Bookmark reset to the start.",
 "Reprendre":"Resume","Depuis le début":"From the start","Tu en es à {0} %":"You're at {0}%",
@@ -328,7 +328,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
-"« {0} » importé : {1}, {2}.":"«{0}» importato: {1}, {2}.","1 paragraphe":"1 paragrafo","1 chapitre":"1 capitolo","1 début d'extrait":"1 inizio di brano",
+"« {0} » importé : {1}, {2}.":"«{0}» importato: {1}, {2}.","1 paragraphe":"1 paragrafo","1 chapitre":"1 capitolo","1 début d'extrait":"1 brano possibile",
 "Ouvrir « {0} »":"Apri «{0}»",
 "Marque-page remis au début.":"Segnalibro riportato all'inizio.",
 "Reprendre":"Riprendi","Depuis le début":"Dall'inizio","Tu en es à {0} %":"Sei al {0}%",
@@ -546,7 +546,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
-"« {0} » importé : {1}, {2}.":"«{0}» importiert: {1}, {2}.","1 paragraphe":"1 Absatz","1 chapitre":"1 Kapitel","1 début d'extrait":"1 Auszugsanfang",
+"« {0} » importé : {1}, {2}.":"«{0}» importiert: {1}, {2}.","1 paragraphe":"1 Absatz","1 chapitre":"1 Kapitel","1 début d'extrait":"1 möglicher Auszug",
 "Ouvrir « {0} »":"«{0}» öffnen",
 "Marque-page remis au début.":"Lesezeichen auf den Anfang gesetzt.",
 "Reprendre":"Weiterlesen","Depuis le début":"Von vorn","Tu en es à {0} %":"Du bist bei {0} %",
