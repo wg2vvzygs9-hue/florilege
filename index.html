@@ -1273,16 +1273,25 @@ const ART=/^\s*(?:(?:le\s+)?livre\s+(?:de\s+la|de\s+l['’]|des?|du)\s*|(?:les?|
 /* paragraphe -> paragraphe visé, liste de [début, fin, paragraphe visé] si plusieurs titres se suivent, ou « liste » pour ouvrir « Aller à… » */
 function tocLinks(b){
   if(b._t)return b._t;
-  const K=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),bare0=s=>s.replace(PART,'').replace(ART,''),nopg=s=>s.replace(/(?:[\s.·…_]*\d{1,4}|[\s.·…_]+[ivxlc]+)\s*$/iu,''),full=new Map(),loose=new Map(),
+  const K=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),bare0=s=>s.replace(PART,'').replace(ART,''),nopg=s=>s.replace(/(?:[\s.·…_]*\d{1,4}|[\s.·…_]+[ivxlc]+)\s*$/iu,''),full=new Map(),loose=new Map(),tags=new Map(),lines=new Map(),lineTag=new Map(),
+    // « Leçon 3-A — Comment méditer » -> « lecon 3a »
+    tag=s=>{const m=s.match(/^\s*(\p{L}{3,})\s+(\d+|[IVXLC]+(?!\p{L}))(?:\s?-?\s?(\p{Lu})(?![\p{L}'’]))?/u);return m?norm(m[1]+' '+m[2]+(m[3]||'')):''},words=s=>K(s).split(' ').filter(x=>x.length>3),
     add=(m,k,i)=>{if(k.length<2)return;if(!m.has(k))m.set(k,[]);if(!m.get(k).includes(i))m.get(k).push(i)};
-  for(const[i,t]of[...b.toc,...b.h.map(i=>[i,b.p[i]])]){if(i>=b.p.length)continue;for(const x of /\p{L}\d+$/u.test(t)?[t,nopg(t)]:[t]){add(full,K(x),i);add(loose,K(bare0(x)),i)}}
+  for(const[i,t]of[...b.toc,...b.h.map(i=>[i,b.p[i]])]){if(i>=b.p.length)continue;for(const x of /\p{L}\d+$/u.test(t)?[t,nopg(t)]:[t]){add(full,K(x),i);add(loose,K(bare0(x)),i);add(tags,tag(x),i)}}
   const out=new Map();let g=[];
-  const end=()=>{const a=g[0]?.[0],z=g.at(-1)?.[0],l=[];let last=-1;for(const[i,c]of g){const o=c.filter(x=>x<a||x>z).sort((x,y)=>x-y),t=o.find(x=>x>last)??o[0];if(t!=null){l.push([i,t]);last=t}}if(new Set(l.map(x=>x[1])).size>2)for(const[i,t]of l)out.set(i,t);g=[]};
+  const end=()=>{const a=g[0]?.[0],z=g.at(-1)?.[0],l=[];let last=-1;for(const[i,c]of g){const o=c.filter(x=>x<a||x>z).sort((x,y)=>x-y),t=o.find(x=>x>last)??o[0];if(t!=null){l.push([i,t]);last=t}}if(new Set(l.map(x=>x[1])).size>2){for(const[i,t]of l)out.set(i,t);
+      // lignes oubliées au milieu du sommaire : par numéro, puis par texte, puis par ressemblance, entre la cible d'avant et celle d'après
+      for(let n=0;n+1<l.length;n++)for(let i=l[n][0]+1,lo=l[n][1];i<l[n+1][0];i++){const t=b.p[i],hi=l[n+1][1]>lo?l[n+1][1]:b.p.length;if(t.length>180)continue;
+        const pools=[tags.get(tag(t)),lines.get(K(t)),lines.get(K(nopg(t))),lineTag.get(tag(t))].map(c=>(c||[]).filter(x=>x<a||x>z)),w=words(nopg(t));let c=pools.map(p=>p.find(x=>x>lo&&x<hi)).find(x=>x!=null);
+        if(c==null&&w.length)c=[...b.toc,...b.h.map(i=>[i,b.p[i]])].filter(([x,y])=>x>lo&&x<hi&&(x<a||x>z)&&(y=>y.length&&2*w.filter(k=>y.includes(k)).length/(w.length+y.length)>=.6)(words(y))).map(x=>x[0]).sort((x,y)=>x-y)[0];
+        c??=pools.find(p=>p.length===1)?.[0];if(c!=null){out.set(i,c);if(c>lo&&c<hi)lo=c}}}
+    g=[]};
+  if(full.size>2)b.p.forEach((t,i)=>{if(t.length>180||b._v&&verse(b,i))return;add(lines,K(t),i);const k=tag(t);if(k)add(lineTag,k,i)});
   if(full.size>2)b.p.forEach((t,i)=>{if(t.length>180||b._v&&verse(b,i))return;const c=full.get(K(t))||full.get(K(nopg(t)))||loose.get(K(bare0(t)))||loose.get(K(bare0(nopg(t))));if(!c||!c.some(x=>Math.abs(x-i)>1))return;if(g.length&&i-g.at(-1)[0]>4)end();g.push([i,c])});
   end();
   // plusieurs titres dans un même paragraphe : « Nombres 1 - Nombres 2 - … »
   if(full.size>2)b.p.forEach((t,i)=>{if(out.has(i)||b._v&&verse(b,i)||!/\s[-–—]\s|[|•·]/.test(t))return;const g=[...t.matchAll(/(?:(?!\s[-–—](?:\s|$)|[|•·]).)+/gu)].map(m=>{const x=m[0],p=x.match(/^(?:\s|[-–—]\s)*/)[0].length,y=x.slice(p).trimEnd();return[m.index+p,m.index+p+y.length,y]}).filter(x=>x[2]);
-    if(g.length<3)return;let last=-1;const l=[];for(const[a,z,y]of g){const c=(y.length<120&&(full.get(K(y))||loose.get(K(bare0(y))))||[]).filter(x=>x!==i).sort((x,y)=>x-y),d=c.find(x=>x>Math.max(last,i))??c.find(x=>x>last)??c[0];if(d!=null){l.push([a,z,d]);last=d}}
+    if(g.length<3)return;let last=-1;const l=[];for(const[a,z,y]of g){const c=(y.length<120&&(full.get(K(y))||loose.get(K(bare0(y)))||tags.get(tag(y)))||[]).filter(x=>x!==i).sort((x,y)=>x-y),d=c.find(x=>x>Math.max(last,i))??c.find(x=>x>last)??c[0];if(d!=null){l.push([a,z,d]);last=d}}
     if(l.length>=3&&l.length>=g.length*.6)out.set(i,l)});
   let home;b.p.forEach((t,i)=>{if(t.length<80&&TOCB.test(t)&&!out.has(i)){home??=(x=>x?x[0]:(k=>k<0?'liste':k)(b.p.findIndex(t=>t.length<60&&TOCT.test(t))))(b.toc.find(x=>x[0]<b.p.length&&TOCT.test(x[1])));out.set(i,home)}});
   return b._t=out;
