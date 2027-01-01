@@ -254,6 +254,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Marque-page remis au début.":"Bookmark reset to the start.",
 "Reprendre":"Resume","Depuis le début":"From the start","Tu en es à {0} %":"You're at {0}%",
 "Titre et auteur":"Title and author","Auteur":"Author","Modifier le titre":"Edit title","Livre modifié.":"Book updated.",
 "Tri : de A à Z":"Sorted A to Z","Tri : de Z à A":"Sorted Z to A",
@@ -324,6 +325,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Marque-page remis au début.":"Segnalibro riportato all'inizio.",
 "Reprendre":"Riprendi","Depuis le début":"Dall'inizio","Tu en es à {0} %":"Sei al {0}%",
 "Titre et auteur":"Titolo e autore","Auteur":"Autore","Modifier le titre":"Modifica titolo","Livre modifié.":"Libro modificato.",
 "Tri : de A à Z":"Ordine: dalla A alla Z","Tri : de Z à A":"Ordine: dalla Z alla A",
@@ -540,6 +542,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Marque-page remis au début.":"Lesezeichen auf den Anfang gesetzt.",
 "Reprendre":"Weiterlesen","Depuis le début":"Von vorn","Tu en es à {0} %":"Du bist bei {0} %",
 "Titre et auteur":"Titel und Autor","Auteur":"Autor","Modifier le titre":"Titel ändern","Livre modifié.":"Buch geändert.",
 "Tri : de A à Z":"Sortierung: A bis Z","Tri : de Z à A":"Sortierung: Z bis A",
@@ -1331,6 +1334,11 @@ const progress=(b,i)=>Math.min(100,Math.max(1,Math.round(i/Math.max(1,b.p.length
 const savePlaces=()=>{clearTimeout(keepT);keepT=0;put('places',places)};
 function keepPlace(b,i){if(!trail||Math.abs(i-trail.from)<trail.min&&!trail.moved||places[b.id]===i)return;trail.moved=true;places[b.id]=i;if(!keepT)keepT=setTimeout(savePlaces,800)}
 function readOn(b,i){read(b,i);trail={from:i,min:i?2:4};rd.i=rd.j=-1;$('rbody').querySelector('.on')?.classList.remove('on')}
+/* repartir de zéro : le marque-page est retiré, avec de quoi revenir en arrière */
+function restart(b){
+  const old=placeOf(b);delete places[b.id];savePlaces();readOn(b,0);
+  undo(tr('Marque-page remis au début.'),()=>{places[b.id]=old;savePlaces();if(!$('reader').hidden&&rd.b===b){ribbon=old;jump({i:old})}});
+}
 addEventListener('pagehide',()=>{if(keepT)savePlaces()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&keepT)savePlaces()});
 function read(b,i,j=i,s=false){
   trail=null;if(!stay)ribbon=placeOf(b)||-1;
@@ -1516,7 +1524,7 @@ function render(){
     // réglages en cases à cocher, à part des boutons : « Lire » + « Dans les extraits » se lisait comme une seule phrase
     const use=el('fieldset','use'),opt=(t,on,f)=>{const c=check(tr(t),'',on);c.firstChild.onchange=e=>{f(e.target.checked);saveBook(b);setTimeout(render,150)};return c};
     use.append(el('legend','',tr('Utiliser ce livre pour :')),opt('Les extraits proposés',b.on,v=>{b.on=v}),...(books.length>1?[opt('La lecture croisée',!b.nx,v=>{if(v)delete b.nx;else b.nx=true})]:[]));
-    const at=placeOf(b);r.prepend(iconed('book',btn(at?tr('Reprendre'):tr('Lire'),()=>readOn(b,at),'go')),...(at?[btn(tr('Depuis le début'),()=>readOn(b,0))]:[]));
+    const at=placeOf(b);r.prepend(iconed('book',btn(at?tr('Reprendre'):tr('Lire'),()=>readOn(b,at),'go')),...(at?[btn(tr('Depuis le début'),()=>restart(b))]:[]));
     if(cols().length){const c=cols().filter(c=>c.b.includes(b.id));r.append(btn(c.length?tr('Collections : {0}',cut(joinNames(c),40)):tr('Ajouter à une collection'),()=>sortInto('b',b.id,tr('Collections'),b.title)));iconed('cols',r.lastChild)}
     r.append(iconed('pen',btn(tr('Modifier le titre'),()=>editBook(b))));
     if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()}));
