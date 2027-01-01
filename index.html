@@ -121,7 +121,14 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody .h{font-weight:600;font-size:1.15em;line-height:1.3;margin:1.6em 0 .6em}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
-#dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}#books .full .row .txt{padding-left:0}#books .hit .clamp{font-weight:600;line-height:1.4}
+#dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}#books .full .row .txt{padding-left:0}#dview{padding:3px;margin-bottom:8px}#dview button{min-height:36px;height:36px;font-size:14px}
+.cov{flex:none;display:block;width:40px;height:58px;object-fit:cover;border-radius:4px;box-shadow:0 1px 4px #0004;background:var(--line)}
+.cov.gen{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff8ec;font:600 20px/1.25 Literata,Georgia,serif;text-shadow:0 1px 2px #0005}
+.cov.g0{background:linear-gradient(160deg,#a8625c,#7d4440)}.cov.g1{background:linear-gradient(160deg,#7f8f5d,#55653c)}.cov.g2{background:linear-gradient(160deg,#b58345,#835a28)}.cov.g3{background:linear-gradient(160deg,#6b7f8c,#465762)}.cov.g4{background:linear-gradient(160deg,#8b6a86,#5e445b)}
+#books .hit{display:flex;gap:14px;align-items:center;padding:9px 0}#books .hit>.tx{flex:1;min-width:0}#books .bkh{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}#books .bkh>div{flex:1;min-width:0}#books .bkh .cov{width:72px;height:106px;font-size:30px}#books .bkh .note{margin:0}
+#books.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));grid-auto-flow:dense;gap:16px 12px;border:0;padding-top:4px;overflow:visible}#books.grid li{border:0;min-width:0}#books.grid li.open{grid-column:1/-1;border:solid var(--line);border-width:1px 0}
+#books.grid li:not(.open) .hit{flex-direction:column;align-items:stretch;gap:7px;padding:0}#books.grid li:not(.open) .cov{width:100%;height:auto;aspect-ratio:2/3;border-radius:6px}#books.grid li:not(.open) .cov.gen{font-size:13px;padding:8px}#books.grid li:not(.open) .clamp{font-size:13px;line-height:1.35;font-weight:400}#books.grid li:not(.open) .one{display:none}
+#books .hit .clamp{font-weight:600;line-height:1.4}
 .name{font-weight:600;margin-bottom:8px}
 </style></head><body>
 <main>
@@ -173,6 +180,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   <section class="box" id="dir" aria-labelledby="dirt" hidden>
     <h2><button id="dirb" data-a="dir" aria-controls="dirc"><span id="dirt"></span></button></h2>
     <div id="dirc"><input id="bq" type="search" autocorrect="off" placeholder="Filtrer" aria-label="Filtrer les livres" hidden>
+    <div class="tabs" role="group" aria-label="Présentation" id="dview"><button data-a="dview" value="">Liste</button><button data-a="dview" value="1">Damier</button></div>
     <ul class="list tight" id="books"></ul><p class="note" id="bnone" role="status"></p></div>
   </section>
   <section class="box" id="cols" aria-labelledby="colst" hidden>
@@ -189,7 +197,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
   </section>
   <p class="note" id="state" style="margin-top:12px"></p>
 </section>
-<input id="file" type="file" multiple hidden>
+<input id="file" type="file" multiple hidden><input id="cvf" type="file" accept="image/*" hidden>
 </main>
 <nav aria-label="Sections"><button data-v="extrait">Extrait</button><button data-v="recherche">Chercher</button><button data-v="favoris">Favoris</button><button data-v="livres">Livres</button><button class="ico" data-a="prefs" id="prefsb" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.0 5.3L10.4 2.5L13.6 2.5L14.0 5.3L15.3 5.8L17.5 4.2L19.8 6.5L18.2 8.7L18.7 10.0L21.5 10.4L21.5 13.6L18.7 14.0L18.2 15.3L19.8 17.5L17.5 19.8L15.3 18.2L14.0 18.7L13.6 21.5L10.4 21.5L10.0 18.7L8.7 18.2L6.5 19.8L4.2 17.5L5.8 15.3L5.3 14.0L2.5 13.6L2.5 10.4L5.3 10.0L5.8 8.7L4.2 6.5L6.5 4.2L8.7 5.8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ico" data-a="help" id="helpb" aria-label="Aide et installation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9.6a2.75 2.75 0 1 1 4.2 2.3c-.9.6-1.5 1.1-1.5 2.1M12 17v.01"/></svg></button></nav>
 <div id="bar" hidden><button id="barb"></button></div><div id="toast" role="status" hidden></div>
@@ -238,6 +246,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Présentation":"Layout","Liste":"List","Damier":"Grid","Changer la couverture":"Change cover","Choisir une couverture":"Choose a cover","Couverture changée.":"Cover changed.","Couverture ajoutée à « {0} ».":"Cover added to “{0}”.","Cette image n'est pas lisible.":"This image can't be read.",
 "Écarter « {0} » de la lecture croisée":"Leave “{0}” out of cross-reading","Tous tes autres livres sont hors de la lecture croisée.":"All your other books are left out of cross-reading.","Livres écartés (touche pour rétablir) :":"Books left out (tap to restore):","Hors de la lecture croisée":"Left out of cross-reading","Dans la lecture croisée ✓":"In cross-reading ✓",
 "Répertoire des livres ({0})":"Book directory ({0})","Filtrer les livres":"Filter books","Aucun livre ne correspond à ce filtre.":"No book matches this filter.",
 "Tu m'aides à étudier des textes spirituels. Voici un passage, puis des extraits de mes autres livres sur ce thème : {0}.\n\nCompare-les :\n1. Explique ce que chaque texte entend par les mots importants, dans sa tradition et son époque. Signale quand un même mot a des sens différents, et quand des mots différents parlent de la même chose.\n2. Montre les vrais points d'accord, puis les vraies différences, sans les gommer.\n3. Termine par une synthèse courte et une question à méditer.\n\nRègles :\n- Appuie chaque affirmation sur un texte, avec son numéro entre crochets.\n- Sépare clairement ce que disent les textes, ce que dit la recherche (histoire, langues) et ton interprétation.\n- N'invente ni citation ni référence. Si les extraits ne suffisent pas, dis-le.\n- Ces extraits ont été trouvés par mots-clés : écarte ceux qui sont hors sujet.\n- Réponds en français.":"You are helping me study spiritual texts. Here is a passage, then excerpts from my other books on this theme: {0}.\n\nCompare them:\n1. Explain what each text means by the important words, within its tradition and period. Point out when the same word has different meanings, and when different words speak of the same thing.\n2. Show the real points of agreement, then the real differences, without smoothing them over.\n3. End with a short synthesis and a question to reflect on.\n\nRules:\n- Support each statement with a text, giving its number in square brackets.\n- Clearly separate what the texts say, what scholarship says (history, languages) and your own interpretation.\n- Do not invent any quotation or reference. If the excerpts are not enough, say so.\n- These excerpts were found by keyword: set aside any that are off topic.\n- Answer in English.","AUTRES LIVRES":"OTHER BOOKS","PASSAGE DE DÉPART":"STARTING PASSAGE","Préparer pour une IA":"Prepare for an AI","Copie ton passage, les extraits ci-dessus et une consigne, à coller dans l'IA de ton choix. L'app n'envoie rien elle-même.":"Copies your passage, the excerpts above and instructions, to paste into the AI of your choice. The app itself sends nothing.",
@@ -303,6 +312,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Présentation":"Visualizzazione","Liste":"Elenco","Damier":"Griglia","Changer la couverture":"Cambia copertina","Choisir une couverture":"Scegli una copertina","Couverture changée.":"Copertina cambiata.","Couverture ajoutée à « {0} ».":"Copertina aggiunta a «{0}».","Cette image n'est pas lisible.":"Questa immagine non è leggibile.",
 "Écarter « {0} » de la lecture croisée":"Escludi «{0}» dalla lettura incrociata","Tous tes autres livres sont hors de la lecture croisée.":"Tutti gli altri tuoi libri sono esclusi dalla lettura incrociata.","Livres écartés (touche pour rétablir) :":"Libri esclusi (tocca per ripristinare):","Hors de la lecture croisée":"Fuori dalla lettura incrociata","Dans la lecture croisée ✓":"Nella lettura incrociata ✓",
 "Répertoire des livres ({0})":"Elenco dei libri ({0})","Filtrer les livres":"Filtra i libri","Aucun livre ne correspond à ce filtre.":"Nessun libro corrisponde a questo filtro.",
 "Tu m'aides à étudier des textes spirituels. Voici un passage, puis des extraits de mes autres livres sur ce thème : {0}.\n\nCompare-les :\n1. Explique ce que chaque texte entend par les mots importants, dans sa tradition et son époque. Signale quand un même mot a des sens différents, et quand des mots différents parlent de la même chose.\n2. Montre les vrais points d'accord, puis les vraies différences, sans les gommer.\n3. Termine par une synthèse courte et une question à méditer.\n\nRègles :\n- Appuie chaque affirmation sur un texte, avec son numéro entre crochets.\n- Sépare clairement ce que disent les textes, ce que dit la recherche (histoire, langues) et ton interprétation.\n- N'invente ni citation ni référence. Si les extraits ne suffisent pas, dis-le.\n- Ces extraits ont été trouvés par mots-clés : écarte ceux qui sont hors sujet.\n- Réponds en français.":"Mi aiuti a studiare testi spirituali. Ecco un brano, poi alcuni estratti dai miei altri libri su questo tema: {0}.\n\nConfrontali:\n1. Spiega che cosa intende ogni testo con le parole importanti, nella sua tradizione e nella sua epoca. Segnala quando la stessa parola ha sensi diversi e quando parole diverse parlano della stessa cosa.\n2. Mostra i veri punti d'accordo, poi le vere differenze, senza attenuarle.\n3. Concludi con una breve sintesi e una domanda su cui meditare.\n\nRegole:\n- Appoggia ogni affermazione su un testo, con il suo numero tra parentesi quadre.\n- Separa chiaramente ciò che dicono i testi, ciò che dice la ricerca (storia, lingue) e la tua interpretazione.\n- Non inventare citazioni né riferimenti. Se gli estratti non bastano, dillo.\n- Questi estratti sono stati trovati per parole chiave: scarta quelli fuori tema.\n- Rispondi in italiano.","AUTRES LIVRES":"ALTRI LIBRI","PASSAGE DE DÉPART":"BRANO DI PARTENZA","Préparer pour une IA":"Prepara per un'IA","Copie ton passage, les extraits ci-dessus et une consigne, à coller dans l'IA de ton choix. L'app n'envoie rien elle-même.":"Copia il tuo brano, gli estratti qui sopra e le istruzioni, da incollare nell'IA che preferisci. L'app non invia nulla da sola.",
@@ -515,6 +525,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Présentation":"Ansicht","Liste":"Liste","Damier":"Kacheln","Changer la couverture":"Cover ändern","Choisir une couverture":"Cover wählen","Couverture changée.":"Cover geändert.","Couverture ajoutée à « {0} ».":"Cover zu «{0}» hinzugefügt.","Cette image n'est pas lisible.":"Dieses Bild ist nicht lesbar.",
 "Écarter « {0} » de la lecture croisée":"«{0}» vom Querlesen ausschliessen","Tous tes autres livres sont hors de la lecture croisée.":"Alle deine anderen Bücher sind vom Querlesen ausgeschlossen.","Livres écartés (touche pour rétablir) :":"Ausgeschlossene Bücher (zum Wiederherstellen tippen):","Hors de la lecture croisée":"Nicht im Querlesen","Dans la lecture croisée ✓":"Im Querlesen ✓",
 "Répertoire des livres ({0})":"Bücherverzeichnis ({0})","Filtrer les livres":"Bücher filtern","Aucun livre ne correspond à ce filtre.":"Kein Buch entspricht diesem Filter.",
 "Tu m'aides à étudier des textes spirituels. Voici un passage, puis des extraits de mes autres livres sur ce thème : {0}.\n\nCompare-les :\n1. Explique ce que chaque texte entend par les mots importants, dans sa tradition et son époque. Signale quand un même mot a des sens différents, et quand des mots différents parlent de la même chose.\n2. Montre les vrais points d'accord, puis les vraies différences, sans les gommer.\n3. Termine par une synthèse courte et une question à méditer.\n\nRègles :\n- Appuie chaque affirmation sur un texte, avec son numéro entre crochets.\n- Sépare clairement ce que disent les textes, ce que dit la recherche (histoire, langues) et ton interprétation.\n- N'invente ni citation ni référence. Si les extraits ne suffisent pas, dis-le.\n- Ces extraits ont été trouvés par mots-clés : écarte ceux qui sont hors sujet.\n- Réponds en français.":"Du hilfst mir, spirituelle Texte zu studieren. Hier ist eine Stelle, danach folgen Auszüge aus meinen anderen Büchern zu diesem Thema: {0}.\n\nVergleiche sie:\n1. Erkläre, was jeder Text mit den wichtigen Wörtern meint, in seiner Tradition und seiner Zeit. Weise darauf hin, wenn dasselbe Wort Verschiedenes bedeutet und wenn verschiedene Wörter dasselbe meinen.\n2. Zeige die echten Gemeinsamkeiten, dann die echten Unterschiede, ohne sie zu glätten.\n3. Schliesse mit einer kurzen Zusammenfassung und einer Frage zum Nachdenken.\n\nRegeln:\n- Stütze jede Aussage auf einen Text und gib seine Nummer in eckigen Klammern an.\n- Trenne klar, was die Texte sagen, was die Forschung sagt (Geschichte, Sprachen) und was deine Deutung ist.\n- Erfinde keine Zitate oder Quellenangaben. Wenn die Auszüge nicht reichen, sag es.\n- Diese Auszüge wurden über Stichwörter gefunden: Lass weg, was nicht zum Thema gehört.\n- Antworte auf Deutsch.","AUTRES LIVRES":"ANDERE BÜCHER","PASSAGE DE DÉPART":"AUSGANGSSTELLE","Préparer pour une IA":"Für eine KI vorbereiten","Copie ton passage, les extraits ci-dessus et une consigne, à coller dans l'IA de ton choix. L'app n'envoie rien elle-même.":"Kopiert deine Stelle, die Auszüge oben und eine Anleitung, zum Einfügen in eine KI deiner Wahl. Die App selbst sendet nichts.",
@@ -770,11 +781,12 @@ async function unzip(f){
     m.set(name,{how:c.getUint16(p+10,true),len:c.getUint32(p+20,true),at:c.getUint32(p+42,true)});
     p+=46+nl+c.getUint16(p+30,true)+c.getUint16(p+32,true);
   }
-  return{has:k=>m.has(k),async text(k){
+  const bytes=async k=>{
     const x=m.get(k);if(!x)return null;
     const h=await buf(f,x.at,x.at+30),s=x.at+30+h.getUint16(26,true)+h.getUint16(28,true),raw=f.slice(s,s+x.len);
-    const b=x.how?await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer():await raw.arrayBuffer();
-    const u=new Uint8Array(b);return new TextDecoder(u[0]===255&&u[1]===254?'utf-16le':u[0]===254&&u[1]===255?'utf-16be':'utf-8').decode(b)}};
+    const b=x.how?await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer():await raw.arrayBuffer();return b};
+  return{has:k=>m.has(k),bytes,async text(k){
+    const b=await bytes(k);if(!b)return null;const u=new Uint8Array(b);return new TextDecoder(u[0]===255&&u[1]===254?'utf-16le':u[0]===254&&u[1]===255?'utf-16be':'utf-8').decode(b)}};
 }
 const xml=s=>new DOMParser().parseFromString(s,'application/xml');
 const tags=(n,t)=>[...n.getElementsByTagNameNS('*',t)];
@@ -785,12 +797,36 @@ const dir=p=>p.slice(0,p.lastIndexOf('/')+1);
 /* p: paragraphes, h: indices des titres, toc: [indice, titre], pg: [indice, page] */
 const blank=()=>({p:[],h:[],toc:[],pg:[]});
 const BLOCK='p,h1,h2,h3,h4,h5,h6,li,blockquote,div,section,article,td,dt,dd,pre,figcaption';
+/* ---------- couvertures ----------
+   b.cv : petite image JPEG en data:, jamais obligatoire ; un échec n'empêche pas l'import. */
+const COVER=/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/;
+async function thumb(blob){
+  const u=URL.createObjectURL(blob);
+  try{const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});const w=i.naturalWidth||300,h=i.naturalHeight||450;if(w<40||h<40)return null;
+    const k=Math.min(1,300/w,450/h),c=el('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+    const d=c.toDataURL('image/jpeg',.82);return COVER.test(d)?d:null}
+  catch{return null}finally{URL.revokeObjectURL(u)}
+}
+const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml'};
+const picture=async(z,k)=>{const t=MIME[k.split('.').pop().toLowerCase()],b=t&&await z.bytes(k);return b?thumb(new Blob([b],{type:t})):null};
+async function epubCover(z,o,base,man){
+  const items=[...man.values()],at=i=>path(base,i.getAttribute('href')),isPic=i=>/^image\//.test(i.getAttribute('media-type')||''),
+    meta=tags(o,'meta').find(m=>m.getAttribute('name')==='cover')?.getAttribute('content'),named=meta&&(man.get(meta)||items.find(i=>i.getAttribute('href')===meta));
+  const fromPage=async k=>{const t=await z.text(k);if(!t||t.length>2e5)return null;let d=xml(t);if(d.getElementsByTagName('parsererror').length)d=new DOMParser().parseFromString(t,'text/html');
+    const n=tags(d,'img')[0]||tags(d,'image')[0],h=n&&(n.getAttribute('src')||n.getAttribute('href')||n.getAttribute('xlink:href')||n.getAttributeNS('http://www.w3.org/1999/xlink','href'));return h&&!/^[a-z]+:/i.test(h)?picture(z,path(dir(k),h)):null};
+  const guide=tags(o,'reference').find(x=>/cover/i.test(x.getAttribute('type')||''))?.getAttribute('href'),first=man.get(tags(o,'itemref')[0]?.getAttribute('idref'));
+  const tries=[...[items.find(i=>/\bcover-image\b/.test(i.getAttribute('properties')||'')),named,items.find(i=>isPic(i)&&/cover|couv|copertina|titelbild/i.test(i.getAttribute('id')+' '+i.getAttribute('href')))].filter(Boolean).map(i=>()=>isPic(i)?picture(z,at(i)):fromPage(at(i))),
+    ...(guide?[()=>fromPage(path(base,guide))]:[]),...(first?[()=>fromPage(at(first))]:[])];
+  for(const f of tries)try{const c=await f();if(c)return c}catch(e){console.warn(e)}
+  return null;
+}
 async function epub(z){
   const enc=await z.text('META-INF/encryption.xml');
   if(enc&&tags(xml(enc),'EncryptedData').some(d=>!/embedding|pdf\/enc#RC/.test(tags(d,'EncryptionMethod')[0]?.getAttribute('Algorithm')||'')))throw mine(tr("ce livre est protégé par un verrou (DRM), son texte n'est pas lisible ici"));
   const opf=tags(xml(await z.text('META-INF/container.xml')),'rootfile')[0].getAttribute('full-path'),o=xml(await z.text(opf)),base=dir(opf);
   const man=new Map(tags(o,'item').map(i=>[i.getAttribute('id'),i])),b=blank();
   b.title=clean(tags(o,'title')[0]?.textContent||'');b.author=clean(tags(o,'creator')[0]?.textContent||'');b.lang=clean(tags(o,'language')[0]?.textContent||'');
+  const cv=await epubCover(z,o,base,man);if(cv)b.cv=cv;
   const marks=new Map(),mark=(b0,h,t)=>{if(!h||!t)return;const k=path(b0,h),id=h.split('#')[1]||'';if(!marks.has(k))marks.set(k,new Map());if(!marks.get(k).has(id))marks.get(k).set(id,t)};
   const nav=[...man.values()].find(i=>/\bnav\b/.test(i.getAttribute('properties')||'')),ncx=[...man.values()].find(i=>/ncx/.test(i.getAttribute('media-type')||''));
   let navp='';
@@ -830,6 +866,7 @@ async function docx(z){
   const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',at=(n,a)=>n?.getAttributeNS(W,a)||n?.getAttribute('w:'+a),kid=(n,...ns)=>{for(const x of ns)n=n&&[...n.children].find(c=>c.localName===x);return n};
   const b=blank(),lv=new Map(),st=new Map(tags(xml(await z.text('word/styles.xml')||'<x/>'),'style').map(s=>[at(s,'styleId'),s]));
   const level=id=>{if(!id||!st.has(id))return null;if(lv.has(id))return lv.get(id);lv.set(id,null);const s=st.get(id),o=at(kid(s,'pPr','outlineLvl'),'val'),nm=at(kid(s,'name'),'val')||'',g=nm.match(/^(?:heading|titre|titolo|überschrift)\s*(\d)/i);const r=o!=null?+o:g?g[1]-1:/^title$/i.test(nm)?0:level(at(kid(s,'basedOn'),'val'));lv.set(id,r);return r};
+  for(const k of['docProps/thumbnail.jpeg','docProps/thumbnail.jpg','docProps/thumbnail.png'])if(z.has(k))try{const c=await picture(z,k);if(c){b.cv=c;break}}catch{}
   const doc=xml(await z.text('word/document.xml'));
   const body=tags(doc,'body')[0];if(!body)throw mine(tr('document Word illisible'));
   const paras=[];
@@ -860,7 +897,8 @@ async function load(files){
         favs.push(...add);await put('favs',favs);
         const hh=(Array.isArray(j.hls)?j.hls:[]).filter(x=>x&&typeof x.text==='string'&&[x.i,x.s,x.j,x.e].every(Number.isInteger)&&!hls.some(y=>touch(y,x))).map(x=>({b:String(x.b),i:x.i,s:x.s,j:x.j,e:x.e,text:x.text,ref:String(x.ref||''),...memo(x)}));
         hls.push(...hh);await put('hls',hls);
-        if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[])if(sound(b)&&!books.some(x=>x.id===b.id)){await saveBook(b);books.push(prep(b));nb++}
+        if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[]){if(!sound(b))continue;if(typeof b.cv!=='string'||!COVER.test(b.cv))delete b.cv;const x=books.find(x=>x.id===b.id);if(x&&!x.cv&&b.cv){x.cv=b.cv;await saveBook(x)}}
+        for(const b of Array.isArray(j.books)?j.books:[])if(sound(b)&&!books.some(x=>x.id===b.id)){await saveBook(b);books.push(prep(b));nb++}
         const strs=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[],cc=(Array.isArray(j.cols)?j.cols:[]).filter(c=>c&&typeof c.id==='string'&&typeof c.n==='string'&&c.n.trim()).map(c=>({id:c.id,n:c.n.trim().slice(0,60),b:strs(c.b),t:strs(c.t),p:strs(c.p)}));let nc=0;
         if(cc.length){const a=cloneCols();for(const c of cc){const x=a.find(x=>x.id===c.id)||a.find(x=>same(x.n,c.n));if(x)for(const k of['b','t','p'])x[k]=[...new Set([...x[k],...c[k]])];else{a.push(c);nc++}}setCols(a)}
         if(ready){remind();const k=cfg.bk,add2=(a,l)=>[...new Set([...a,...l])],cl=nowSaved();k.f=add2(k.f,add.map(x=>x.k));k.h=add2(k.h,hh.map(hid));{const got=new Set([...j.favs,...(Array.isArray(j.hls)?j.hls:[])].filter(x=>x&&memo(x).n).map(x=>mark({...x,...memo(x)})));k.n=add2(k.n||[],cl.n.filter(x=>got.has(x)))}k.bo=add2(k.bo,(j.books||[]).filter(sound).map(b=>b.id));if(j.themes&&!add2([],Object.keys(cfg.themes||{})).some(t=>j.themes[t]!==cfg.themes[t]))k.th=cl.th;if(cc.length&&cl.co===JSON.stringify(cc.map(c=>[c.id,c.n,c.b.sort(),c.t.sort(),c.p.sort()]).sort((a,b)=>a[0]<b[0]?-1:1)))k.co=cl.co;if(!pending().n&&!pending().books)k.since=0;put('cfg',cfg)}
@@ -872,6 +910,7 @@ async function load(files){
       if(!b)throw mine(tr("ce n'est ni un EPUB ni un DOCX"));
       if(b.p.join('').length<200)throw mine(tr("aucun texte trouvé (peut-être un livre fait d'images)"));
       b.title=b.title||f.name.replace(/\.\w+$/,'').replace(/_/g,' ');b.id=await hash(b.p.join('\n'));b.off=[];b.on=true;
+      {const x=books.find(x=>x.id===b.id);if(x&&!x.cv&&b.cv){x.cv=b.cv;await saveBook(x);log.push(tr('Couverture ajoutée à « {0} ».',x.title));continue}}
       if(books.some(x=>x.id===b.id)){log.push(tr('« {0} » est déjà là.',b.title));continue}
       try{await tx('books','readwrite',s=>s.put(b));navigator.storage?.persist?.().catch(()=>{})}catch(e){failed(e)}
       books.push(prep(b));log.push(tr('« {0} » importé : {1} paragraphes, {2} chapitres.',b.title,num(b.p.length),b.toc.length));
@@ -1382,7 +1421,8 @@ function render(){
   renderCols();
   renderFavs();
   renderDir();$('books').replaceChildren(...books.filter(inDir).map(b=>{const li=el('li'),open=bopen===b.id,h=btn('',()=>{bopen=open?null:b.id;render();$('books').querySelectorAll('.hit')[books.filter(inDir).indexOf(b)]?.focus({preventScroll:true})},'hit');h.setAttribute('aria-expanded',open);li.append(h);
-    if(!open){h.append(el('span','clamp',b.title),el('span','one',[b.on?'':tr('Hors des extraits'),b.nx?tr('Hors de la lecture croisée'):'',joinNames(cols().filter(c=>c.b.includes(b.id))),b.author].filter(Boolean).join(' · ')));return li}
+    if(open)li.className='open';
+    if(!open){const tx=el('span','tx');h.append(cover(b,cfg.grid),tx);tx.append(el('span','clamp',b.title),el('span','one',[b.on?'':tr('Hors des extraits'),b.nx?tr('Hors de la lecture croisée'):'',joinNames(cols().filter(c=>c.b.includes(b.id))),b.author].filter(Boolean).join(' · ')));return li}
     h.append(el('span','one',tr('Replier')));
     const n=el('input','name');n.id='n-'+b.id;n.value=b.title;n.setAttribute('aria-label',tr('Titre du livre'));n.onchange=()=>{b.title=n.value.trim()||b.title;saveBook(b);setTimeout(render,300)}; // plus tard : redessiner tout de suite ferait perdre le toucher en cours sur un bouton
     const r=el('div','row');
@@ -1391,14 +1431,21 @@ function render(){
     if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()},'txt'));
     const del=el('p','row bdel');del.append(btn(tr('Supprimer ce livre'),async()=>{if(!await ask(tr('Supprimer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Supprimer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » supprimé. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})},'txt'));
     const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
-    const f=el('div','full');f.append(n,i,r,del);li.append(f);return li}));
+    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);top.append(cover(b),side);r.append(btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()},'txt'));f.append(top,r,del);li.append(f);return li}));
 }
+/* couverture du livre, ou à défaut une couverture dessinée : titre en damier, initiale en liste */
+function cover(b,full){
+  if(b.cv){const i=el('img','cov');i.src=b.cv;i.alt='';i.decoding='async';return i}
+  const t=b.title.replace(/^(?:l['’]|(?:la|le|les|the|il|lo|gli|der|die|das)\s)/i,'').trim()||b.title,c=el('span','cov gen g'+[...b.id].reduce((n,x)=>n+x.charCodeAt(0),0)%5,full?cut(b.title,48):[...t][0]?.toUpperCase()||'');c.setAttribute('aria-hidden','true');return c;
+}
+let cvFor=null;
+$('cvf').onchange=async e=>{const b=cvFor,f=e.target.files[0];if(!b||!f)return;const c=await thumb(f);if(!c){say(tr("Cette image n'est pas lisible."));return}const old=b.cv;b.cv=c;saveBook(b);render();undo(tr('Couverture changée.'),()=>{if(old)b.cv=old;else delete b.cv;saveBook(b)})};
 /* répertoire : déplié d'office jusqu'à 5 livres, ensuite selon le dernier choix (cfg.dir) ; filtre dès 8 livres */
 const dirOpen=()=>cfg.dir??books.length<6;
 const inDir=b=>{const w=books.length<8?[]:norm($('bq').value).split(/\s+/).filter(Boolean),n=norm([b.title,b.author,joinNames(cols().filter(c=>c.b.includes(b.id)))].join(' '));return w.every(t=>n.includes(t))};
 function renderDir(){
   const n=books.filter(inDir).length;$('dir').hidden=!books.length;$('dirt').textContent=tr('Répertoire des livres ({0})',books.length);
-  $('dirb').setAttribute('aria-expanded',dirOpen());$('dirc').hidden=!dirOpen();$('bq').hidden=books.length<8;$('books').hidden=!n;$('bnone').textContent=n?'':tr('Aucun livre ne correspond à ce filtre.');
+  $('dirb').setAttribute('aria-expanded',dirOpen());$('dirc').hidden=!dirOpen();$('bq').hidden=books.length<8;$('books').classList.toggle('grid',!!cfg.grid);for(const x of $('dview').children)x.setAttribute('aria-pressed',!!x.value===!!cfg.grid);$('books').hidden=!n;$('bnone').textContent=n?'':tr('Aucun livre ne correspond à ce filtre.');
 }
 let bopen=null; // livre déplié dans la liste
 /* liste compacte : deux lignes par passage, un toucher pour déplier */
@@ -1501,6 +1548,7 @@ const acts={
     for(const d of document.querySelectorAll('#help details'))d.open=d.dataset.os===os;$('help').showModal();$('help').scrollTop=0},
   prefs(){$('prefs').showModal();$('prefs').scrollTop=0},
   goto,
+  dview(b){cfg.grid=!!b.value;bopen=null;put('cfg',cfg);render()},
   dir(){cfg.dir=!dirOpen();put('cfg',cfg);if(!cfg.dir){bopen=null;$('bq').value=''}render()},
   shut(b){b.closest('dialog').close()},
   async share(b){const url=location.origin+location.pathname;if(navigator.share)try{await navigator.share({title:'Florilège',url});return}catch(e){if(e.name==='AbortError')return}copy(url,b)},
