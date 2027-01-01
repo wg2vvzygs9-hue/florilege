@@ -126,7 +126,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 .cov{flex:none;display:block;width:40px;height:58px;object-fit:cover;border-radius:4px;box-shadow:0 1px 4px #0004;background:var(--line)}
 .cov.gen{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff8ec;font:600 20px/1.25 Literata,Georgia,serif;text-shadow:0 1px 2px #0005}
 .cov.g0{background:linear-gradient(160deg,#a8625c,#7d4440)}.cov.g1{background:linear-gradient(160deg,#7f8f5d,#55653c)}.cov.g2{background:linear-gradient(160deg,#b58345,#835a28)}.cov.g3{background:linear-gradient(160deg,#6b7f8c,#465762)}.cov.g4{background:linear-gradient(160deg,#8b6a86,#5e445b)}
-#books .hit{display:flex;gap:14px;align-items:center;padding:9px 0}#books .hit>.tx{flex:1;min-width:0}#books .bkh{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}#books .bkh>div{flex:1;min-width:0}#books .bkh .cov{width:72px;height:106px;font-size:30px}#books .bkh .note{margin:0}
+#books .hit{display:flex;gap:14px;align-items:center;padding:9px 0}#books .hit>.tx{flex:1;min-width:0}#books .bkh{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}#books .bkh>div{flex:1;min-width:0}#books .bkh .cov{width:72px;height:106px;font-size:30px}#books .bkh .note{margin:0}#books .bkh .bkm{margin-top:6px;color:var(--ink)}
 #books.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));grid-auto-flow:dense;gap:16px 12px;border:0;padding-top:4px;overflow:visible}#books.grid li{border:0;min-width:0}#books.grid li.open{grid-column:1/-1;border:solid var(--line);border-width:1px 0}
 #books.grid li:not(.open) .hit{flex-direction:column;align-items:stretch;gap:7px;padding:0}#books.grid li:not(.open) .cov{width:100%;height:auto;aspect-ratio:2/3;border-radius:6px}#books.grid li:not(.open) .cov.gen{font-size:13px;padding:8px}#books.grid li:not(.open) .clamp{font-size:13px;line-height:1.35;font-weight:400}#books.grid li:not(.open) .one{display:none}
 .use .ck:last-child{border-bottom:0}.use{border:0;padding:0;margin:14px 0 0;min-width:0}.use legend{padding:0;font-size:14px;color:var(--soft)}
@@ -253,6 +253,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Reprendre":"Resume","Depuis le début":"From the start","Tu en es à {0} %":"You're at {0}%",
 "Titre et auteur":"Title and author","Auteur":"Author","Modifier le titre":"Edit title","Livre modifié.":"Book updated.",
 "Tri : de A à Z":"Sorted A to Z","Tri : de Z à A":"Sorted Z to A",
 "Utiliser ce livre pour :":"Use this book for:","Les extraits proposés":"Suggested passages","La lecture croisée":"Cross-reading",
@@ -323,6 +324,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Reprendre":"Riprendi","Depuis le début":"Dall'inizio","Tu en es à {0} %":"Sei al {0}%",
 "Titre et auteur":"Titolo e autore","Auteur":"Autore","Modifier le titre":"Modifica titolo","Livre modifié.":"Libro modificato.",
 "Tri : de A à Z":"Ordine: dalla A alla Z","Tri : de Z à A":"Ordine: dalla Z alla A",
 "Utiliser ce livre pour :":"Usa questo libro per:","Les extraits proposés":"I brani proposti","La lecture croisée":"La lettura incrociata",
@@ -540,6 +542,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Reprendre":"Weiterlesen","Depuis le début":"Von vorn","Tu en es à {0} %":"Du bist bei {0} %",
 "Titre et auteur":"Titel und Autor","Auteur":"Autor","Modifier le titre":"Titel ändern","Livre modifié.":"Buch geändert.",
 "Tri : de A à Z":"Sortierung: A bis Z","Tri : de Z à A":"Sortierung: Z bis A",
 "Utiliser ce livre pour :":"Dieses Buch verwenden für:","Les extraits proposés":"Vorgeschlagene Auszüge","La lecture croisée":"Das Querlesen",
@@ -819,13 +822,16 @@ const BLOCK='p,h1,h2,h3,h4,h5,h6,li,blockquote,div,section,article,td,dt,dd,pre,
 /* ---------- couvertures ----------
    b.cv : petite image JPEG en data:, jamais obligatoire ; un échec n'empêche pas l'import. */
 const COVER=/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/;
+/* image unie (souvent la vignette vide d'un DOCX) : pas une couverture */
+function plain(g,c){const d=g.getImageData(0,0,c.width,c.height).data,lo=[255,255,255],hi=[0,0,0];for(let i=0;i<d.length;i+=4*7)for(let k=0;k<3;k++){const v=d[i+k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}return hi.every((h,k)=>h-lo[k]<16)}
 async function thumb(blob){
   const u=URL.createObjectURL(blob);
   try{const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});const w=i.naturalWidth||300,h=i.naturalHeight||450;if(w<40||h<40)return null;
     const k=Math.min(1,300/w,450/h),c=el('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
-    const d=c.toDataURL('image/jpeg',.82);return COVER.test(d)?d:null}
+    if(plain(g,c))return null;const d=c.toDataURL('image/jpeg',.82);return COVER.test(d)?d:null}
   catch{return null}finally{URL.revokeObjectURL(u)}
 }
+async function dropPlain(){let n=0;for(const b of books)if(b.cv&&b.cv.length<8000&&!await thumb(await(await fetch(b.cv)).blob())){delete b.cv;saveBook(b);n++}if(n&&!document.querySelector('dialog[open]')&&$('reader').hidden)render()}
 const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml'};
 const picture=async(z,k)=>{const t=MIME[k.split('.').pop().toLowerCase()],b=t&&await z.bytes(k);return b?thumb(new Blob([b],{type:t})):null};
 async function epubCover(z,o,base,man){
@@ -918,6 +924,7 @@ async function load(files){
         hls.push(...hh);await put('hls',hls);
         if(j.themes&&typeof j.themes==='object'){const o={};for(const[k,v]of Object.entries(j.themes))if(typeof v==='string')o[k.slice(0,60)]=v;setThemes({...o,...cfg.themes})}let nb=0;for(const b of Array.isArray(j.books)?j.books:[]){if(!sound(b))continue;if(typeof b.cv!=='string'||!COVER.test(b.cv))delete b.cv;const x=books.find(x=>x.id===b.id);if(x&&!x.cv&&b.cv){x.cv=b.cv;await saveBook(x)}}
         for(const b of Array.isArray(j.books)?j.books:[])if(sound(b)&&!books.some(x=>x.id===b.id)){await saveBook(b);books.push(prep(b));nb++}
+        if(j.places&&typeof j.places==='object'){let n=0;for(const b of books){const i=j.places[b.id];if(!places[b.id]&&Number.isInteger(i)&&i>0&&i<b.p.length){places[b.id]=i;n++}}if(n)savePlaces()}
         const strs=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[],cc=(Array.isArray(j.cols)?j.cols:[]).filter(c=>c&&typeof c.id==='string'&&typeof c.n==='string'&&c.n.trim()).map(c=>({id:c.id,n:c.n.trim().slice(0,60),b:strs(c.b),t:strs(c.t),p:strs(c.p)}));let nc=0;
         if(cc.length){const a=cloneCols();for(const c of cc){const x=a.find(x=>x.id===c.id)||a.find(x=>same(x.n,c.n));if(x)for(const k of['b','t','p'])x[k]=[...new Set([...x[k],...c[k]])];else{a.push(c);nc++}}setCols(a)}
         if(ready){remind();const k=cfg.bk,add2=(a,l)=>[...new Set([...a,...l])],cl=nowSaved();k.f=add2(k.f,add.map(x=>x.k));k.h=add2(k.h,hh.map(hid));{const got=new Set([...j.favs,...(Array.isArray(j.hls)?j.hls:[])].filter(x=>x&&memo(x).n).map(x=>mark({...x,...memo(x)})));k.n=add2(k.n||[],cl.n.filter(x=>got.has(x)))}k.bo=add2(k.bo,(j.books||[]).filter(sound).map(b=>b.id));if(j.themes&&!add2([],Object.keys(cfg.themes||{})).some(t=>j.themes[t]!==cfg.themes[t]))k.th=cl.th;if(cc.length&&cl.co===JSON.stringify(cc.map(c=>[c.id,c.n,c.b.sort(),c.t.sort(),c.p.sort()]).sort((a,b)=>a[0]<b[0]?-1:1)))k.co=cl.co;if(!pending().n&&!pending().books)k.since=0;put('cfg',cfg)}
@@ -1320,7 +1327,17 @@ function follow(e){
 $('rbody').addEventListener('click',follow);$('rbody').addEventListener('keydown',e=>{if(e.key==='Enter')follow(e)});
 const link=(x,to)=>{x.classList.add('go');x.dataset.go=to;x.tabIndex=0;x.setAttribute('role','link');return x};
 function para(i){const p=el('p',(rd.b._h.has(i)?'h':'')+(i>=rd.i&&i<=rd.j?' on':''));const t=tocLinks(rd.b).get(i);if(Array.isArray(t))p._k=t;else if(t!=null)link(p,t);else p._k=pageLinks(rd.b,i);return zone(p,rd.b,i,0,rd.b.p[i].length,rd.s)}
+/* marque-page : places = {id du livre: paragraphe}. Seule la lecture suivie (Lire, Reprendre) le déplace ;
+   ouvrir un extrait ou un résultat de recherche n'y touche pas. trail = {from, min} pendant une lecture suivie. */
+let places={},trail=null,keepT;
+const placeOf=b=>{const i=places[b.id];return Number.isInteger(i)&&i>0?Math.min(i,b.p.length-1):0};
+const progress=(b,i)=>Math.min(100,Math.max(1,Math.round(i/Math.max(1,b.p.length-1)*100)));
+const savePlaces=()=>{clearTimeout(keepT);keepT=0;put('places',places)};
+function keepPlace(b,i){if(!trail||Math.abs(i-trail.from)<trail.min&&!trail.moved||places[b.id]===i)return;trail.moved=true;places[b.id]=i;if(!keepT)keepT=setTimeout(savePlaces,800)}
+function readOn(b,i){read(b,i);trail={from:i,min:i?2:4};rd.i=rd.j=-1;$('rbody').querySelector('.on')?.classList.remove('on')}
+addEventListener('pagehide',()=>{if(keepT)savePlaces()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&keepT)savePlaces()});
 function read(b,i,j=i,s=false){
+  trail=null;
   if($('reader').hidden)ret=document.activeElement;
   rd={b,i,j,s,a:Math.max(0,i-15),z:Math.min(b.p.length,j+40)};
   place(b,i);
@@ -1332,9 +1349,9 @@ function read(b,i,j=i,s=false){
   $('reader').hidden=false;document.body.style.overflow='hidden';
   const t=$('rbody').querySelector('[data-i="'+i+'"]');$('reader').scrollTop=0;$('reader').scrollTop=t.getBoundingClientRect().top-110;
 }
-const close=()=>{bar();$('reader').hidden=true;document.body.style.overflow='';ret?.focus?.({preventScroll:true});const f=goBack;goBack=null;f?.()};
+const close=()=>{bar();$('reader').hidden=true;document.body.style.overflow='';ret?.focus?.({preventScroll:true});const f=goBack;goBack=null;f?.();if(trail){trail=null;if(keepT)savePlaces();if(here==='livres'){render();$('books').querySelector('.full .go')?.focus({preventScroll:true})}}};
 /* titre du chapitre en cours, en haut de la lecture ; il suit le défilement */
-const place=(b,i)=>{$('toc').firstChild.textContent=chapName(b,i)||tr('Début');rd.at=i};
+const place=(b,i)=>{$('toc').firstChild.textContent=chapName(b,i)||tr('Début');rd.at=i;keepPlace(b,i)};
 {let wait=0;$('reader').addEventListener('scroll',()=>{if(wait)return;wait=requestAnimationFrame(()=>{wait=0;if($('reader').hidden)return;
   const p=document.elementsFromPoint(innerWidth/2,$('reader').querySelector('header').offsetHeight+24).map(x=>x.closest('[data-i]')).find(Boolean);if(p)place(rd.b,+p.dataset.i)})},{passive:true})}
 /* ---------- aller à ----------
@@ -1364,7 +1381,7 @@ function targets(b,raw){
     if(n>8&&rxs.every(x=>x.test(s)))n=5;if(n<9)hit.push([n,i,t])});
   return[...out,...hit.sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(([,i,t])=>({i,t}))];
 }
-function jump(o){$('gdlg').close();const b=rd.b;read(b,Math.min(o.i,b.p.length-1));if(!o.on){rd.i=rd.j=-1;$('rbody').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}}
+function jump(o){$('gdlg').close();const b=rd.b,t=trail,i=Math.min(o.i,b.p.length-1);read(b,i);trail=t;keepPlace(b,i);if(!o.on){rd.i=rd.j=-1;$('rbody').querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}}
 function goto(){
   const b=rd.b,d=$('gdlg'),here=b.toc[chapAt(b,rd.at)]?.[0];let list=[];
   const draw=()=>{const q=$('gq').value.trim();list=targets(b,q);
@@ -1497,13 +1514,13 @@ function render(){
     // réglages en cases à cocher, à part des boutons : « Lire » + « Dans les extraits » se lisait comme une seule phrase
     const use=el('fieldset','use'),opt=(t,on,f)=>{const c=check(tr(t),'',on);c.firstChild.onchange=e=>{f(e.target.checked);saveBook(b);setTimeout(render,150)};return c};
     use.append(el('legend','',tr('Utiliser ce livre pour :')),opt('Les extraits proposés',b.on,v=>{b.on=v}),...(books.length>1?[opt('La lecture croisée',!b.nx,v=>{if(v)delete b.nx;else b.nx=true})]:[]));
-    const go=iconed('book',btn(tr('Lire'),()=>{read(b,0);$('rbody').querySelector('.on')?.classList.remove('on')},'go'));r.prepend(go);
+    const at=placeOf(b);r.prepend(iconed('book',btn(at?tr('Reprendre'):tr('Lire'),()=>readOn(b,at),'go')),...(at?[btn(tr('Depuis le début'),()=>readOn(b,0))]:[]));
     if(cols().length){const c=cols().filter(c=>c.b.includes(b.id));r.append(btn(c.length?tr('Collections : {0}',cut(joinNames(c),40)):tr('Ajouter à une collection'),()=>sortInto('b',b.id,tr('Collections'),b.title)));iconed('cols',r.lastChild)}
     r.append(iconed('pen',btn(tr('Modifier le titre'),()=>editBook(b))));
     if(b.off.length)r.append(btn(tr('Rétablir {0} chapitre(s)',b.off.length),()=>{b.off=[];saveBook(b);render()}));
     const del=el('p','row bdel');del.append(iconed('bin',btn(tr('Supprimer ce livre'),async()=>{if(!await ask(tr('Supprimer ce livre ?'),tr("« {0} » sera effacé de l'app. Tes favoris et surlignages restent.",cut(b.title,90)),tr('Supprimer')))return;const k=books.indexOf(b);books.splice(k,1);seen({n:books.length});tx('books','readwrite',s=>s.delete(b.id)).catch(failed);past=past.filter(x=>x.b!==b.id);if(cur?.b===b.id)cur=pick();render();undo(tr('« {0} » supprimé. Tes favoris sont conservés.',b.title),()=>{books.splice(k,0,b);saveBook(b)})})));
     const i=el('p','note',[b.author,tr('{0} paragraphes',num(b.p.length)),tr('{0} chapitres',num(b.toc.length)),tr("{0} débuts d'extraits",num(starts(b).length))].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
-    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);top.append(cover(b),side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
+    i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));top.append(cover(b),side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
 }
 const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
 function iconed(k,b){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path'),t=el('span','',b.textContent);v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[k]);v.append(p);b.classList.add('ic');b.replaceChildren(v,t);return b}
@@ -1590,7 +1607,7 @@ function remind(){
 function backedUp(full){const c=nowSaved();cfg.bk={...c,bo:full?c.bo:cfg.bk.bo,t:Date.now()};put('cfg',cfg);remind()}
 const stamp=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 async function backup(full){
-  const o={app:'florilege',favs,hls,themes:cfg.themes,cols:cols()};if(full)o.books=books.map(bare);
+  const o={app:'florilege',favs,hls,themes:cfg.themes,cols:cols()};if(full){o.books=books.map(bare);o.places=places}
   if(await exportFile('florilege-'+tr(full?'complet':'favoris')+'-'+stamp()+'.json',o))backedUp(full);
 }
 /* rend vrai si le fichier a été remis à l'appareil, faux si la personne a annulé */
@@ -1679,7 +1696,7 @@ $('inst').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 (async()=>{
   for(let n=0;!ready&&n<4;n++)try{
     if(n){dbp=null;await new Promise(r=>setTimeout(r,400*n))}
-    const b=await tx('books','readonly',s=>s.getAll())||[];favs=await get('favs')||[];hls=await get('hls')||[];kept=await get('cfg');cfg={...cfg,...kept};daily=await get('daily')||null;books=b.map(prep);ready=true;
+    const b=await tx('books','readonly',s=>s.getAll())||[];favs=await get('favs')||[];hls=await get('hls')||[];kept=await get('cfg');{const x=await get('places');if(x&&typeof x==='object')places=x}cfg={...cfg,...kept};daily=await get('daily')||null;books=b.map(prep);ready=true;setTimeout(dropPlain,1500);
   }catch(e){console.warn(e);if(n===3){lasting=false;say(tr("Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.",e?.name||'?'))}}
   navigator.storage?.persist?.().then(state,()=>{});
   const was=seen();if(ready&&!books.length&&was?.n)say(tr("L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.",was.n));
