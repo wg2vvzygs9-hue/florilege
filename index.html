@@ -13,10 +13,10 @@ dress();night.addEventListener("change",dress);
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Florilège">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400..800&display=swap">
 <style>
 :root{color-scheme:light;--bg:light-dark(#f4e5c8,#372b29);--bg2:light-dark(#ead2a9,#40302f);--ink:light-dark(#3f372a,#f3e4da);--soft:light-dark(#67593f,#ccb0a5);--sheet:light-dark(#fbf2de,#483835);--line:light-dark(#dac394,#64504b);
---key:light-dark(#4a5a30,#f5bdb8);--act:light-dark(#a9b87f,#8a5257);--onact:light-dark(#252e15,#fff0e8);--bar:light-dark(#d3cc9a,#2d2322);--leafink:light-dark(#4b4a2b,#e0bfae);--hl:light-dark(#f8cf74,#7d6230);--mark:light-dark(#e9cf95,#76553c);--heart:light-dark(#c06f45,#ee9f86)}
+--key:light-dark(#4a5a30,#f5bdb8);--act:light-dark(#a9b87f,#8a5257);--onact:light-dark(#252e15,#fff0e8);--bar:light-dark(#d3cc9a,#2d2322);--leafink:light-dark(#4b4a2b,#e0bfae);--hl:light-dark(#f8cf74,#7d6230);--gras:light-dark(#2a1c12,#fffaf3);--mark:light-dark(#e9cf95,#76553c);--heart:light-dark(#c06f45,#ee9f86)}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--bg2)}
@@ -122,7 +122,7 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 #rbody .go{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}#rbody p.go{padding:5px 0;margin-block:4px}#rbody span.go{padding:6px 3px;margin:0 -3px}#rbody p:has(>.go~.go){line-height:2.1}#rbody p:has(>.go~.go)>.go{display:inline-block;max-width:100%;line-height:1.35}
 #rbody .bk{position:relative}#rbody .bk::before,.cvw::after{content:'';position:absolute;background:var(--heart);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}#rbody .bk::before{left:-15px;top:.35em;width:8px;height:22px}.cvw{position:relative;flex:none;display:block}.cvw::after{right:5px;top:-2px;width:8px;height:18px;filter:drop-shadow(0 1px 1px #0006)}#books .bkh .cvw::after{right:9px;width:11px;height:26px}
 .cvb{flex:none;height:auto;min-height:0;padding:0;border:0;border-radius:4px;background:none}.nmb{display:block;width:100%;height:auto;min-height:0;padding:0;border:0;border-radius:4px;background:none;font:inherit;color:inherit;text-align:start;overflow-wrap:anywhere}.nmb:active{opacity:.6}.cvb:active{transform:scale(.96)}
-[data-i] strong{font-weight:600}
+[data-i] strong{font-weight:700;color:var(--gras)}[data-theme=dark] [data-i] strong{font-weight:760}
 #rbody .on{background:color-mix(in srgb,var(--mark) 38%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 38%,transparent);border-radius:2px}
 .more{display:block;margin:20px auto}
 #dir{margin-top:20px}#dir h2{margin:0}#dirb{display:flex;width:100%;height:auto;min-height:32px;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0;border-radius:6px;background:none;font:inherit;color:inherit;text-align:start}#dirb::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#dirb[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#dirc{margin-top:12px}#bq{width:100%;margin-bottom:12px}#books .full{padding:4px 0 12px}#books .full .row{gap:8px;margin:0}#books .full .bdel{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 10px}#books .full .row .txt{padding-left:0}#dbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}#dview{flex:1;min-width:0;padding:3px;margin:0}#dsort{flex:none;gap:4px;padding:0 13px 0 9px;font-size:14px}#books .hit .one.ic{display:inline-flex;gap:5px;padding:0}.one.ic svg{width:18px;height:18px}#dview button{min-height:36px;height:36px;font-size:14px}
