@@ -3380,8 +3380,8 @@ function actRow([k,id,t,a]){
 function drawRecent(){
   const has=new Set(recent.map(x=>x[0]+x[1])),more2=(l,k,id,a,t)=>l.filter(x=>!has.has(k+id(x))).map(x=>[k,id(x),t(x),a(x)]);
   // ce qui a été fait avant que l'app tienne ce journal : fiches datées, puis notes et lectures en cours, sans date
-  const l=[...[...recent,...more2(fiches,'c',f=>f.id,f=>f.u?'lien':'cree',f=>f.d||0)].sort((a,b)=>b[2]-a[2]),...more2(allP().filter(x=>x.n).reverse(),'p',pkey,()=>'note',()=>0),...more2(books.filter(placeOf),'b',b=>b.id,()=>'lu',()=>0),...more2(allP().filter(x=>!x.n).reverse(),'p',pkey,x=>x.k?'garde':'surl',()=>0)],rows=[];
-  for(const x of l){const y=actRow(x);if(y)rows.push(y);if(rows.length===8)break}
+  const l=[...[...recent,...more2(fiches,'c',f=>f.id,f=>f.u?'lien':'cree',f=>f.d||0)].sort((a,b)=>b[2]-a[2]),...more2(allP().filter(x=>x.n).reverse(),'p',pkey,()=>'note',()=>0),...more2(books.filter(placeOf),'b',b=>b.id,()=>'lu',()=>0),...more2(allP().filter(x=>!x.n).reverse(),'p',pkey,x=>x.k?'garde':'surl',()=>0)],rows=[],max=Math.min(screen.width,screen.height)<640?5:8; // téléphone, même couché : 5 suffisent
+  for(const x of l){const y=actRow(x);if(y)rows.push(y);if(rows.length===max)break}
   $('home').hidden=!books.length&&!fiches.length;$('rcl').replaceChildren(...rows);$('rcn').hidden=!!rows.length;
 }
 function quick(){
