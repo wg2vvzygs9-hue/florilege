@@ -15,7 +15,7 @@ dress();night.addEventListener("change",dress);
 <meta name="apple-mobile-web-app-title" content="Florilège">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400..800&display=swap">
 <style>
-:root{color-scheme:light;--bg:light-dark(#f4e5c8,#372b29);--bg2:light-dark(#ead2a9,#40302f);--ink:light-dark(#3f372a,#f3e4da);--soft:light-dark(#67593f,#ccb0a5);--sheet:light-dark(#fbf2de,#483835);--line:light-dark(#dac394,#64504b);
+:root{color-scheme:light;--alt:light-dark(#4a5a3014,#f5bdb812);--bg:light-dark(#f4e5c8,#372b29);--bg2:light-dark(#ead2a9,#40302f);--ink:light-dark(#3f372a,#f3e4da);--soft:light-dark(#67593f,#ccb0a5);--sheet:light-dark(#fbf2de,#483835);--line:light-dark(#dac394,#64504b);
 --key:light-dark(#4a5a30,#f5bdb8);--act:light-dark(#a9b87f,#8a5257);--onact:light-dark(#252e15,#fff0e8);--bar:light-dark(#d3cc9a,#2d2322);--leafink:light-dark(#4b4a2b,#e0bfae);--hl:light-dark(#f8cf74,#7d6230);--gras:light-dark(#2a1c12,#fffaf3);--mark:light-dark(#e9cf95,#76553c);--heart:light-dark(#c06f45,#ee9f86)}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -136,6 +136,14 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 .ic{display:inline-flex;align-items:center;gap:8px;padding:0 17px 0 13px;text-align:start}.ic svg{flex:none;width:20px;height:20px;stroke-linecap:round;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 #books .hit .clamp{font-weight:600;line-height:1.4}
 .name{font-weight:600;margin:0 0 6px;line-height:1.35;overflow-wrap:anywhere}
+.grp{margin-top:22px;border-radius:14px;background:var(--sheet)}.grp header{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;display:flex;gap:12px;align-items:center;padding:10px 16px;border-radius:14px 14px 0 0;border-bottom:2px solid var(--act);background:linear-gradient(var(--alt),var(--alt)),linear-gradient(var(--alt),var(--alt)),var(--sheet)}.grp header .cov{width:34px;height:48px;font-size:16px}.grp header .tx{flex:1;min-width:0}.grp h3{font:600 18px/1.3 Literata,Georgia,serif;margin:0}.grp .list{margin:0;border-radius:0}.grp .row{margin:0;padding:2px 8px;border-top:1px solid var(--line)}.grp .row[hidden]{display:none}.grp .list:last-child,.grp .list:has(+[hidden]){border-radius:0 0 14px 14px}
+.grp header{cursor:pointer;padding-right:6px}.fold{flex:none;width:44px;height:44px;padding:0;justify-content:center;gap:0;border:0;background:none;color:var(--key)}.fold span{display:none}.fold svg{width:24px;height:24px;transition:transform .15s}.shut .fold svg{transform:rotate(180deg)}.grp.shut>:not(header){display:none}.grp.shut header{border-radius:14px;border-bottom-color:transparent}.grp.shut+.grp{margin-top:10px}@media(prefers-reduced-motion:reduce){.fold svg{transition:none}}
+#cntb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}#cntb #count{flex:1;min-width:0;margin:0!important}#fall{flex:none;margin-right:-4px}#fall[hidden]{display:none}#cntb+*+.grp,#hits>.grp:first-child{margin-top:12px}
+#wideb{margin:2px 0 0 -8px;text-align:left}#wideb[hidden]{display:none}
+.hit .l4{-webkit-line-clamp:4;line-clamp:4}
+.grp .list li:nth-child(even){background-image:linear-gradient(var(--alt),var(--alt))}
+#thmore{display:contents}#throw{margin:12px 0 16px}#throwl{margin:0}#throwc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#throwc button{min-height:44px;height:auto;padding:0 14px;background:var(--sheet);border-color:var(--line);color:var(--ink)}#throwc .new{background:none;border-style:dashed;border-color:var(--key);color:var(--key)}#throwc .none{opacity:.5}#qx[hidden]{display:none}
+#thup{position:fixed;z-index:2;bottom:calc(74px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--sheet);border-color:var(--key);color:var(--key);box-shadow:0 2px 10px #0003}
 </style></head><body>
 <main>
 <p id="msg" role="status" hidden></p>
@@ -161,13 +169,15 @@ main:has(#v-extrait:not([hidden])){display:flex;flex-direction:column;min-height
 </section>
 <section id="v-recherche" hidden>
   <h1>Chercher</h1>
-  <form id="sf" class="row"><input id="q" type="search" placeholder="Un ou plusieurs mots" aria-label="Mots à chercher" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" style="flex:1 1 220px"><select id="qb" aria-label="Livre" style="flex:1 1 180px"></select></form>
-  <div id="ton" class="row" hidden><button class="go" data-a="thoff" id="thn"></button><button data-a="thrand">Extrait au hasard</button><button class="txt" data-a="thedit">Mots</button></div>
-  <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><p class="note" id="tnw" role="alert" hidden>Ce nom est déjà pris.</p><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, serein*, calme*"></textarea><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas, sauf pour distinguer pécheur et pêcheur.</p><div id="tcb" hidden><p id="tcl" style="margin-bottom:8px">Collections</p><div class="tags" role="group" aria-labelledby="tcl" id="tc"></div></div><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
-  <p class="note" id="count" style="margin-top:12px" role="status"></p>
+  <form id="sf" class="row"><input id="q" type="search" placeholder="Un ou plusieurs mots" aria-label="Mots à chercher" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" style="flex:1 1 220px"><select id="qb" aria-label="Livre" style="flex:1 1 180px"></select><button type="button" id="qx" hidden>Effacer la recherche</button></form>
+  <div id="ton" class="row" hidden><button class="go" data-a="thoff" id="thn"></button><span id="thmore"></span><button data-a="thrand" id="thrandb">Extrait au hasard</button><button class="txt" data-a="thedit" id="theditb">Mots</button></div>
+  <div id="throw" hidden><p class="note" id="throwl"></p><div id="throwc" role="group" aria-labelledby="throwl"></div></div><button id="thup" hidden></button>
+  <form id="ted" hidden><input id="tn" aria-label="Nom du thème" placeholder="Nom du thème" maxlength="60"><p class="note" id="tnw" role="alert" hidden>Ce nom est déjà pris.</p><textarea id="tw" rows="5" aria-label="Mots du thème" autocapitalize="off" spellcheck="false" placeholder="paix, serein*, calme*"></textarea><p class="note" id="twk" hidden></p><p class="note">Sépare les mots par des virgules. L'astérisque accepte toutes les fins : « joyeu* » trouve joyeux et joyeusement. Un signe moins exclut un mot : « -médit » écarte médire de méditer. Les accents ne comptent pas, sauf pour distinguer pécheur et pêcheur.</p><div id="tcb" hidden><p id="tcl" style="margin-bottom:8px">Collections</p><div class="tags" role="group" aria-labelledby="tcl" id="tc"></div></div><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="thcancel">Annuler</button><button type="button" class="txt" data-a="thdel" id="thdel"></button></div></form>
+  <div id="cntb"><p class="note" id="count" role="status"></p><button class="txt" id="fall" hidden></button></div>
+  <button class="txt" id="wideb" hidden></button>
   <p class="row" id="thbar" style="margin-top:4px"><button class="txt" data-a="thmode" id="thmode"></button></p>
   <div id="themes"></div>
-  <ul class="list tight" id="hits"></ul>
+  <div id="hits"></div>
   <button class="more" data-a="morehits" id="moreh" hidden>Afficher plus</button>
 </section>
 <section id="v-favoris" hidden>
@@ -256,6 +266,7 @@ const btn=(s,f,c)=>{const b=el('button',c,s);b.onclick=f;return b};
 /* ---------- langue ----------
    Le français écrit dans le code sert de clé ; EN donne l'anglais, IT l'italien, DE l'allemand (orthographe suisse : ss, jamais ß). {0}, {1}… sont remplacés par les valeurs. */
 const EN={
+"Effacer la recherche":"Clear search","Croiser avec un autre thème :":"Combine with another theme:","Préciser avec un thème :":"Narrow down with a theme:","Tous les thèmes":"All themes","Moins de thèmes":"Fewer themes","Retirer le thème {0}":"Remove theme {0}","Tout replier":"Collapse all","Tout déplier":"Expand all","Replier « {0} »":"Collapse “{0}”","Déplier « {0} »":"Expand “{0}”","Voir les {0} autres passages":"Show the other {0} passages","Voir l'autre passage":"Show the other passage","Réduire":"Show fewer","dans {0} livres":"in {0} books","{0} réunissent ces thèmes":"{0} combine these themes","{0} réunit ces thèmes":"{0} combines these themes","Aucun passage ne réunit ces thèmes. Retires-en un.":"No passage combines these themes. Remove one.","Aucun passage ne réunit vraiment ces thèmes. {0} les évoquent de loin en loin":"No passage truly combines these themes. Loosely related: {0}","Les plus parlants : {0}":"Most relevant: {0}","Seulement les plus parlants":"Only the most relevant","Voir aussi {0} autres passages, moins centrés":"Also show {0} less focused passages","Voir aussi {0} autre passage, moins centré":"Also show {0} less focused passage","Trop courants pour suffire seuls : {0}. Il faut au moins deux de ces mots, ou un autre mot du thème.":"Too common to count alone: {0}. At least two of these words are needed, or another word of the theme.",
 "Mise en forme de « {0} » : {1}.":"Formatting of “{0}”: {1}.","Mise en forme : {0}.":"Formatting: {0}.","{0} paragraphe(s) avec du gras, {1} avec de l'italique":"{0} paragraph(s) with bold, {1} with italics",
 "C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.":"This is another version of “{0}”. On its page, “Replace the older version” carries over your highlights and settings.","« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.":"“{0}” keeps its title, collections, settings and bookmark. The older version will be deleted.","Favoris et surlignages repris : {0}.":"Favourites and highlights carried over: {0}.","Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.":"Passages not found in the new text: {0}. They will stay in Favourites, without a link to the book.","Remplacer l'ancienne version ?":"Replace the older version?","Remplacer l'ancienne version":"Replace the older version","Remplacer":"Replace","Ancienne version remplacée.":"Older version replaced.",
 "Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.":"Another book already has this title. The list shows which one is newest.","Importé le {0}":"Imported {0}","Version la plus récente":"Newest version","Version plus ancienne":"Older version",
@@ -332,6 +343,7 @@ const EN={
 "Lecture du stockage impossible ({0}). Tes livres sont peut-être toujours là : ferme complètement l'app et rouvre-la avant de réimporter.":"Storage could not be read ({0}). Your books may still be there: close the app completely and reopen it before importing again.","L'appareil a effacé les {0} livre(s) enregistré(s) ici. Importe ta sauvegarde complète ou tes fichiers.":"The device erased the {0} book(s) stored here. Import your full backup or your files.",
 'Amitié':'Friendship','Amour':'Love','Colère':'Anger','Couple et mariage':'Couples and marriage','Courage et volonté':'Courage and will','Désir et attachement':'Desire and attachment','Ego et humilité':'Ego and humility','Foi et confiance':'Faith and trust','Gratitude':'Gratitude','Habitudes':'Habits','Intuition et discernement':'Intuition and discernment','Joie':'Joy','Karma':'Karma','Mal et tentation':'Evil and temptation','Maître et disciple':'Master and disciple','Méditation':'Meditation','Mort et au-delà':'Death and beyond','Paix intérieure':'Inner peace','Pardon':'Forgiveness','Peur et anxiété':'Fear and anxiety','Prière':'Prayer','Santé et guérison':'Health and healing','Service et don de soi':'Service and giving','Silence et solitude':'Silence and solitude','Souffle et énergie':'Breath and energy','Souffrance et épreuves':'Suffering and trials','Travail et réussite':'Work and success'};
 const IT={
+"Effacer la recherche":"Cancella la ricerca","Croiser avec un autre thème :":"Incrocia con un altro tema:","Préciser avec un thème :":"Precisa con un tema:","Tous les thèmes":"Tutti i temi","Moins de thèmes":"Meno temi","Retirer le thème {0}":"Togli il tema {0}","Tout replier":"Comprimi tutto","Tout déplier":"Espandi tutto","Replier « {0} »":"Comprimi «{0}»","Déplier « {0} »":"Espandi «{0}»","Voir les {0} autres passages":"Mostra gli altri {0} brani","Voir l'autre passage":"Mostra l'altro brano","Réduire":"Riduci","dans {0} livres":"in {0} libri","{0} réunissent ces thèmes":"{0} riuniscono questi temi","{0} réunit ces thèmes":"{0} riunisce questi temi","Aucun passage ne réunit ces thèmes. Retires-en un.":"Nessun brano riunisce questi temi. Togline uno.","Aucun passage ne réunit vraiment ces thèmes. {0} les évoquent de loin en loin":"Nessun brano riunisce davvero questi temi. Li sfiorano appena: {0}","Les plus parlants : {0}":"I più pertinenti: {0}","Seulement les plus parlants":"Solo i più pertinenti","Voir aussi {0} autres passages, moins centrés":"Mostra anche {0} brani meno centrati","Voir aussi {0} autre passage, moins centré":"Mostra anche {0} brano meno centrato","Trop courants pour suffire seuls : {0}. Il faut au moins deux de ces mots, ou un autre mot du thème.":"Troppo comuni per bastare da soli: {0}. Servono almeno due di queste parole, o un'altra parola del tema.",
 "Mise en forme de « {0} » : {1}.":"Formattazione di «{0}»: {1}.","Mise en forme : {0}.":"Formattazione: {0}.","{0} paragraphe(s) avec du gras, {1} avec de l'italique":"{0} paragrafo/i con grassetto, {1} con corsivo",
 "C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.":"È un'altra versione di «{0}». Nella sua scheda, «Sostituisci la versione precedente» riprende le tue evidenziazioni e impostazioni.","« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.":"«{0}» mantiene titolo, raccolte, impostazioni e segnalibro. La versione precedente sarà eliminata.","Favoris et surlignages repris : {0}.":"Preferiti ed evidenziazioni ripresi: {0}.","Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.":"Brani non trovati nel nuovo testo: {0}. Resteranno nei Preferiti, senza collegamento al libro.","Remplacer l'ancienne version ?":"Sostituire la versione precedente?","Remplacer l'ancienne version":"Sostituisci la versione precedente","Remplacer":"Sostituisci","Ancienne version remplacée.":"Versione precedente sostituita.",
 "Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.":"Un altro libro ha già questo titolo. L'elenco indica quale è il più recente.","Importé le {0}":"Importato il {0}","Version la plus récente":"Versione più recente","Version plus ancienne":"Versione precedente",
@@ -553,6 +565,7 @@ const IT={
 "Souffrance et épreuves":"Sofferenza e prove",
 "Travail et réussite":"Lavoro e successo"};
 const DE={
+"Effacer la recherche":"Suche löschen","Croiser avec un autre thème :":"Mit einem weiteren Thema verbinden:","Préciser avec un thème :":"Mit einem Thema eingrenzen:","Tous les thèmes":"Alle Themen","Moins de thèmes":"Weniger Themen","Retirer le thème {0}":"Thema {0} entfernen","Tout replier":"Alle einklappen","Tout déplier":"Alle ausklappen","Replier « {0} »":"«{0}» einklappen","Déplier « {0} »":"«{0}» ausklappen","Voir les {0} autres passages":"Die weiteren {0} Stellen anzeigen","Voir l'autre passage":"Die andere Stelle anzeigen","Réduire":"Weniger anzeigen","dans {0} livres":"in {0} Büchern","{0} réunissent ces thèmes":"{0} verbinden diese Themen","{0} réunit ces thèmes":"{0} verbindet diese Themen","Aucun passage ne réunit ces thèmes. Retires-en un.":"Keine Stelle verbindet diese Themen. Entferne eines.","Aucun passage ne réunit vraiment ces thèmes. {0} les évoquent de loin en loin":"Keine Stelle verbindet diese Themen wirklich. Am Rande: {0}","Les plus parlants : {0}":"Die treffendsten: {0}","Seulement les plus parlants":"Nur die treffendsten","Voir aussi {0} autres passages, moins centrés":"Auch {0} weniger passende Stellen anzeigen","Voir aussi {0} autre passage, moins centré":"Auch {0} weniger passende Stelle anzeigen","Trop courants pour suffire seuls : {0}. Il faut au moins deux de ces mots, ou un autre mot du thème.":"Zu häufig, um allein zu genügen: {0}. Es braucht mindestens zwei dieser Wörter oder ein anderes Wort des Themas.",
 "Mise en forme de « {0} » : {1}.":"Formatierung von «{0}»: {1}.","Mise en forme : {0}.":"Formatierung: {0}.","{0} paragraphe(s) avec du gras, {1} avec de l'italique":"{0} Absätze mit Fett, {1} mit Kursiv",
 "C'est une autre version de « {0} ». Dans sa fiche, « Remplacer l'ancienne version » reprend tes surlignages et tes réglages.":"Das ist eine andere Version von «{0}». Auf der Buchseite übernimmt «Ältere Version ersetzen» deine Markierungen und Einstellungen.","« {0} » garde son titre, ses collections, ses réglages et son marque-page. L'ancienne version sera supprimée.":"«{0}» behält Titel, Sammlungen, Einstellungen und Lesezeichen. Die ältere Version wird gelöscht.","Favoris et surlignages repris : {0}.":"Übernommene Favoriten und Markierungen: {0}.","Passages introuvables dans le nouveau texte : {0}. Ils resteront dans Favoris, sans lien avec le livre.":"Im neuen Text nicht gefundene Stellen: {0}. Sie bleiben in den Favoriten, ohne Verbindung zum Buch.","Remplacer l'ancienne version ?":"Ältere Version ersetzen?","Remplacer l'ancienne version":"Ältere Version ersetzen","Remplacer":"Ersetzen","Ancienne version remplacée.":"Ältere Version ersetzt.",
 "Un autre livre porte déjà ce titre. Le répertoire indique lequel est le plus récent.":"Ein anderes Buch hat bereits diesen Titel. Die Liste zeigt, welches das neuste ist.","Importé le {0}":"Importiert am {0}","Version la plus récente":"Neuste Version","Version plus ancienne":"Ältere Version",
@@ -1091,7 +1104,7 @@ const chapAt=(b,i)=>{let a=0,z=b.toc.length-1,r=-1;while(a<=z){const m=a+z>>1;b.
 const pageAt=(b,i)=>{let r='';for(const[x,p]of b.pg){if(x>i)break;r=p}return r};
 const chapName=(b,i)=>{const c=chapAt(b,i);return c<0?'':b.toc[c][1]};
 const ref=(b,i)=>{const p=pageAt(b,i),c=chapName(b,i);return[b.title,c,p&&'p. '+p].filter(Boolean).join(', ')};
-const DULL=/^(cover|couverture|title page|page de titre|copyright|contents|table of contents|table des mati|index|glossar|glossaire|bibliograph|notes?$|endnotes|footnotes|acknowledge?ment|remerciements|about the author|illustrations|list of|also by|other books|publisher)/i;
+const DULL=/^(cover|couverture|title page|page de titre|copyright|contents|table of contents|table des mati|index|glossar|glossaire|bibliograph|notes?$|endnotes|footnotes|acknowledge?ment|remerciements|r[eé]f[eé]rences?\b|further reading|suggested reading|recommended reading|selected bibl|works cited|notes (?:and|et|to|on|de|des|du)\b|sources$|du m[eê]me auteur|praise for|cr[eé]dits|bibliograf|ringraziament|indice$|quellen|literaturverz|anmerkungen|danksagung|inhalt(?:sverzeichnis)?$|about the author|illustrations|list of|also by|other books|publisher)/i;
 const usable=(b,i)=>{const t=b.p[i];if(b._h.has(i)||t.length<80||!/[.!?…”"’)]$/.test(t))return false;const c=chapAt(b,i);return!(c>=0&&(b.off.includes(b.toc[c][1])||DULL.test(b.toc[c][1])))};
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function build(b,i,r,pos=-1){ // pos : caractère que l'extrait doit contenir
@@ -1164,6 +1177,18 @@ const THEMES={
 'Travail et réussite':'travail, travaux, travailler*, travaillez, reussi*, succes, echec*, prosper*, metier*, success*, failure*, work, prosperity, lavor*, successo, successi, falliment*, insuccess*, arbeit, arbeiten*, arbeitet*, erfolg*, misserfolg*, scheitern*, wohlstand*'};
 /* mots des thèmes qui veulent dire autre chose dans une autre langue : ignorés selon la langue du livre */
 const TRAP={it:['sin','serve','ami','stille','bose'],en:['pace','salute','male','bose','dank','wonne*','gier','tot'],fr:['ira','male','ama','amate','bose','mut','tot'],de:['male','ami','ama','fede','anger','mort']};
+/* mots trop courants pour suffire seuls : il en faut deux différents, ou trois fois le même, ou un mot plus parlant du thème */
+const WEAK={
+'Amitié':'compagnon*, compagno, compagni, amica','Amour':'aime, aimez, ama, amate, amata, amato, loving*','Colère':'irrit*, emportement*',
+'Couple et mariage':'marie, maries, husband*, wife, wives, marito, mariti, moglie, mogli, gatte, gatten','Courage et volonté':'volonte, volontes, volonta, wille, willen, determined',
+'Désir et attachement':'passion*, envie, envies, wunsch, wunsche, wunschen','Foi et confiance':'croyance*, belief*, credenz*, glauben','Gratitude':'remerci*, ringrazi*, danken, dankt, dank',
+'Habitudes':'habituel*, abitual*','Intuition et discernement':'sagesse, wisdom, saggezza, sapienza, weisheit*','Joie':'happy, heureu*, felice, felici, selig*',
+'Mal et tentation':'tenter, male, evil*, ubel, bose, bosen, boses',
+'Maître et disciple':'maitre, maitres, master, masters, maestro, maestri, meister*','Méditation':'concentration*, concentrazion*, konzentration*',
+'Mort et au-delà':'morts, morti, tot, toten, renaissance*, died','Paix intérieure':'calme*, calm*, ruhe, quiete','Pardon':'gnade*',
+'Peur et anxiété':'crainte*, souci, soucis, worr*, temere, sorge, sorgen','Prière':'prie, prega, pray','Service et don de soi':'servir, servire, serve, serving, servizio, dienen, dient, altrui*',
+'Silence et solitude':'silencieu*, silent*, stillen','Souffrance et épreuves':'misery, trials, elend*','Travail et réussite':'travail, travaux, travailler*, work, lavor*, arbeit, arbeiten*, arbeitet*, metier*'};
+const weakOf=t=>new Set((WEAK[t]||'').split(',').map(x=>norm(x).trim()).filter(Boolean));
 const LEX={fr:/\b(les|est|une|dans|qui|vous|pas)\b/g,en:/\b(the|of|and|is|that|you)\b/g,it:/\b(che|di|il|della|non|sono|gli)\b/g,de:/\b(der|die|und|ist|nicht|das|ich)\b/g};
 function tongue(b){ // langue réelle, comptée dans le texte : les fichiers l'indiquent souvent mal
   if(b._l)return b._l;const n=b.p.length,t=norm(Array.from({length:Math.min(n,200)},(_,k)=>b.p[Math.floor(k*n/Math.min(n,200))]).join(' '));
@@ -1178,19 +1203,73 @@ const one=x=>x.split('*').map(esc).join('\\p{L}*')+(x.endsWith('*')?'':'(?!'+L+'
 const tokRx=x=>{const[k,...no]=x.split('!');return(no.length?'(?!'+no.map(one).join('|')+')':'')+one(k)};
 const words=(t,l)=>toks(t,l).map(tokRx);
 /* Un paragraphe compte d'autant plus qu'il contient des mots différents du thème, souvent, et qu'il est court. */
-const themed=t=>scan(l=>words(t,l));
-function scan(f){ // f : expressions à chercher, selon la langue du livre
-  const out=[],by={};
-  for(const b of books){const l=tongue(b);by[l]??=(w=>w.length?rx(w,'gu'):0)(f(l));const all=by[l];if(!all)continue;b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
-    if(b._h.has(i)||s.length<15)return;const m=s.match(all);if(!m)return;
+const themed=t=>{const x=ranked([t]);return x.top.length?x.top:x.all};
+/* ---------- passages les plus parlants ----------
+   Nommer un thème ne suffit pas : on cherche l'endroit du paragraphe où ses mots se concentrent, et où tous les thèmes demandés se rejoignent
+   en deux ou trois phrases. Bibliographies, index et notes de fin ne comptent pas. */
+const REF=t=>{const n=x=>(t.match(x)||[]).length,y=n(/\b(?:1[89]|20)\d\d[a-z]?\b/g),k=n(/\p{L}, \p{Lu}\.|\p{Lu}\.,? (?:&|et|and|\()|\bpp?\. ?\d|\bvol\. ?\d|\d ?\(\d+\)|\b(?:Eds?|Éds?|coll|trad)\.|\bdoi\b|https?:|www\.|\bISBN|\b(?:Press|Éditions|Editions|Publications|Publishers|Publishing|Journal|Review|Revue)\b|\d+[–-]\d+/gu);
+  return y&&k>1&&(y+k)*90>t.length||k>3&&k*80>t.length||n(/\b\d{1,3}(?:[–-]\d+)?(?:[,;]|$)/g)>3&&n(/\b\d{1,3}(?:[–-]\d+)?(?:[,;]|$)/g)*25>t.length};
+function judge(ts,l){ // rend, pour un texte : v valeur, at début du meilleur endroit, f parlant ou non
+  const T=ts.map(t=>{const k=weakOf(t),[a,z]=[false,true].map(q=>{const w=toks(t,l).filter(x=>k.has(x.split('!')[0])===q).map(tokRx);return w.length&&rx(w,'gu')});return[a,z]});
+  return(s,plus=0)=>{
+    const m=[];T.forEach(([a,z],t)=>{for(const[x,w]of[[a,1],[z,.5]])if(x)for(const y of s.matchAll(x))m.push([y.index,t,y[0].slice(0,5),w])});
+    m.sort((x,y)=>x[0]-y[0]);let v=0,at=m[0]?.[0]??0,f=false;const size=ts.length>1?350:500;
+    for(let i=0;i<m.length;i++){const sum=ts.map(()=>0),seen=new Set();let n=0;
+      for(let j=i;j<m.length&&m[j][0]-m[i][0]<size;j++){const[,t,k,w]=m[j];if(!seen.has(k)){seen.add(k);sum[t]+=w}else if(n++<6)sum[t]+=.25}
+      const low=Math.min(...sum),all=sum.reduce((a,x)=>a+x,0),q=low*1.5+all,g=low>=1&&(ts.length>1||all>=2||s.length<300||plus>0);
+      if(g&&!f||g===f&&q>v){v=q;at=m[i][0];f=g}}
+    return{v:v*(1+.5*plus)*(s.length<120?.7:1),at,f}}
+}
+function ranked(ts){
+  const all=[],J={},C={},near=ts.slice(1).map(t=>rxOf(t));
+  for(const[b,i]of scan(l=>words(ts[0],l),l=>themeTest(ts[0],l))){
+    const c=chapAt(b,i),h=c<0?'':b.toc[c][1];if(DULL.test(h)||REF(b.p[i]))continue;
+    let far=0;for(const x of near){const d=nearBy(b,i,x(b),true);if(d<0){far=-1;break}far+=d}if(far<0)continue;
+    const l=tongue(b),plus=C[l+h]??=h?ts.filter(t=>themeTest(t,l).test(norm(h))).length:0,g=(J[l]??=judge(ts,l))(b._n[i],plus);
+    all.push([b,i,g.v/(1+far),far,g.at,g.f&&!far])}
+  all.sort((x,y)=>y[2]-x[2]);return{all,top:all.filter(x=>x[5])};
+}
+/* soixante au plus, cinq par livre d'abord : au-delà, personne ne lit */
+function best(a,n=60){if(a.length<=n)return a;const k=new Map(),one=[],two=[];for(const x of a){const c=(k.get(x[0])||0)+1;k.set(x[0],c);(c>5?two:one).push(x)}return(one.length<n&&k.size<2?a:one).slice(0,n)}
+let spot=new Map(),pool2=[]; // spot : endroit à montrer de chaque passage ; pool2 : tous les passages où les thèmes se trouvent
+function themeTest(t,l){
+  const k=weakOf(t),[S,F]=[false,true].map(q=>toks(t,l).filter(x=>k.has(x.split('!')[0])===q).map(tokRx)),a=S.length&&rx(S),z=F.length&&rx(F,'gu');
+  return{test(s){if(a&&a.test(s))return true;const m=z&&s.match(z);return!!m&&(m.length>2||new Set(m.map(x=>x.slice(0,5))).size>1)}};
+}
+/* Plusieurs thèmes à la fois : theme est le premier, also les suivants. Un passage convient si chaque autre thème s'y trouve,
+   dans le même paragraphe. Ceux où il n'est que dans le paragraphe voisin passent avec les moins centrés. */
+let also=[],wide=false; // wide : montrer aussi les passages moins centrés
+const rxOf=(t,c={})=>b=>c[tongue(b)]??=themeTest(t,tongue(b));
+function nearBy(b,i,x,w=false){b._n??=b.p.map(norm);for(const d of w?[0,1,-1]:[0])if(b._n[i+d]&&x.test(b._n[i+d]))return Math.abs(d);return-1}
+/* thèmes sous la recherche, sur plusieurs lignes : ceux que l'on trouve parmi les résultats, le reste sur demande.
+   Plus bas dans la liste, un bouton fixe (#thup) y ramène. */
+let rowT,rowAll=false;
+function themeRow(asked){
+  clearTimeout(rowT);const show=(theme||asked)&&!!hits.length&&$('ted').hidden;if(!show){$('throw').hidden=true;$('throwc').replaceChildren();if(!theme&&!asked)rowAll=false;upSee();return}
+  const on=[theme,...also].filter(Boolean),l=Object.keys(themes()).filter(t=>!on.includes(t)&&themeShown(t,$('qb').value)),list=!asked&&theme?pool2:hits;
+  const draw=n=>{const a=[...l].sort((x,y)=>n.get(y)-n.get(x)),some=a.filter(t=>n.get(t)).slice(0,innerWidth<700?7:12),seen=rowAll?a:some;
+    $('throwc').replaceChildren(...seen.map(t=>{const k=n.get(t),b=btn(themeName(t)+(k&&list.length<=300?' ('+k+')':''),()=>{if(theme)also.push(t);else theme=t;rowAll=false;search();scrollTo(0,0)});b.classList.toggle('none',!k);return b}),
+      ...(a.length>some.length?[btn(rowAll?tr('Moins de thèmes'):tr('Tous les thèmes'),()=>{rowAll=!rowAll;draw(n)},'new')]:[]));
+    $('throwl').textContent=theme?tr('Croiser avec un autre thème :'):tr('Préciser avec un thème :');$('throw').hidden=!l.length;upSee()};
+  rowT=setTimeout(()=>{const n=new Map(),top=list.slice(0,300);for(const t of l){const x=rxOf(t),J={};let k=0;for(const h of top){const[b,i]=h;if(!h[3]&&x(b).test(b._n[i])&&(theme||!DULL.test(chapName(b,i))&&!REF(b.p[i]))&&(J[tongue(b)]??=judge([...on,t],tongue(b)))(b._n[i]).f)k++}n.set(t,k)}draw(n)},30);
+}
+function upSee(){const b=$('thup');b.textContent=(theme?[theme,...also].map(themeName).join(' + ')+' · ':'')+tr('Thèmes')+' ↑';b.hidden=$('throw').hidden||!$('throw').offsetParent||$('throw').getBoundingClientRect().bottom>0}
+addEventListener('scroll',upSee,{passive:true});
+function scan(f,g){ // f : expressions à chercher, selon la langue du livre
+  const out=[],by={},tests={};
+  for(const b of books){const l=tongue(b),ok=g&&(tests[l]??=g(l));by[l]??=(w=>w.length?rx(w,'gu'):0)(f(l));const all=by[l];if(!all)continue;b._n??=b.p.map(norm);b._n.forEach((s,i)=>{
+    if(b._h.has(i)||s.length<15)return;const m=s.match(all);if(!m||ok&&!ok.test(s))return;
     const kinds=new Set(m.map(x=>x.slice(0,5))).size;
     out.push([b,i,(kinds*2+Math.min(m.length,8))/Math.sqrt(Math.max(s.length,300))])})}
   return out.sort((x,y)=>y[2]-x[2]);
 }
+let qrx=[]; // mots cherchés, pour les souligner
 function search(){
-  const raw=norm($('q').value.replace(/(?<!\p{L})pech/giu,'p¤ch')).replace(/[«»]/g,'"');lastq=$('q').value;
+  const raw=norm($('q').value.replace(/(?<!\p{L})pech/giu,'p¤ch')).replace(/[«»]/g,'"');lastq=$('q').value;$('qx').hidden=!$('q').value&&!theme&&!$('qb').value;
   const q=[...raw.matchAll(/"([^"]+)"|([^\s"]+)/g)].map(m=>(m[1]||m[2]).trim()).filter(t=>t.length>1).map(t=>esc(t).replace(/¤/g,'[eê]')+'\\p{L}*');
-  hits=[];shown=0;$('hits').textContent='';$('moreh').hidden=true;
+  hits=[];spot=new Map();pool2=[];shown=0;$('wideb').hidden=$('fall').hidden=true;if(!theme)wide=false;$('hits').textContent='';$('moreh').hidden=true;
+  if(!theme&&also.length)theme=also.shift();also=[...new Set(also)].filter(t=>t!==theme&&Object.hasOwn(themes(),t));
+  $('thmore').replaceChildren(...also.map(t=>{const b=btn(themeName(t)+' ✕',()=>{also=also.filter(x=>x!==t);search()},'go');b.setAttribute('aria-label',tr('Retirer le thème {0}',themeName(t)));return b}));$('thrandb').hidden=$('theditb').hidden=!!also.length;
   $('ton').hidden=!theme;$('thn').textContent=themeName(theme||'')+' ✕';$('thn').setAttribute('aria-label',tr('Quitter le thème {0}',themeName(theme||'')));
   $('themes').hidden=$('thbar').hidden=!!(theme||q.length||!$('ted').hidden);$('thmode').textContent=thEdit?tr('Terminé'):tr('Modifier les thèmes');
   if(!$('themes').hidden){
@@ -1201,14 +1280,19 @@ function search(){
       e.setAttribute('aria-label',tr('Modifier le thème {0}',themeName(t)));x.setAttribute('aria-label',tr('Supprimer le thème {0}',themeName(t)));c.append(e,x);return c}),
       ...(thEdit&&gone.length?[btn(tr('Rétablir les thèmes supprimés ({0})',gone.length),()=>{const old=cfg.themes,o={...old};for(const t of gone)delete o[t];setThemes(o);search();undo(tr('Thèmes rétablis.'),()=>{setThemes(old);search()})},'new')]:[]),
       btn(tr('Nouveau thème'),()=>edit(null),'new'))}
-  pats=[...q,...(theme?words(theme):[])];$('hits').hidden=!pats.length;
-  if(!pats.length){$('count').textContent=thEdit&&!$('themes').hidden?tr('Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.'):books.length?tr('Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.'):tr("Importe d'abord un livre dans « Livres ».");return}
+  pats=[...q,...(theme?[theme,...also].flatMap(t=>words(t)):[])];$('hits').hidden=!pats.length;
+  if(!pats.length){themeRow(false);$('count').textContent=thEdit&&!$('themes').hidden?tr('Touche un thème pour le modifier, ou ✕ pour le supprimer. Raccourci : dans la liste, garde le doigt appuyé sur un thème.'):books.length?tr('Écris un ou plusieurs mots (entre guillemets : expression exacte), ou choisis un thème.'):tr("Importe d'abord un livre dans « Livres ».");return}
   const res=q.map(t=>rx([t])),ok=b=>inScope($('qb').value,b);
-  if(theme)hits=themed(theme).filter(([b,i])=>ok(b)&&res.every(x=>x.test(b._n[i])));
+  qrx=q;let less=0;
+  if(theme){
+    const x=ranked([theme,...also]),fit=h=>ok(h[0])&&res.every(x=>x.test(h[0]._n[h[1]])),all=pool2=x.all.filter(fit),top=best(x.top.filter(fit));
+    hits=wide||!top.length?all:top;less=all.length-top.length;spot=new Map(hits.map(h=>[h[0].id+':'+h[1],h[4]]));
+    $('wideb').hidden=!less||!top.length;$('wideb').textContent=wide?tr('Seulement les plus parlants'):tr(less>1?'Voir aussi {0} autres passages, moins centrés':'Voir aussi {0} autre passage, moins centré',num(less))}
   else for(const b of books){if(!ok(b))continue;b._n??=b.p.map(norm);b._n.forEach((s,i)=>{if(res.every(x=>x.test(s)))hits.push([b,i])})}
-  const nh=hits.length&&tr(hits.length>1?'{0} passages':'{0} passage',num(hits.length));
-  $('count').textContent=nh?theme?tr("{0}, les plus parlants d'abord",nh):nh:theme&&!q.length?tr('Aucun passage. Ajoute des mots à ce thème avec « Mots ».'):tr('Aucun passage. Essaie un mot plus court, ou dans la langue du livre.');
-  more();
+  const nb=new Set(hits.map(h=>h[0])).size,nh=hits.length&&tr(hits.length>1?'{0} passages':'{0} passage',num(hits.length))+(nb>1?' '+tr('dans {0} livres',num(nb)):''),clear=hits.some(h=>h[5]);
+  $('count').textContent=also.length?nh?clear?tr(hits.length>1?'{0} réunissent ces thèmes':'{0} réunit ces thèmes',nh):tr('Aucun passage ne réunit vraiment ces thèmes. {0} les évoquent de loin en loin',nh):tr('Aucun passage ne réunit ces thèmes. Retires-en un.')
+    :nh?theme?less&&!wide&&clear?tr('Les plus parlants : {0}',nh):tr("{0}, les plus parlants d'abord",nh):nh:theme&&!q.length?tr('Aucun passage. Ajoute des mots à ce thème avec « Mots ».'):tr('Aucun passage. Essaie un mot plus court, ou dans la langue du livre.');
+  more();themeRow(!theme&&q.length>0);
 }
 /* extrait au hasard dans un thème, parmi les passages les plus parlants */
 let scope=''; // livre ou collection choisi dans Chercher au moment de tirer un extrait du thème
@@ -1226,7 +1310,7 @@ const shutTed=()=>{$('ted').hidden=true;if($('tdlg').open)$('tdlg').close()};
 /* modifier un thème depuis la fenêtre d'une collection : le même formulaire, dans une fenêtre posée par-dessus */
 function editOver(t){
   const d=$('tdlg'),was=theme;let on=pressed($('cets'));d.append($('ted'));edit(t);$('tdt').textContent=t?tr('Modifier le thème'):tr('Nouveau thème');$('tcb').hidden=true;if(!t)$('tc').replaceChildren();renamed=null;
-  d.onclose=()=>{shutTed();$('count').before($('ted'));theme=was&&!themes()[was]?renamed?.[1]||null:was;
+  d.onclose=()=>{shutTed();$('cntb').before($('ted'));theme=was&&!themes()[was]?renamed?.[1]||null:was;
     if(renamed&&!renamed[0])on.push(renamed[1]);else if(renamed)on=on.map(x=>x===renamed[0]?renamed[1]:x);drawTags(on);render();search()}; // les choix en cours restent
   d.showModal();d.scrollTop=0;
 }
@@ -1242,10 +1326,11 @@ box.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>
 for(const n of['pointerup','pointercancel','pointerleave'])box.addEventListener(n,stop);
 /* le doigt se relève sur le formulaire qui vient de s'ouvrir : ce toucher-là ne doit rien activer */
 document.addEventListener('pointerdown',()=>{held=false},true);
+document.addEventListener('mousedown',e=>{if(held)e.preventDefault()},true); // ni ouvrir le clavier
 document.addEventListener('click',e=>{if(held){held=false;e.stopImmediatePropagation();e.preventDefault()}},true);
 box.addEventListener('contextmenu',e=>{const t=e.target._t;if(!t)return;e.preventDefault();stop();if(!held&&$('ted').hidden){held=e.pointerType==='touch';open(t)}})}}
 function edit(t){
-  editing=t||null;$('ted').hidden=false;$('tnw').hidden=true;$('tn').value=t?themeName(t):'';$('tw').value=t?themes()[t]:'';
+  editing=t||null;$('ted').hidden=false;$('tnw').hidden=true;$('tn').value=t?themeName(t):'';$('tw').value=t?themes()[t]:'';const wk=t?toks(t).map(x=>x.split('!')[0]).filter(x=>weakOf(t).has(x)):[];$('twk').hidden=!wk.length;$('twk').textContent=tr('Trop courants pour suffire seuls : {0}. Il faut au moins deux de ces mots, ou un autre mot du thème.',wk.join(', '));
   const base=t&&THEMES[t];$('thdel').hidden=!t;$('thdel').textContent=base&&cfg.themes?.[t]?tr("Mots d'origine"):tr('Supprimer');
   $('tcb').hidden=!cols().length;$('tc').replaceChildren(...cols().map(c=>tag(c.n,c.id,t?c.t.includes(t):$('qb').value==='c:'+c.id)));
   search();$('ted').scrollIntoView({block:'nearest'});if(!t)$('tn').focus();
@@ -1254,7 +1339,7 @@ function edit(t){
 async function dropTheme(t,back){
   if(!await ask(back?tr("Revenir aux mots d'origine ?"):tr('Supprimer ce thème ?'),tr(back?'« {0} » : tes changements seront perdus.':'« {0} » disparaîtra de la liste.',themeName(t)),back?tr('Revenir'):tr('Supprimer')))return;
   const o={...cfg.themes},old=cfg.themes,was=theme,wasMode=mode;if(back||!THEMES[t])delete o[t];else o[t]='';
-  setThemes(o);shutTed();if(!back){theme=null;if(mode===t)mode=null}search();render();
+  setThemes(o);shutTed();if(!back){theme=null;also=[];if(mode===t)mode=null}search();render();
   undo(back?tr("Mots d'origine rétablis."):tr('Thème supprimé.'),()=>{setThemes(old);theme=was;mode=wasMode;search()});
 }
 const setThemes=o=>{cfg.themes=o;put('cfg',cfg);remind()};
@@ -1339,16 +1424,27 @@ $('barb').addEventListener('pointerdown',e=>e.preventDefault());
 document.addEventListener('click',e=>{const w=e.target.closest?.('.hl');if(w&&!w.closest('.hit')&&getSelection().isCollapsed)bar(tr('Retirer le surlignage'),()=>dropH(w._h),{rect:()=>w.isConnected?w.getBoundingClientRect():null,gap:12});else if(!e.target.closest?.('#bar')&&getSelection().isCollapsed)bar()});
 /* une ligne de résultat, centrée sur le premier mot trouvé */
 function line(b,i,x,open,where=ref(b,i)){
-  const t=b.p[i],m=Math.max(0,norm(t).search(x)),d=el('span','read clamp');
-  let a=m>70?t.indexOf(' ',m-50)+1:0;if(a>m)a=m;const z=Math.min(t.length,a+260);
+  const t=b.p[i],at=spot.get(b.id+':'+i),m=at??Math.max(0,norm(t).search(x)),d=el('span','read clamp'+(at==null?'':' l4'));
+  let a=m>70?t.indexOf(' ',m-50)+1:0;if(at!=null&&m>70){const q=[...t.slice(Math.max(0,m-140),m).matchAll(/[.!?…][”"’»)]*\s+/g)].pop();if(q)a=Math.max(0,m-140)+q.index+q[0].length}if(a>m)a=m;const z=Math.min(t.length,a+(at==null?260:480));
   const w=el('span');paint(w,b,i,a,z,x);if(a)d.append('… ');d.append(w);
   const li=el('li'),bt=btn('',open,'hit');bt.append(d,where?el('span','one',where):'');li.append(bt);return li;
 }
+/* résultats groupés par livre : d'abord celui qui a le passage le plus parlant, ou l'ordre des livres pour de simples mots ; trois passages chacun, le reste sur demande */
+$('wideb').onclick=()=>{wide=!wide;search()};
+let foldAll=false; // « Tout replier » reste valable pour les recherches suivantes, jusqu'à « Tout déplier »
+const foldLab=()=>{const a=[...$('hits').children],b=$('fall'),open=a.some(x=>!x.classList.contains('shut'));b.hidden=groups.length<2;b.textContent=open?tr('Tout replier'):tr('Tout déplier');iconed(open?'foldall':'openall',b);b.onclick=()=>{foldAll=open;for(const x of a)x._shut(open);foldLab()}};
+let groups=[];
+const byBook=()=>{const m=new Map();for(const[b,i]of hits)m.get(b)?.push(i)||m.set(b,[i]);return[...m]};
+function grpOf([b,l]){
+  const few=groups.length>1?3:30,sec=el('section','grp'),h=el('header'),t=el('div','tx'),u=el('ul','list tight'),f=el('div','row'),x=spot.size?rx([...qrx,...[theme,...also].flatMap(t=>words(t,tongue(b)))],'gu'):found(),at=i=>[chapName(b,i),pageAt(b,i)&&'p. '+pageAt(b,i)].filter(Boolean).join(', ');let n=0;
+  const add=k=>{for(const i of l.slice(n,n+k))u.append(line(b,i,x,()=>read(b,i,i,true),at(i)));n=Math.min(l.length,n+k);foot()};
+  const foot=()=>{const left=l.length-n;f.replaceChildren(...(left?[btn(left>1?tr('Voir les {0} autres passages',num(left)):tr("Voir l'autre passage"),()=>{const o=u.children.length;add(30);u.children[o]?.querySelector('.hit').focus({preventScroll:true})},'txt')]:[]),...(n>few?[btn(tr('Réduire'),()=>{u.replaceChildren();n=0;add(few);if(sec.getBoundingClientRect().top<0)sec.scrollIntoView({block:'start'})},'txt')]:[]));f.hidden=!f.firstChild};
+  t.append(el('h3','clamp',b.title),el('span','one',[b.author,tr(l.length>1?'{0} passages':'{0} passage',num(l.length))].filter(Boolean).join(' · ')));const v=iconed('fold',btn('',()=>{}));v.classList.add('fold');const lab=()=>{const on=!sec.classList.contains('shut');v.setAttribute('aria-expanded',on);v.setAttribute('aria-label',on?tr('Replier « {0} »',b.title):tr('Déplier « {0} »',b.title))};lab();sec._shut=on=>{sec.classList.toggle('shut',on);lab()};if(foldAll)sec._shut(true);
+  h.onclick=()=>{const up=sec.getBoundingClientRect().top<0;sec._shut(!sec.classList.contains('shut'));foldLab();if(up)sec.scrollIntoView({block:'start'})};h.append(cover(b),t,v);sec.append(h,u,f);add(few);return sec}
 function more(){
-  for(const[b,i]of hits.slice(shown,shown+30)){
-    $('hits').append(line(b,i,found(),()=>read(b,i,i,true)));
-  }
-  shown=Math.min(hits.length,shown+30);$('moreh').hidden=shown>=hits.length;
+  if(!shown)groups=byBook();
+  $('hits').append(...groups.slice(shown,shown+10).map(grpOf));
+  shown=Math.min(groups.length,shown+10);$('moreh').hidden=shown>=groups.length;foldLab();
 }
 
 /* ---------- lecture en contexte ---------- */
@@ -1494,7 +1590,7 @@ function editBook(b){
    Les thèmes d'un passage, puis ce que les autres livres en disent. */
 function themesOf(x){
   const b=bookOf(x),l=tongue(b),s=norm(x.text);
-  return Object.keys(themes()).map(t=>{const w=words(t,l),m=w.length&&s.match(rx(w,'gu'));return[t,m?new Set(m.map(y=>y.slice(0,5))).size*2+Math.min(m.length,8):0]}).filter(y=>y[1]).sort((a,c)=>c[1]-a[1]).map(y=>y[0]);
+  return Object.keys(themes()).map(t=>{const w=words(t,l),m=w.length&&themeTest(t,l).test(s)&&s.match(rx(w,'gu'));return[t,m?new Set(m.map(y=>y.slice(0,5))).size*2+Math.min(m.length,8):0]}).filter(y=>y[1]).sort((a,c)=>c[1]-a[1]).map(y=>y[0]);
 }
 /* par livre, les 3 passages les plus parlants ; à thème égal, ceux qui partagent des mots rares avec le passage passent devant */
 function crossed(f,x){
@@ -1540,7 +1636,7 @@ function cross(x){
     if(rest.length){const b=btn(tr('Autres thèmes…'),()=>{list=[...list,...rest];chips()},'new');b.type='button';$('crth').append(b)}};
   $('crq').textContent=mine.length?tr('Ce que tes autres livres disent des thèmes de ce passage.'):tr("Aucun thème reconnu dans ce passage. Choisis celui que tu veux suivre.");
   $('crn').onclick=()=>{off=off.size?new Set():new Set(found.map(o=>o.t));wordsRow();results()};
-  $('crall').onclick=()=>{d.close();theme=on[0];$('q').value='';$('qb').value='';shutTed();search();pos.recherche=0;location.hash='recherche'};
+  $('crall').onclick=()=>{d.close();theme=on[0];also=[];$('q').value='';$('qb').value='';shutTed();search();pos.recherche=0;location.hash='recherche'};
   chips();draw();d.showModal();d.scrollTop=0;
 }
 
@@ -1600,7 +1696,7 @@ function render(){
     const i=el('p','note',[b.author,...sizes(b),count(starts(b).length,"1 début d'extrait","{0} débuts d'extraits")].filter(Boolean).join(' · '));i.style.margin='0 0 12px';
     i.style.margin='';const f=el('div','full'),top=el('div','bkh'),side=el('div');side.append(n,i);if(b.d)side.append(el('p','note bdt',tr('Importé le {0}',added(b))));if(twin(b))side.append(el('p','note bkm',twinName(b)));if(at)side.append(el('p','note bkm',tr('Tu en es à {0} %',progress(b,at))+(chapName(b,at)?' · '+cut(chapName(b,at),70):'')));const cb=btn('',()=>readOn(b,placeOf(b)),'cvb');cb.tabIndex=-1;cb.setAttribute('aria-hidden','true');cb.append(marked(b,cover(b)));top.append(cb,side);r.append(iconed('pic',btn(b.cv?tr('Changer la couverture'):tr('Choisir une couverture'),()=>{cvFor=b;$('cvf').value='';$('cvf').click()})));f.append(top,r,use,del);li.append(f);return li}));
 }
-const ICONS={book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',swap:'M4 9H19M15 5L19 9L15 13M20 15H5M9 11L5 15L9 19',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
+const ICONS={fold:'M6 14.5L12 8.5L18 14.5',foldall:'M6 11L12 5L18 11M6 18L12 12L18 18',openall:'M6 6L12 12L18 6M6 13L12 19L18 13',clear:'M12 3.5A8.5 8.5 0 1 0 12 20.5A8.5 8.5 0 1 0 12 3.5M9 9L15 15M15 9L9 15',book:'M12 6.5C10 5 7 4.5 3 4.5V18.5C7 18.5 10 19 12 20.5C14 19 17 18.5 21 18.5V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20.5',pic:'M4 5H20V19H4ZM4 16L9 11L13 15L15.5 12.5L20 17M15 8.5V8.6',cols:'M4 7H10L12 9H20V19H4ZM4 7V5H9L10 7',pen:'M4.5 19.5L5.5 15.5L16 5L19 8L8.5 18.5ZM13.5 7.5L16.5 10.5',swap:'M4 9H19M15 5L19 9L15 13M20 15H5M9 11L5 15L9 19',up:'M6 15L12 9L18 15',asc:'M12 4.5V19M6.5 13.5L12 19L17.5 13.5',desc:'M12 19.5V5M6.5 10.5L12 5L17.5 10.5',bin:'M4.5 7H19.5M9 7V4.5H15V7M6.5 7L7.5 20H16.5L17.5 7M10.3 10.5V16.5M13.7 10.5V16.5'};
 function iconed(k,b){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path'),t=el('span','',b.textContent);v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[k]);v.append(p);b.classList.add('ic');b.replaceChildren(v,t);return b}
 /* couverture du livre, ou à défaut une couverture dessinée : titre en damier, initiale en liste */
 function cover(b,full){
@@ -1786,8 +1882,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-v
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reader').hidden&&!document.querySelector('dialog[open]'))close()});
 addEventListener('hashchange',route);
 $('file').onchange=e=>load([...e.target.files]);
-$('sf').onsubmit=e=>{e.preventDefault();$('q').blur();search()};
-let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(search,350)};$('qb').onchange=search;$('bq').oninput=()=>{bopen=null;render()};$('fq').oninput=$('fs').onchange=$('fc').onchange=()=>{opened=null;renderFavs()};
+$('sf').onsubmit=e=>{e.preventDefault();clearTimeout(tm);$('q').blur();search()};
+iconed('clear',$('qx'));$('qx').onclick=()=>{clearTimeout(tm);theme=null;also=[];rowAll=false;$('q').value='';$('qb').value='';shutTed();search();scrollTo(0,0)};$('thup').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+let tm;$('q').oninput=()=>{$('qx').hidden=!$('q').value&&!theme&&!$('qb').value;clearTimeout(tm);tm=setTimeout(search,350)};$('qb').onchange=search;$('bq').oninput=()=>{bopen=null;render()};$('fq').oninput=$('fs').onchange=$('fc').onchange=()=>{opened=null;renderFavs()};
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&daily&&daily.d!==ymd()&&books.length){await today();render()}});
 
 /* ---------- lotus au trait ---------- */
